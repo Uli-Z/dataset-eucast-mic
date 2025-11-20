@@ -1,0 +1,8 @@
+# Local virtual environment
+.venv/
+
+# Downloaded EUCAST HTML sources
+eucast_mic_html/
+
+# LibreOffice temp files
+.~lock.*#

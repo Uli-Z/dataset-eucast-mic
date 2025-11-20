@@ -1,0 +1,424 @@
+species_id,species_name
+1,Achromobacter xylosoxidans
+4,Acinetobacter baumannii
+16,Acinetobacter pittii
+24,Actinobacillus pleuropneumoniae
+26,Actinomyces israelii
+27,Actinomyces spp
+28,Aerococcus sanguinicola
+30,Aerococcus urinae
+523,Aeromonas caviae
+31,Aeromonas hydrophila
+626,Aeromonas salmonicida subspecies salmonicida
+524,Aeromonas veronii
+33,Alcaligenes faecalis
+34,Alcaligenes xylosoxidans
+582,Aliarcobacter butzleri
+581,Aliarcobacter cryaerophilus
+580,Aliarcobacter lanthieri
+35,Anaerobic cocci Gram positive
+36,Anaerococcus prevotii
+385,Anaerococcus prevotii (P. prevotii)
+37,Arcanobacterium pyogenes
+53,Bacillus anthracis
+54,Bacillus cereus
+56,Bacillus subtilis
+78,Bacteroides (Phocaeicola) vulgatus
+57,Bacteroides caccae
+58,Bacteroides capillosus
+61,Bacteroides eggerthii
+62,Bacteroides fragilis
+611,Bacteroides fragilis ATCC 25285
+63,Bacteroides fragilis group
+64,Bacteroides gracilis
+67,Bacteroides massiliensis
+69,Bacteroides nordii
+70,Bacteroides ovatus
+71,Bacteroides salyersae
+72,Bacteroides splanchnicus
+74,Bacteroides stercoralis
+75,Bacteroides thetaiotaomicron
+76,Bacteroides uniformis
+77,Bacteroides ureolyticus
+79,Bifidobacterium adolescentis
+80,Bifidobacterium angulatum
+81,Bifidobacterium animalis
+82,Bifidobacterium bifidum
+83,Bifidobacterium breve
+84,Bifidobacterium catenulatum
+85,Bifidobacterium dentium
+86,Bifidobacterium longum
+87,Bifidobacterium pseudocatenulatum
+88,Bifidobacterium pseudolongum
+89,Bifidobacterium ruminantium
+91,Bifidobacterium thermophilum
+92,Bilophila wadsworthia
+93,Bordetella bronchiseptica
+94,Bordetella pertussis
+595,Brucella melitensis
+95,Burkholderia cepacia complex
+96,Burkholderia pseudomallei
+97,Campylobacter coli
+98,Campylobacter fetus
+99,Campylobacter hyointestinalis
+100,Campylobacter jejuni
+101,Campylobacter jejuni ATCC 33560
+102,Campylobacter lari
+104,Campylobacter upsaliensis
+192,Chlamydophila pneumoniae
+193,Chryseobacterium meningosepticum
+194,Chryseobacterium spp
+195,Citrobacter amalonaticus
+196,Citrobacter braakii
+197,Citrobacter diversus
+198,Citrobacter farmeri
+199,Citrobacter freundii
+200,Citrobacter koseri
+201,Citrobacter luteola
+564,Clostridioides difficile
+203,Clostridium butyricum
+205,Clostridium innocuum
+206,Clostridium perfringens
+612,Clostridium perfringens ATCC 13124
+610,Clostridium perfringens DSM 25589
+208,Clostridium septicum
+209,Clostridium sordelli
+210,Clostridium sporogenes
+212,Clostridium symbosium
+213,Corynebacterium afermentans
+214,Corynebacterium amycolatum
+215,Corynebacterium aurimucosum
+216,Corynebacterium diphtheriae
+217,Corynebacterium glucuronolyticum
+218,Corynebacterium jeikeium
+219,Corynebacterium macginleyi
+220,Corynebacterium propinquum
+221,Corynebacterium pseudodiphtheriticum
+222,Corynebacterium singulare
+224,Corynebacterium striatum
+554,Corynebacterium ulcerans
+225,Corynebacterium urealyticum
+226,Cronobacter sakazakii
+402,Cutibacterium acnes
+234,Eggerthella lenta
+235,Eikenella corrodens
+236,Enterobacter agglomerans
+237,Enterobacter amnigenus
+238,Enterobacter asburiae
+239,Enterobacter cancerogenus
+240,Enterobacter cloacae
+241,Enterobacter dissolvens
+242,Enterobacter gergoviae
+243,Enterobacter hormaechei
+244,Enterobacter intermedium
+245,Enterobacter kobei
+246,Enterobacter ludwigii
+247,Enterobacter sakazakii
+249,Enterobacter taylorae
+625,Enterocloster clostridioforme
+250,Enterococcus avium
+251,Enterococcus casseliflavus
+252,Enterococcus cecorum
+253,Enterococcus durans
+254,Enterococcus faecalis
+255,Enterococcus faecalis ATCC 29212
+256,Enterococcus faecalis ATCC 51299
+257,Enterococcus faecium
+258,Enterococcus gallinarum
+259,Enterococcus hirae
+617,Enterococcus lactis
+618,Enterococcus mundtii
+619,Enterococcus raffinosus
+261,Escherichia coli
+262,Escherichia coli ATCC 25922
+263,Escherichia coli ATCC 35218
+264,Escherichia coli NCTC 13846
+383,Finegoldia magna
+620,Francisella tularensis
+267,Fusarium (Gibberella) fujikuroi SC EUCAST
+268,Fusarium solani SC EUCAST
+269,Fusobacterium mortiferum
+270,Fusobacterium necrophorum
+271,Fusobacterium nucleatum
+273,Fusobacterium varium
+280,Haemophilus (Glaessarella) parasuis
+274,Haemophilus aphrophilus
+275,Haemophilus influenzae
+276,Haemophilus influenzae ATCC 49247
+277,Haemophilus influenzae ATCC 49766
+278,Haemophilus influenzae NCTC 8468
+279,Haemophilus parainfluenzae
+281,Hafnia alvei
+282,Helicobacter pylori
+283,Histophilus somni
+284,Kingella kingae
+285,Klebsiella aerogenes
+286,Klebsiella oxytoca
+287,Klebsiella ozaenae
+288,Klebsiella pneumoniae
+289,Klebsiella pneumoniae ATCC 700603
+291,Klebsiella terrigena
+292,Klebsiella variicola
+567,Kocuria kristinae
+294,Kodamaea ohmeri EUCAST
+295,Lactobacillus acidophilus
+296,Lactobacillus amylovorus
+297,Lactobacillus animalis
+298,Lactobacillus brevis
+299,Lactobacillus buchneri
+300,Lactobacillus casei
+301,Lactobacillus crispatus
+302,Lactobacillus curvatus
+303,Lactobacillus delbrueckii
+304,Lactobacillus fermentum
+305,Lactobacillus gallinarum
+306,Lactobacillus gasseri
+307,Lactobacillus helveticus
+308,Lactobacillus johnsonii
+309,Lactobacillus lactis
+310,Lactobacillus paracasei
+311,Lactobacillus paraplantarum
+312,Lactobacillus pentosus
+313,Lactobacillus plantarum
+314,Lactobacillus reuteri
+315,Lactobacillus rhamnosus
+316,Lactobacillus sakei
+317,Lactobacillus salivarius
+318,Lactobacillus spp
+319,Lactococcus lactis
+320,Legionella pneumophila
+321,Listeria monocytogenes
+322,Mannheimia haemolytica
+323,Moraxella catarrhalis
+324,Morganella morganii
+325,Mycobacterium abscessus
+326,Mycobacterium avium
+327,Mycobacterium avium ATCC 700898
+328,Mycobacterium intracellulare
+329,Mycobacterium marinum
+330,Mycobacterium peregrinum ATCC 700686
+331,Mycobacterium tuberculosis
+624,Mycobacterium tuberculosis ATCC 27294
+343,Mycoplasma bovis
+344,Mycoplasma hyopneumoniae
+345,Mycoplasma pneumoniae
+346,Neisseria gonorrhoeae
+347,Neisseria meningitidis
+348,Nocardia aboflava
+349,Nocardia abscessus
+350,Nocardia aobensis
+351,Nocardia asiatica
+352,Nocardia asteroides
+353,Nocardia brasiliensis
+354,Nocardia carnea
+355,Nocardia cyriacigeorgica
+356,Nocardia farcinica
+357,Nocardia flavorosea
+358,Nocardia ignorata
+359,Nocardia niigatensis
+360,Nocardia nova
+361,Nocardia otitidiscaviarum
+362,Nocardia pseudobrasiliensis
+363,Nocardia rhamnosiphila
+364,Nocardia shimofusensis
+365,Nocardia sienata
+366,Nocardia spp
+367,Nocardia takedensis
+368,Nocardia transvalensis
+369,Nocardia veterana
+370,Nocarida asiatica
+371,Pantoea agglomerans
+60,Parabacteroides distasonis
+555,Parabacteroides goldsteinii
+559,Parabacteroides merdae
+68,Parabacteroides merdae (B. merdae)
+557,Parvimonas micra
+52,Pasteurella aerogenes
+373,Pasteurella canis
+374,Pasteurella dagmatis
+375,Pasteurella multocida
+377,Pasteurella stomatis
+378,Pediococcus acidilactici
+379,Pediococcus pentosaceus
+558,Peptoniphilus harei
+381,Peptostreptococcus anaerobius
+382,Peptostreptococcus asacchoralyticus
+387,Pichia anomala EUCAST
+388,Plesiomonas shigelloides
+389,Porphyromonas asaccharolytica
+391,Prevotella bivia
+392,Prevotella buccae
+393,Prevotella corporis
+607,Prevotella denticola
+394,Prevotella disiens
+609,Prevotella heparinolytica
+395,Prevotella intermedia
+396,Prevotella loeschei
+397,Prevotella melaninogenica
+608,Prevotella nanceiensis
+398,Prevotella oralis
+400,Prevotella spp beta lactamase neg
+401,Prevotella spp beta lactamase pos
+404,Proteus mirabilis
+405,Proteus penneri
+407,Proteus vulgaris
+408,Providencia rettgeri
+410,Providencia stuartii
+613,Pseudoglutamicibacter cumminsii
+411,Pseudomonas aeruginosa
+412,Pseudomonas aeruginosa ATCC 27853
+413,Pseudomonas fluorescens group
+414,Pseudomonas putida group
+415,Pseudomonas spp (non-aeruginosa)
+416,Pseudomonas stutzeri group
+417,Raoultella ornithinolytica
+418,Raoultella planticola
+420,Rhodotorula mucilaginosa EUCAST
+568,Rothia aeria
+569,Rothia amarae
+570,Rothia dentocariosa
+571,Rothia mucilaginosa
+572,Rothia nasimurium
+574,Rothia terrae
+423,Saccharomyces cerevisiae EUCAST
+525,Salmonella agona
+526,Salmonella anatum
+527,Salmonella bareilly
+528,Salmonella berta
+529,Salmonella braenderup
+530,Salmonella derby
+425,Salmonella Dublin
+431,Salmonella enterica
+426,Salmonella Enteritidis
+427,Salmonella Group B
+428,Salmonella Group C
+429,Salmonella Group D
+531,Salmonella hadar
+532,Salmonella hartford
+533,Salmonella heidelberg
+534,Salmonella infantis
+535,Salmonella javiana
+536,Salmonella litchfield
+537,Salmonella manhattan
+538,Salmonella mbandaka
+539,Salmonella mississippi
+540,Salmonella montevideo
+541,Salmonella muenchen
+542,Salmonella newport
+543,Salmonella oranienburg
+544,Salmonella panama
+430,Salmonella Paratyphi
+545,Salmonella poona
+546,Salmonella rubislaw
+547,Salmonella saintpaul
+548,Salmonella sandiego
+549,Salmonella schwarzengrund
+550,Salmonella senftenberg
+522,Salmonella spp
+551,Salmonella stanley
+552,Salmonella thompson
+432,Salmonella Typhi
+433,Salmonella Typhimurium
+553,Salmonella virchow
+434,Serratia ficaria
+435,Serratia fonticola
+436,Serratia grimesii
+437,Serratia liquefaciens
+438,Serratia marcescens
+439,Serratia odorifera
+440,Serratia plymuthica
+441,Serratia rubidaea
+443,Serratia ureilytica
+444,Shigella boydii
+445,Shigella dysenteriae
+446,Shigella flexneri
+447,Shigella sonnei
+448,Shigella spp
+622,Staphylococcus argenteus
+449,Staphylococcus aureus
+450,Staphylococcus aureus ATCC 25923
+451,Staphylococcus aureus ATCC 29213
+452,Staphylococcus aureus MRSA
+453,Staphylococcus aureus MSSA
+454,Staphylococcus aureus NCTC 12493
+455,Staphylococcus auricularis
+456,Staphylococcus capitis
+457,Staphylococcus caprae
+458,Staphylococcus coagulase negative
+459,Staphylococcus coagulase negative MRSE
+460,Staphylococcus cohnii
+461,Staphylococcus epidermidis
+462,Staphylococcus epidermidis MRSE
+463,Staphylococcus epidermidis MSSE
+464,Staphylococcus felis
+465,Staphylococcus haemolyticus
+466,Staphylococcus hominis
+467,Staphylococcus hyicus
+468,Staphylococcus intermedius
+565,Staphylococcus kloosii
+469,Staphylococcus lugdunensis
+566,Staphylococcus pasteuri
+470,Staphylococcus pettenkoferi
+471,Staphylococcus pseudintermedius
+472,Staphylococcus saccharolyticus
+473,Staphylococcus saprophyticus
+474,Staphylococcus schleiferi
+475,Staphylococcus sciuri
+476,Staphylococcus simulans
+477,Staphylococcus warneri
+478,Staphylococcus xylosus
+479,Stenotrophomonas maltophilia
+480,Streptococcus acidominimus
+481,Streptococcus agalactiae
+483,Streptococcus anginosus
+496,Streptococcus anginosus group
+596,Streptococcus australis
+484,Streptococcus bovis
+594,Streptococcus bovis equinus group
+485,Streptococcus canis
+486,Streptococcus constellatus
+597,Streptococcus cristatus
+487,Streptococcus dysgalactiae
+614,Streptococcus equi subspecies equi
+615,Streptococcus equi subspecies zooepidemicus
+490,Streptococcus equisimilis
+602,Streptococcus gallolyticus
+491,Streptococcus gordonii
+492,Streptococcus group C
+494,Streptococcus group G
+603,Streptococcus infantarius
+598,Streptococcus infantis
+495,Streptococcus intermedius
+604,Streptococcus lutetiensis
+599,Streptococcus massiliensis
+497,Streptococcus mitis
+591,Streptococcus mitis group
+498,Streptococcus mutans
+590,Streptococcus mutans group
+499,Streptococcus oralis
+500,Streptococcus parasanguinis
+605,Streptococcus pasteurianus
+600,Streptococcus peroris
+501,Streptococcus pneumoniae
+502,Streptococcus pneumoniae ATCC 49619
+601,Streptococcus pseudopneumoniae
+503,Streptococcus pyogenes
+504,Streptococcus pyogenes CCUG 25571
+505,Streptococcus salivarius
+592,Streptococcus salivarius group
+506,Streptococcus sanguinis
+593,Streptococcus sanguinis group
+508,Streptococcus suis
+509,Streptococcus thermophilus
+510,Streptococcus uberis
+511,Streptococcus vestibularis
+207,Thomasclavelia ramosa (Cl. ramosa)
+556,Veillonella parvula
+578,Vibrio alginolyticus
+575,Vibrio cholerae
+577,Vibrio fluvialis
+576,Vibrio parahaemolyticus
+579,Vibrio vulnificus
+515,Weissella confusa
+516,Weissella viridescens
+519,Yersinia enterocolitica

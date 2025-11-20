@@ -1,0 +1,848 @@
+2025-11-20 11:12:21,425 [INFO] Starting EUCAST MIC download for 423 species (output: /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html)
+2025-11-20 11:12:21,426 [INFO] [1/423] Fetching species Achromobacter xylosoxidans (1) after 0.50s delay
+2025-11-20 11:12:22,376 [INFO] Downloaded species Achromobacter xylosoxidans (1) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/1_achromobacter_xylosoxidans.html
+2025-11-20 11:12:22,376 [INFO] [2/423] Fetching species Acinetobacter baumannii (4) after 0.50s delay
+2025-11-20 11:12:23,302 [INFO] Downloaded species Acinetobacter baumannii (4) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/4_acinetobacter_baumannii.html
+2025-11-20 11:12:23,303 [INFO] [3/423] Fetching species Acinetobacter pittii (16) after 0.50s delay
+2025-11-20 11:12:24,050 [INFO] Downloaded species Acinetobacter pittii (16) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/16_acinetobacter_pittii.html
+2025-11-20 11:12:24,051 [INFO] [4/423] Fetching species Actinobacillus pleuropneumoniae (24) after 0.50s delay
+2025-11-20 11:12:24,821 [INFO] Downloaded species Actinobacillus pleuropneumoniae (24) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/24_actinobacillus_pleuropneumoniae.html
+2025-11-20 11:12:24,821 [INFO] [5/423] Fetching species Actinomyces israelii (26) after 0.50s delay
+2025-11-20 11:12:25,528 [INFO] Downloaded species Actinomyces israelii (26) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/26_actinomyces_israelii.html
+2025-11-20 11:12:25,530 [INFO] [6/423] Fetching species Actinomyces spp (27) after 0.50s delay
+2025-11-20 11:12:26,190 [INFO] Downloaded species Actinomyces spp (27) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/27_actinomyces_spp.html
+2025-11-20 11:12:26,191 [INFO] [7/423] Fetching species Aerococcus sanguinicola (28) after 0.50s delay
+2025-11-20 11:12:26,870 [INFO] Downloaded species Aerococcus sanguinicola (28) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/28_aerococcus_sanguinicola.html
+2025-11-20 11:12:26,871 [INFO] [8/423] Fetching species Aerococcus urinae (30) after 0.50s delay
+2025-11-20 11:12:27,576 [INFO] Downloaded species Aerococcus urinae (30) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/30_aerococcus_urinae.html
+2025-11-20 11:12:27,576 [INFO] [9/423] Fetching species Aeromonas caviae (523) after 0.50s delay
+2025-11-20 11:12:28,262 [INFO] Downloaded species Aeromonas caviae (523) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/523_aeromonas_caviae.html
+2025-11-20 11:12:28,262 [INFO] [10/423] Fetching species Aeromonas hydrophila (31) after 0.50s delay
+2025-11-20 11:12:28,958 [INFO] Downloaded species Aeromonas hydrophila (31) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/31_aeromonas_hydrophila.html
+2025-11-20 11:12:28,959 [INFO] [11/423] Fetching species Aeromonas salmonicida subspecies salmonicida (626) after 0.50s delay
+2025-11-20 11:12:29,637 [INFO] Downloaded species Aeromonas salmonicida subspecies salmonicida (626) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/626_aeromonas_salmonicida_subspecies_salmonicida.html
+2025-11-20 11:12:29,638 [INFO] [12/423] Fetching species Aeromonas veronii (524) after 0.50s delay
+2025-11-20 11:12:30,314 [INFO] Downloaded species Aeromonas veronii (524) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/524_aeromonas_veronii.html
+2025-11-20 11:12:30,314 [INFO] [13/423] Fetching species Alcaligenes faecalis (33) after 0.50s delay
+2025-11-20 11:12:31,004 [INFO] Downloaded species Alcaligenes faecalis (33) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/33_alcaligenes_faecalis.html
+2025-11-20 11:12:31,004 [INFO] [14/423] Fetching species Alcaligenes xylosoxidans (34) after 0.50s delay
+2025-11-20 11:12:31,670 [INFO] Downloaded species Alcaligenes xylosoxidans (34) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/34_alcaligenes_xylosoxidans.html
+2025-11-20 11:12:31,671 [INFO] [15/423] Fetching species Aliarcobacter butzleri (582) after 0.50s delay
+2025-11-20 11:12:32,318 [INFO] Downloaded species Aliarcobacter butzleri (582) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/582_aliarcobacter_butzleri.html
+2025-11-20 11:12:32,318 [INFO] [16/423] Fetching species Aliarcobacter cryaerophilus (581) after 0.50s delay
+2025-11-20 11:12:32,955 [INFO] Downloaded species Aliarcobacter cryaerophilus (581) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/581_aliarcobacter_cryaerophilus.html
+2025-11-20 11:12:32,956 [INFO] [17/423] Fetching species Aliarcobacter lanthieri (580) after 0.50s delay
+2025-11-20 11:12:33,601 [INFO] Downloaded species Aliarcobacter lanthieri (580) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/580_aliarcobacter_lanthieri.html
+2025-11-20 11:12:33,602 [INFO] [18/423] Fetching species Anaerobic cocci Gram positive (35) after 0.50s delay
+2025-11-20 11:12:34,246 [INFO] Downloaded species Anaerobic cocci Gram positive (35) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/35_anaerobic_cocci_gram_positive.html
+2025-11-20 11:12:34,247 [INFO] [19/423] Fetching species Anaerococcus prevotii (36) after 0.50s delay
+2025-11-20 11:12:34,901 [INFO] Downloaded species Anaerococcus prevotii (36) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/36_anaerococcus_prevotii.html
+2025-11-20 11:12:34,902 [INFO] [20/423] Fetching species Anaerococcus prevotii (P. prevotii) (385) after 0.50s delay
+2025-11-20 11:12:35,613 [INFO] Downloaded species Anaerococcus prevotii (P. prevotii) (385) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/385_anaerococcus_prevotii_p_prevotii.html
+2025-11-20 11:12:35,614 [INFO] [21/423] Fetching species Arcanobacterium pyogenes (37) after 0.50s delay
+2025-11-20 11:12:36,268 [INFO] Downloaded species Arcanobacterium pyogenes (37) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/37_arcanobacterium_pyogenes.html
+2025-11-20 11:12:36,269 [INFO] [22/423] Fetching species Bacillus anthracis (53) after 0.50s delay
+2025-11-20 11:12:36,994 [INFO] Downloaded species Bacillus anthracis (53) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/53_bacillus_anthracis.html
+2025-11-20 11:12:36,996 [INFO] [23/423] Fetching species Bacillus cereus (54) after 0.50s delay
+2025-11-20 11:12:37,716 [INFO] Downloaded species Bacillus cereus (54) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/54_bacillus_cereus.html
+2025-11-20 11:12:37,717 [INFO] [24/423] Fetching species Bacillus subtilis (56) after 0.50s delay
+2025-11-20 11:12:38,379 [INFO] Downloaded species Bacillus subtilis (56) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/56_bacillus_subtilis.html
+2025-11-20 11:12:38,381 [INFO] [25/423] Fetching species Bacteroides (Phocaeicola) vulgatus (78) after 0.50s delay
+2025-11-20 11:12:39,083 [INFO] Downloaded species Bacteroides (Phocaeicola) vulgatus (78) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/78_bacteroides_phocaeicola_vulgatus.html
+2025-11-20 11:12:39,086 [INFO] [26/423] Fetching species Bacteroides caccae (57) after 0.50s delay
+2025-11-20 11:12:39,740 [INFO] Downloaded species Bacteroides caccae (57) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/57_bacteroides_caccae.html
+2025-11-20 11:12:39,741 [INFO] [27/423] Fetching species Bacteroides capillosus (58) after 0.50s delay
+2025-11-20 11:12:40,397 [INFO] Downloaded species Bacteroides capillosus (58) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/58_bacteroides_capillosus.html
+2025-11-20 11:12:40,398 [INFO] [28/423] Fetching species Bacteroides eggerthii (61) after 0.50s delay
+2025-11-20 11:12:41,044 [INFO] Downloaded species Bacteroides eggerthii (61) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/61_bacteroides_eggerthii.html
+2025-11-20 11:12:41,044 [INFO] [29/423] Fetching species Bacteroides fragilis (62) after 0.50s delay
+2025-11-20 11:12:41,811 [INFO] Downloaded species Bacteroides fragilis (62) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/62_bacteroides_fragilis.html
+2025-11-20 11:12:41,811 [INFO] [30/423] Fetching species Bacteroides fragilis ATCC 25285 (611) after 0.50s delay
+2025-11-20 11:12:42,443 [INFO] Downloaded species Bacteroides fragilis ATCC 25285 (611) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/611_bacteroides_fragilis_atcc_25285.html
+2025-11-20 11:12:42,443 [INFO] [31/423] Fetching species Bacteroides fragilis group (63) after 0.50s delay
+2025-11-20 11:12:43,189 [INFO] Downloaded species Bacteroides fragilis group (63) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/63_bacteroides_fragilis_group.html
+2025-11-20 11:12:43,191 [INFO] [32/423] Fetching species Bacteroides gracilis (64) after 0.50s delay
+2025-11-20 11:12:43,825 [INFO] Downloaded species Bacteroides gracilis (64) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/64_bacteroides_gracilis.html
+2025-11-20 11:12:43,825 [INFO] [33/423] Fetching species Bacteroides massiliensis (67) after 0.50s delay
+2025-11-20 11:12:44,473 [INFO] Downloaded species Bacteroides massiliensis (67) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/67_bacteroides_massiliensis.html
+2025-11-20 11:12:44,475 [INFO] [34/423] Fetching species Bacteroides nordii (69) after 0.50s delay
+2025-11-20 11:12:45,105 [INFO] Downloaded species Bacteroides nordii (69) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/69_bacteroides_nordii.html
+2025-11-20 11:12:45,107 [INFO] [35/423] Fetching species Bacteroides ovatus (70) after 0.50s delay
+2025-11-20 11:12:45,786 [INFO] Downloaded species Bacteroides ovatus (70) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/70_bacteroides_ovatus.html
+2025-11-20 11:12:45,786 [INFO] [36/423] Fetching species Bacteroides salyersae (71) after 0.50s delay
+2025-11-20 11:12:46,423 [INFO] Downloaded species Bacteroides salyersae (71) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/71_bacteroides_salyersae.html
+2025-11-20 11:12:46,426 [INFO] [37/423] Fetching species Bacteroides splanchnicus (72) after 0.50s delay
+2025-11-20 11:12:47,057 [INFO] Downloaded species Bacteroides splanchnicus (72) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/72_bacteroides_splanchnicus.html
+2025-11-20 11:12:47,058 [INFO] [38/423] Fetching species Bacteroides stercoralis (74) after 0.50s delay
+2025-11-20 11:12:47,710 [INFO] Downloaded species Bacteroides stercoralis (74) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/74_bacteroides_stercoralis.html
+2025-11-20 11:12:47,712 [INFO] [39/423] Fetching species Bacteroides thetaiotaomicron (75) after 0.50s delay
+2025-11-20 11:12:48,432 [INFO] Downloaded species Bacteroides thetaiotaomicron (75) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/75_bacteroides_thetaiotaomicron.html
+2025-11-20 11:12:48,433 [INFO] [40/423] Fetching species Bacteroides uniformis (76) after 0.50s delay
+2025-11-20 11:12:49,087 [INFO] Downloaded species Bacteroides uniformis (76) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/76_bacteroides_uniformis.html
+2025-11-20 11:12:49,088 [INFO] [41/423] Fetching species Bacteroides ureolyticus (77) after 0.50s delay
+2025-11-20 11:12:49,721 [INFO] Downloaded species Bacteroides ureolyticus (77) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/77_bacteroides_ureolyticus.html
+2025-11-20 11:12:49,723 [INFO] [42/423] Fetching species Bifidobacterium adolescentis (79) after 0.50s delay
+2025-11-20 11:12:50,397 [INFO] Downloaded species Bifidobacterium adolescentis (79) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/79_bifidobacterium_adolescentis.html
+2025-11-20 11:12:50,398 [INFO] [43/423] Fetching species Bifidobacterium angulatum (80) after 0.50s delay
+2025-11-20 11:12:51,033 [INFO] Downloaded species Bifidobacterium angulatum (80) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/80_bifidobacterium_angulatum.html
+2025-11-20 11:12:51,033 [INFO] [44/423] Fetching species Bifidobacterium animalis (81) after 0.50s delay
+2025-11-20 11:12:51,703 [INFO] Downloaded species Bifidobacterium animalis (81) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/81_bifidobacterium_animalis.html
+2025-11-20 11:12:51,704 [INFO] [45/423] Fetching species Bifidobacterium bifidum (82) after 0.50s delay
+2025-11-20 11:12:52,357 [INFO] Downloaded species Bifidobacterium bifidum (82) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/82_bifidobacterium_bifidum.html
+2025-11-20 11:12:52,357 [INFO] [46/423] Fetching species Bifidobacterium breve (83) after 0.50s delay
+2025-11-20 11:12:52,991 [INFO] Downloaded species Bifidobacterium breve (83) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/83_bifidobacterium_breve.html
+2025-11-20 11:12:52,991 [INFO] [47/423] Fetching species Bifidobacterium catenulatum (84) after 0.50s delay
+2025-11-20 11:12:53,645 [INFO] Downloaded species Bifidobacterium catenulatum (84) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/84_bifidobacterium_catenulatum.html
+2025-11-20 11:12:53,646 [INFO] [48/423] Fetching species Bifidobacterium dentium (85) after 0.50s delay
+2025-11-20 11:12:54,279 [INFO] Downloaded species Bifidobacterium dentium (85) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/85_bifidobacterium_dentium.html
+2025-11-20 11:12:54,280 [INFO] [49/423] Fetching species Bifidobacterium longum (86) after 0.50s delay
+2025-11-20 11:12:55,001 [INFO] Downloaded species Bifidobacterium longum (86) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/86_bifidobacterium_longum.html
+2025-11-20 11:12:55,002 [INFO] [50/423] Fetching species Bifidobacterium pseudocatenulatum (87) after 0.50s delay
+2025-11-20 11:12:55,637 [INFO] Downloaded species Bifidobacterium pseudocatenulatum (87) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/87_bifidobacterium_pseudocatenulatum.html
+2025-11-20 11:12:55,638 [INFO] [51/423] Fetching species Bifidobacterium pseudolongum (88) after 0.50s delay
+2025-11-20 11:12:56,319 [INFO] Downloaded species Bifidobacterium pseudolongum (88) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/88_bifidobacterium_pseudolongum.html
+2025-11-20 11:12:56,319 [INFO] [52/423] Fetching species Bifidobacterium ruminantium (89) after 0.50s delay
+2025-11-20 11:12:56,946 [INFO] Downloaded species Bifidobacterium ruminantium (89) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/89_bifidobacterium_ruminantium.html
+2025-11-20 11:12:56,946 [INFO] [53/423] Fetching species Bifidobacterium thermophilum (91) after 0.50s delay
+2025-11-20 11:12:57,606 [INFO] Downloaded species Bifidobacterium thermophilum (91) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/91_bifidobacterium_thermophilum.html
+2025-11-20 11:12:57,607 [INFO] [54/423] Fetching species Bilophila wadsworthia (92) after 0.50s delay
+2025-11-20 11:12:58,256 [INFO] Downloaded species Bilophila wadsworthia (92) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/92_bilophila_wadsworthia.html
+2025-11-20 11:12:58,256 [INFO] [55/423] Fetching species Bordetella bronchiseptica (93) after 0.50s delay
+2025-11-20 11:12:58,963 [INFO] Downloaded species Bordetella bronchiseptica (93) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/93_bordetella_bronchiseptica.html
+2025-11-20 11:12:58,964 [INFO] [56/423] Fetching species Bordetella pertussis (94) after 0.50s delay
+2025-11-20 11:12:59,611 [INFO] Downloaded species Bordetella pertussis (94) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/94_bordetella_pertussis.html
+2025-11-20 11:12:59,612 [INFO] [57/423] Fetching species Brucella melitensis (595) after 0.50s delay
+2025-11-20 11:13:00,284 [INFO] Downloaded species Brucella melitensis (595) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/595_brucella_melitensis.html
+2025-11-20 11:13:00,284 [INFO] [58/423] Fetching species Burkholderia cepacia complex (95) after 0.50s delay
+2025-11-20 11:13:00,996 [INFO] Downloaded species Burkholderia cepacia complex (95) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/95_burkholderia_cepacia_complex.html
+2025-11-20 11:13:00,996 [INFO] [59/423] Fetching species Burkholderia pseudomallei (96) after 0.50s delay
+2025-11-20 11:13:01,666 [INFO] Downloaded species Burkholderia pseudomallei (96) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/96_burkholderia_pseudomallei.html
+2025-11-20 11:13:01,666 [INFO] [60/423] Fetching species Campylobacter coli (97) after 0.50s delay
+2025-11-20 11:13:02,410 [INFO] Downloaded species Campylobacter coli (97) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/97_campylobacter_coli.html
+2025-11-20 11:13:02,411 [INFO] [61/423] Fetching species Campylobacter fetus (98) after 0.50s delay
+2025-11-20 11:13:03,040 [INFO] Downloaded species Campylobacter fetus (98) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/98_campylobacter_fetus.html
+2025-11-20 11:13:03,041 [INFO] [62/423] Fetching species Campylobacter hyointestinalis (99) after 0.50s delay
+2025-11-20 11:13:03,667 [INFO] Downloaded species Campylobacter hyointestinalis (99) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/99_campylobacter_hyointestinalis.html
+2025-11-20 11:13:03,667 [INFO] [63/423] Fetching species Campylobacter jejuni (100) after 0.50s delay
+2025-11-20 11:13:04,422 [INFO] Downloaded species Campylobacter jejuni (100) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/100_campylobacter_jejuni.html
+2025-11-20 11:13:04,423 [INFO] [64/423] Fetching species Campylobacter jejuni ATCC 33560 (101) after 0.50s delay
+2025-11-20 11:13:05,056 [INFO] Downloaded species Campylobacter jejuni ATCC 33560 (101) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/101_campylobacter_jejuni_atcc_33560.html
+2025-11-20 11:13:05,057 [INFO] [65/423] Fetching species Campylobacter lari (102) after 0.50s delay
+2025-11-20 11:13:05,705 [INFO] Downloaded species Campylobacter lari (102) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/102_campylobacter_lari.html
+2025-11-20 11:13:05,705 [INFO] [66/423] Fetching species Campylobacter upsaliensis (104) after 0.50s delay
+2025-11-20 11:13:06,372 [INFO] Downloaded species Campylobacter upsaliensis (104) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/104_campylobacter_upsaliensis.html
+2025-11-20 11:13:06,373 [INFO] [67/423] Fetching species Chlamydophila pneumoniae (192) after 0.50s delay
+2025-11-20 11:13:07,001 [INFO] Downloaded species Chlamydophila pneumoniae (192) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/192_chlamydophila_pneumoniae.html
+2025-11-20 11:13:07,001 [INFO] [68/423] Fetching species Chryseobacterium meningosepticum (193) after 0.50s delay
+2025-11-20 11:13:07,639 [INFO] Downloaded species Chryseobacterium meningosepticum (193) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/193_chryseobacterium_meningosepticum.html
+2025-11-20 11:13:07,641 [INFO] [69/423] Fetching species Chryseobacterium spp (194) after 0.50s delay
+2025-11-20 11:13:08,300 [INFO] Downloaded species Chryseobacterium spp (194) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/194_chryseobacterium_spp.html
+2025-11-20 11:13:08,301 [INFO] [70/423] Fetching species Citrobacter amalonaticus (195) after 0.50s delay
+2025-11-20 11:13:09,006 [INFO] Downloaded species Citrobacter amalonaticus (195) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/195_citrobacter_amalonaticus.html
+2025-11-20 11:13:09,007 [INFO] [71/423] Fetching species Citrobacter braakii (196) after 0.50s delay
+2025-11-20 11:13:09,677 [INFO] Downloaded species Citrobacter braakii (196) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/196_citrobacter_braakii.html
+2025-11-20 11:13:09,677 [INFO] [72/423] Fetching species Citrobacter diversus (197) after 0.50s delay
+2025-11-20 11:13:10,314 [INFO] Downloaded species Citrobacter diversus (197) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/197_citrobacter_diversus.html
+2025-11-20 11:13:10,315 [INFO] [73/423] Fetching species Citrobacter farmeri (198) after 0.50s delay
+2025-11-20 11:13:10,948 [INFO] Downloaded species Citrobacter farmeri (198) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/198_citrobacter_farmeri.html
+2025-11-20 11:13:10,948 [INFO] [74/423] Fetching species Citrobacter freundii (199) after 0.50s delay
+2025-11-20 11:13:11,800 [INFO] Downloaded species Citrobacter freundii (199) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/199_citrobacter_freundii.html
+2025-11-20 11:13:11,801 [INFO] [75/423] Fetching species Citrobacter koseri (200) after 0.50s delay
+2025-11-20 11:13:12,618 [INFO] Downloaded species Citrobacter koseri (200) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/200_citrobacter_koseri.html
+2025-11-20 11:13:12,618 [INFO] [76/423] Fetching species Citrobacter luteola (201) after 0.50s delay
+2025-11-20 11:13:13,265 [INFO] Downloaded species Citrobacter luteola (201) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/201_citrobacter_luteola.html
+2025-11-20 11:13:13,266 [INFO] [77/423] Fetching species Clostridioides difficile (564) after 0.50s delay
+2025-11-20 11:13:13,944 [INFO] Downloaded species Clostridioides difficile (564) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/564_clostridioides_difficile.html
+2025-11-20 11:13:13,945 [INFO] [78/423] Fetching species Clostridium butyricum (203) after 0.50s delay
+2025-11-20 11:13:14,592 [INFO] Downloaded species Clostridium butyricum (203) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/203_clostridium_butyricum.html
+2025-11-20 11:13:14,593 [INFO] [79/423] Fetching species Clostridium innocuum (205) after 0.50s delay
+2025-11-20 11:13:15,233 [INFO] Downloaded species Clostridium innocuum (205) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/205_clostridium_innocuum.html
+2025-11-20 11:13:15,233 [INFO] [80/423] Fetching species Clostridium perfringens (206) after 0.50s delay
+2025-11-20 11:13:15,917 [INFO] Downloaded species Clostridium perfringens (206) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/206_clostridium_perfringens.html
+2025-11-20 11:13:15,921 [INFO] [81/423] Fetching species Clostridium perfringens ATCC 13124 (612) after 0.50s delay
+2025-11-20 11:13:16,550 [INFO] Downloaded species Clostridium perfringens ATCC 13124 (612) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/612_clostridium_perfringens_atcc_13124.html
+2025-11-20 11:13:16,550 [INFO] [82/423] Fetching species Clostridium perfringens DSM 25589 (610) after 0.50s delay
+2025-11-20 11:13:17,216 [INFO] Downloaded species Clostridium perfringens DSM 25589 (610) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/610_clostridium_perfringens_dsm_25589.html
+2025-11-20 11:13:17,216 [INFO] [83/423] Fetching species Clostridium septicum (208) after 0.50s delay
+2025-11-20 11:13:17,898 [INFO] Downloaded species Clostridium septicum (208) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/208_clostridium_septicum.html
+2025-11-20 11:13:17,898 [INFO] [84/423] Fetching species Clostridium sordelli (209) after 0.50s delay
+2025-11-20 11:13:18,528 [INFO] Downloaded species Clostridium sordelli (209) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/209_clostridium_sordelli.html
+2025-11-20 11:13:18,529 [INFO] [85/423] Fetching species Clostridium sporogenes (210) after 0.50s delay
+2025-11-20 11:13:19,161 [INFO] Downloaded species Clostridium sporogenes (210) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/210_clostridium_sporogenes.html
+2025-11-20 11:13:19,162 [INFO] [86/423] Fetching species Clostridium symbosium (212) after 0.50s delay
+2025-11-20 11:13:19,796 [INFO] Downloaded species Clostridium symbosium (212) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/212_clostridium_symbosium.html
+2025-11-20 11:13:19,796 [INFO] [87/423] Fetching species Corynebacterium afermentans (213) after 0.50s delay
+2025-11-20 11:13:20,444 [INFO] Downloaded species Corynebacterium afermentans (213) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/213_corynebacterium_afermentans.html
+2025-11-20 11:13:20,444 [INFO] [88/423] Fetching species Corynebacterium amycolatum (214) after 0.50s delay
+2025-11-20 11:13:21,088 [INFO] Downloaded species Corynebacterium amycolatum (214) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/214_corynebacterium_amycolatum.html
+2025-11-20 11:13:21,091 [INFO] [89/423] Fetching species Corynebacterium aurimucosum (215) after 0.50s delay
+2025-11-20 11:13:21,758 [INFO] Downloaded species Corynebacterium aurimucosum (215) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/215_corynebacterium_aurimucosum.html
+2025-11-20 11:13:21,759 [INFO] [90/423] Fetching species Corynebacterium diphtheriae (216) after 0.50s delay
+2025-11-20 11:13:22,510 [INFO] Downloaded species Corynebacterium diphtheriae (216) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/216_corynebacterium_diphtheriae.html
+2025-11-20 11:13:22,511 [INFO] [91/423] Fetching species Corynebacterium glucuronolyticum (217) after 0.50s delay
+2025-11-20 11:13:23,190 [INFO] Downloaded species Corynebacterium glucuronolyticum (217) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/217_corynebacterium_glucuronolyticum.html
+2025-11-20 11:13:23,190 [INFO] [92/423] Fetching species Corynebacterium jeikeium (218) after 0.50s delay
+2025-11-20 11:13:23,879 [INFO] Downloaded species Corynebacterium jeikeium (218) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/218_corynebacterium_jeikeium.html
+2025-11-20 11:13:23,880 [INFO] [93/423] Fetching species Corynebacterium macginleyi (219) after 0.50s delay
+2025-11-20 11:13:24,515 [INFO] Downloaded species Corynebacterium macginleyi (219) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/219_corynebacterium_macginleyi.html
+2025-11-20 11:13:24,516 [INFO] [94/423] Fetching species Corynebacterium propinquum (220) after 0.50s delay
+2025-11-20 11:13:25,259 [INFO] Downloaded species Corynebacterium propinquum (220) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/220_corynebacterium_propinquum.html
+2025-11-20 11:13:25,261 [INFO] [95/423] Fetching species Corynebacterium pseudodiphtheriticum (221) after 0.50s delay
+2025-11-20 11:13:25,920 [INFO] Downloaded species Corynebacterium pseudodiphtheriticum (221) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/221_corynebacterium_pseudodiphtheriticum.html
+2025-11-20 11:13:25,920 [INFO] [96/423] Fetching species Corynebacterium singulare (222) after 0.50s delay
+2025-11-20 11:13:26,563 [INFO] Downloaded species Corynebacterium singulare (222) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/222_corynebacterium_singulare.html
+2025-11-20 11:13:26,564 [INFO] [97/423] Fetching species Corynebacterium striatum (224) after 0.50s delay
+2025-11-20 11:13:27,252 [INFO] Downloaded species Corynebacterium striatum (224) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/224_corynebacterium_striatum.html
+2025-11-20 11:13:27,253 [INFO] [98/423] Fetching species Corynebacterium ulcerans (554) after 0.50s delay
+2025-11-20 11:13:27,987 [INFO] Downloaded species Corynebacterium ulcerans (554) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/554_corynebacterium_ulcerans.html
+2025-11-20 11:13:27,988 [INFO] [99/423] Fetching species Corynebacterium urealyticum (225) after 0.50s delay
+2025-11-20 11:13:28,624 [INFO] Downloaded species Corynebacterium urealyticum (225) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/225_corynebacterium_urealyticum.html
+2025-11-20 11:13:28,625 [INFO] [100/423] Fetching species Cronobacter sakazakii (226) after 0.50s delay
+2025-11-20 11:13:29,264 [INFO] Downloaded species Cronobacter sakazakii (226) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/226_cronobacter_sakazakii.html
+2025-11-20 11:13:29,266 [INFO] [101/423] Fetching species Cutibacterium acnes (402) after 0.50s delay
+2025-11-20 11:13:29,960 [INFO] Downloaded species Cutibacterium acnes (402) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/402_cutibacterium_acnes.html
+2025-11-20 11:13:29,963 [INFO] [102/423] Fetching species Eggerthella lenta (234) after 0.50s delay
+2025-11-20 11:13:30,686 [INFO] Downloaded species Eggerthella lenta (234) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/234_eggerthella_lenta.html
+2025-11-20 11:13:30,688 [INFO] [103/423] Fetching species Eikenella corrodens (235) after 0.50s delay
+2025-11-20 11:13:31,324 [INFO] Downloaded species Eikenella corrodens (235) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/235_eikenella_corrodens.html
+2025-11-20 11:13:31,325 [INFO] [104/423] Fetching species Enterobacter agglomerans (236) after 0.50s delay
+2025-11-20 11:13:32,078 [INFO] Downloaded species Enterobacter agglomerans (236) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/236_enterobacter_agglomerans.html
+2025-11-20 11:13:32,081 [INFO] [105/423] Fetching species Enterobacter amnigenus (237) after 0.50s delay
+2025-11-20 11:13:32,750 [INFO] Downloaded species Enterobacter amnigenus (237) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/237_enterobacter_amnigenus.html
+2025-11-20 11:13:32,751 [INFO] [106/423] Fetching species Enterobacter asburiae (238) after 0.50s delay
+2025-11-20 11:13:33,442 [INFO] Downloaded species Enterobacter asburiae (238) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/238_enterobacter_asburiae.html
+2025-11-20 11:13:33,443 [INFO] [107/423] Fetching species Enterobacter cancerogenus (239) after 0.50s delay
+2025-11-20 11:13:34,039 [INFO] Downloaded species Enterobacter cancerogenus (239) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/239_enterobacter_cancerogenus.html
+2025-11-20 11:13:34,039 [INFO] [108/423] Fetching species Enterobacter cloacae (240) after 0.50s delay
+2025-11-20 11:13:35,159 [INFO] Downloaded species Enterobacter cloacae (240) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/240_enterobacter_cloacae.html
+2025-11-20 11:13:35,159 [INFO] [109/423] Fetching species Enterobacter dissolvens (241) after 0.50s delay
+2025-11-20 11:13:35,904 [INFO] Downloaded species Enterobacter dissolvens (241) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/241_enterobacter_dissolvens.html
+2025-11-20 11:13:35,905 [INFO] [110/423] Fetching species Enterobacter gergoviae (242) after 0.50s delay
+2025-11-20 11:13:36,544 [INFO] Downloaded species Enterobacter gergoviae (242) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/242_enterobacter_gergoviae.html
+2025-11-20 11:13:36,548 [INFO] [111/423] Fetching species Enterobacter hormaechei (243) after 0.50s delay
+2025-11-20 11:13:37,182 [INFO] Downloaded species Enterobacter hormaechei (243) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/243_enterobacter_hormaechei.html
+2025-11-20 11:13:37,183 [INFO] [112/423] Fetching species Enterobacter intermedium (244) after 0.50s delay
+2025-11-20 11:13:37,819 [INFO] Downloaded species Enterobacter intermedium (244) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/244_enterobacter_intermedium.html
+2025-11-20 11:13:37,821 [INFO] [113/423] Fetching species Enterobacter kobei (245) after 0.50s delay
+2025-11-20 11:13:38,469 [INFO] Downloaded species Enterobacter kobei (245) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/245_enterobacter_kobei.html
+2025-11-20 11:13:38,470 [INFO] [114/423] Fetching species Enterobacter ludwigii (246) after 0.50s delay
+2025-11-20 11:13:39,140 [INFO] Downloaded species Enterobacter ludwigii (246) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/246_enterobacter_ludwigii.html
+2025-11-20 11:13:39,141 [INFO] [115/423] Fetching species Enterobacter sakazakii (247) after 0.50s delay
+2025-11-20 11:13:39,820 [INFO] Downloaded species Enterobacter sakazakii (247) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/247_enterobacter_sakazakii.html
+2025-11-20 11:13:39,821 [INFO] [116/423] Fetching species Enterobacter taylorae (249) after 0.50s delay
+2025-11-20 11:13:40,449 [INFO] Downloaded species Enterobacter taylorae (249) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/249_enterobacter_taylorae.html
+2025-11-20 11:13:40,451 [INFO] [117/423] Fetching species Enterocloster clostridioforme (625) after 0.50s delay
+2025-11-20 11:13:41,094 [INFO] Downloaded species Enterocloster clostridioforme (625) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/625_enterocloster_clostridioforme.html
+2025-11-20 11:13:41,094 [INFO] [118/423] Fetching species Enterococcus avium (250) after 0.50s delay
+2025-11-20 11:13:41,843 [INFO] Downloaded species Enterococcus avium (250) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/250_enterococcus_avium.html
+2025-11-20 11:13:41,844 [INFO] [119/423] Fetching species Enterococcus casseliflavus (251) after 0.50s delay
+2025-11-20 11:13:42,566 [INFO] Downloaded species Enterococcus casseliflavus (251) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/251_enterococcus_casseliflavus.html
+2025-11-20 11:13:42,567 [INFO] [120/423] Fetching species Enterococcus cecorum (252) after 0.50s delay
+2025-11-20 11:13:43,230 [INFO] Downloaded species Enterococcus cecorum (252) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/252_enterococcus_cecorum.html
+2025-11-20 11:13:43,231 [INFO] [121/423] Fetching species Enterococcus durans (253) after 0.50s delay
+2025-11-20 11:13:43,943 [INFO] Downloaded species Enterococcus durans (253) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/253_enterococcus_durans.html
+2025-11-20 11:13:43,944 [INFO] [122/423] Fetching species Enterococcus faecalis (254) after 0.50s delay
+2025-11-20 11:13:44,856 [INFO] Downloaded species Enterococcus faecalis (254) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/254_enterococcus_faecalis.html
+2025-11-20 11:13:44,857 [INFO] [123/423] Fetching species Enterococcus faecalis ATCC 29212 (255) after 0.50s delay
+2025-11-20 11:13:45,659 [INFO] Downloaded species Enterococcus faecalis ATCC 29212 (255) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/255_enterococcus_faecalis_atcc_29212.html
+2025-11-20 11:13:45,660 [INFO] [124/423] Fetching species Enterococcus faecalis ATCC 51299 (256) after 0.50s delay
+2025-11-20 11:13:46,302 [INFO] Downloaded species Enterococcus faecalis ATCC 51299 (256) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/256_enterococcus_faecalis_atcc_51299.html
+2025-11-20 11:13:46,306 [INFO] [125/423] Fetching species Enterococcus faecium (257) after 0.50s delay
+2025-11-20 11:13:47,197 [INFO] Downloaded species Enterococcus faecium (257) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/257_enterococcus_faecium.html
+2025-11-20 11:13:47,198 [INFO] [126/423] Fetching species Enterococcus gallinarum (258) after 0.50s delay
+2025-11-20 11:13:47,950 [INFO] Downloaded species Enterococcus gallinarum (258) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/258_enterococcus_gallinarum.html
+2025-11-20 11:13:47,954 [INFO] [127/423] Fetching species Enterococcus hirae (259) after 0.50s delay
+2025-11-20 11:13:48,704 [INFO] Downloaded species Enterococcus hirae (259) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/259_enterococcus_hirae.html
+2025-11-20 11:13:48,704 [INFO] [128/423] Fetching species Enterococcus lactis (617) after 0.50s delay
+2025-11-20 11:13:49,430 [INFO] Downloaded species Enterococcus lactis (617) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/617_enterococcus_lactis.html
+2025-11-20 11:13:49,431 [INFO] [129/423] Fetching species Enterococcus mundtii (618) after 0.50s delay
+2025-11-20 11:13:50,207 [INFO] Downloaded species Enterococcus mundtii (618) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/618_enterococcus_mundtii.html
+2025-11-20 11:13:50,207 [INFO] [130/423] Fetching species Enterococcus raffinosus (619) after 0.50s delay
+2025-11-20 11:13:50,936 [INFO] Downloaded species Enterococcus raffinosus (619) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/619_enterococcus_raffinosus.html
+2025-11-20 11:13:50,936 [INFO] [131/423] Fetching species Escherichia coli (261) after 0.50s delay
+2025-11-20 11:13:52,019 [INFO] Downloaded species Escherichia coli (261) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/261_escherichia_coli.html
+2025-11-20 11:13:52,020 [INFO] [132/423] Fetching species Escherichia coli ATCC 25922 (262) after 0.50s delay
+2025-11-20 11:13:52,817 [INFO] Downloaded species Escherichia coli ATCC 25922 (262) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/262_escherichia_coli_atcc_25922.html
+2025-11-20 11:13:52,817 [INFO] [133/423] Fetching species Escherichia coli ATCC 35218 (263) after 0.50s delay
+2025-11-20 11:13:53,490 [INFO] Downloaded species Escherichia coli ATCC 35218 (263) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/263_escherichia_coli_atcc_35218.html
+2025-11-20 11:13:53,493 [INFO] [134/423] Fetching species Escherichia coli NCTC 13846 (264) after 0.50s delay
+2025-11-20 11:13:54,205 [INFO] Downloaded species Escherichia coli NCTC 13846 (264) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/264_escherichia_coli_nctc_13846.html
+2025-11-20 11:13:54,208 [INFO] [135/423] Fetching species Finegoldia magna (383) after 0.50s delay
+2025-11-20 11:13:54,850 [INFO] Downloaded species Finegoldia magna (383) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/383_finegoldia_magna.html
+2025-11-20 11:13:54,850 [INFO] [136/423] Fetching species Francisella tularensis (620) after 0.50s delay
+2025-11-20 11:13:55,695 [INFO] Downloaded species Francisella tularensis (620) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/620_francisella_tularensis.html
+2025-11-20 11:13:55,697 [INFO] [137/423] Fetching species Fusarium (Gibberella) fujikuroi SC EUCAST (267) after 0.50s delay
+2025-11-20 11:13:56,351 [INFO] Downloaded species Fusarium (Gibberella) fujikuroi SC EUCAST (267) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/267_fusarium_gibberella_fujikuroi_sc_eucast.html
+2025-11-20 11:13:56,351 [INFO] [138/423] Fetching species Fusarium solani SC EUCAST (268) after 0.50s delay
+2025-11-20 11:13:56,991 [INFO] Downloaded species Fusarium solani SC EUCAST (268) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/268_fusarium_solani_sc_eucast.html
+2025-11-20 11:13:56,993 [INFO] [139/423] Fetching species Fusobacterium mortiferum (269) after 0.50s delay
+2025-11-20 11:13:57,643 [INFO] Downloaded species Fusobacterium mortiferum (269) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/269_fusobacterium_mortiferum.html
+2025-11-20 11:13:57,645 [INFO] [140/423] Fetching species Fusobacterium necrophorum (270) after 0.50s delay
+2025-11-20 11:13:58,394 [INFO] Downloaded species Fusobacterium necrophorum (270) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/270_fusobacterium_necrophorum.html
+2025-11-20 11:13:58,395 [INFO] [141/423] Fetching species Fusobacterium nucleatum (271) after 0.50s delay
+2025-11-20 11:13:59,108 [INFO] Downloaded species Fusobacterium nucleatum (271) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/271_fusobacterium_nucleatum.html
+2025-11-20 11:13:59,109 [INFO] [142/423] Fetching species Fusobacterium varium (273) after 0.50s delay
+2025-11-20 11:13:59,762 [INFO] Downloaded species Fusobacterium varium (273) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/273_fusobacterium_varium.html
+2025-11-20 11:13:59,763 [INFO] [143/423] Fetching species Haemophilus (Glaessarella) parasuis (280) after 0.50s delay
+2025-11-20 11:14:00,453 [INFO] Downloaded species Haemophilus (Glaessarella) parasuis (280) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/280_haemophilus_glaessarella_parasuis.html
+2025-11-20 11:14:00,453 [INFO] [144/423] Fetching species Haemophilus aphrophilus (274) after 0.50s delay
+2025-11-20 11:14:01,092 [INFO] Downloaded species Haemophilus aphrophilus (274) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/274_haemophilus_aphrophilus.html
+2025-11-20 11:14:01,093 [INFO] [145/423] Fetching species Haemophilus influenzae (275) after 0.50s delay
+2025-11-20 11:14:01,985 [INFO] Downloaded species Haemophilus influenzae (275) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/275_haemophilus_influenzae.html
+2025-11-20 11:14:01,986 [INFO] [146/423] Fetching species Haemophilus influenzae ATCC 49247 (276) after 0.50s delay
+2025-11-20 11:14:02,668 [INFO] Downloaded species Haemophilus influenzae ATCC 49247 (276) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/276_haemophilus_influenzae_atcc_49247.html
+2025-11-20 11:14:02,669 [INFO] [147/423] Fetching species Haemophilus influenzae ATCC 49766 (277) after 0.50s delay
+2025-11-20 11:14:03,363 [INFO] Downloaded species Haemophilus influenzae ATCC 49766 (277) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/277_haemophilus_influenzae_atcc_49766.html
+2025-11-20 11:14:03,364 [INFO] [148/423] Fetching species Haemophilus influenzae NCTC 8468 (278) after 0.50s delay
+2025-11-20 11:14:04,009 [INFO] Downloaded species Haemophilus influenzae NCTC 8468 (278) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/278_haemophilus_influenzae_nctc_8468.html
+2025-11-20 11:14:04,010 [INFO] [149/423] Fetching species Haemophilus parainfluenzae (279) after 0.50s delay
+2025-11-20 11:14:04,808 [INFO] Downloaded species Haemophilus parainfluenzae (279) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/279_haemophilus_parainfluenzae.html
+2025-11-20 11:14:04,809 [INFO] [150/423] Fetching species Hafnia alvei (281) after 0.50s delay
+2025-11-20 11:14:05,588 [INFO] Downloaded species Hafnia alvei (281) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/281_hafnia_alvei.html
+2025-11-20 11:14:05,588 [INFO] [151/423] Fetching species Helicobacter pylori (282) after 0.50s delay
+2025-11-20 11:14:06,285 [INFO] Downloaded species Helicobacter pylori (282) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/282_helicobacter_pylori.html
+2025-11-20 11:14:06,286 [INFO] [152/423] Fetching species Histophilus somni (283) after 0.50s delay
+2025-11-20 11:14:06,935 [INFO] Downloaded species Histophilus somni (283) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/283_histophilus_somni.html
+2025-11-20 11:14:06,936 [INFO] [153/423] Fetching species Kingella kingae (284) after 0.50s delay
+2025-11-20 11:14:07,667 [INFO] Downloaded species Kingella kingae (284) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/284_kingella_kingae.html
+2025-11-20 11:14:07,668 [INFO] [154/423] Fetching species Klebsiella aerogenes (285) after 0.50s delay
+2025-11-20 11:14:08,529 [INFO] Downloaded species Klebsiella aerogenes (285) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/285_klebsiella_aerogenes.html
+2025-11-20 11:14:08,530 [INFO] [155/423] Fetching species Klebsiella oxytoca (286) after 0.50s delay
+2025-11-20 11:14:09,491 [INFO] Downloaded species Klebsiella oxytoca (286) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/286_klebsiella_oxytoca.html
+2025-11-20 11:14:09,491 [INFO] [156/423] Fetching species Klebsiella ozaenae (287) after 0.50s delay
+2025-11-20 11:14:10,136 [INFO] Downloaded species Klebsiella ozaenae (287) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/287_klebsiella_ozaenae.html
+2025-11-20 11:14:10,138 [INFO] [157/423] Fetching species Klebsiella pneumoniae (288) after 0.50s delay
+2025-11-20 11:14:11,234 [INFO] Downloaded species Klebsiella pneumoniae (288) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/288_klebsiella_pneumoniae.html
+2025-11-20 11:14:11,235 [INFO] [158/423] Fetching species Klebsiella pneumoniae ATCC 700603 (289) after 0.50s delay
+2025-11-20 11:14:11,974 [INFO] Downloaded species Klebsiella pneumoniae ATCC 700603 (289) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/289_klebsiella_pneumoniae_atcc_700603.html
+2025-11-20 11:14:11,975 [INFO] [159/423] Fetching species Klebsiella terrigena (291) after 0.50s delay
+2025-11-20 11:14:12,650 [INFO] Downloaded species Klebsiella terrigena (291) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/291_klebsiella_terrigena.html
+2025-11-20 11:14:12,650 [INFO] [160/423] Fetching species Klebsiella variicola (292) after 0.50s delay
+2025-11-20 11:14:13,349 [INFO] Downloaded species Klebsiella variicola (292) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/292_klebsiella_variicola.html
+2025-11-20 11:14:13,350 [INFO] [161/423] Fetching species Kocuria kristinae (567) after 0.50s delay
+2025-11-20 11:14:14,049 [INFO] Downloaded species Kocuria kristinae (567) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/567_kocuria_kristinae.html
+2025-11-20 11:14:14,051 [INFO] [162/423] Fetching species Kodamaea ohmeri EUCAST (294) after 0.50s delay
+2025-11-20 11:14:14,710 [INFO] Downloaded species Kodamaea ohmeri EUCAST (294) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/294_kodamaea_ohmeri_eucast.html
+2025-11-20 11:14:14,712 [INFO] [163/423] Fetching species Lactobacillus acidophilus (295) after 0.50s delay
+2025-11-20 11:14:15,360 [INFO] Downloaded species Lactobacillus acidophilus (295) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/295_lactobacillus_acidophilus.html
+2025-11-20 11:14:15,361 [INFO] [164/423] Fetching species Lactobacillus amylovorus (296) after 0.50s delay
+2025-11-20 11:14:16,030 [INFO] Downloaded species Lactobacillus amylovorus (296) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/296_lactobacillus_amylovorus.html
+2025-11-20 11:14:16,032 [INFO] [165/423] Fetching species Lactobacillus animalis (297) after 0.50s delay
+2025-11-20 11:14:16,664 [INFO] Downloaded species Lactobacillus animalis (297) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/297_lactobacillus_animalis.html
+2025-11-20 11:14:16,665 [INFO] [166/423] Fetching species Lactobacillus brevis (298) after 0.50s delay
+2025-11-20 11:14:17,325 [INFO] Downloaded species Lactobacillus brevis (298) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/298_lactobacillus_brevis.html
+2025-11-20 11:14:17,327 [INFO] [167/423] Fetching species Lactobacillus buchneri (299) after 0.50s delay
+2025-11-20 11:14:17,963 [INFO] Downloaded species Lactobacillus buchneri (299) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/299_lactobacillus_buchneri.html
+2025-11-20 11:14:17,964 [INFO] [168/423] Fetching species Lactobacillus casei (300) after 0.50s delay
+2025-11-20 11:14:18,576 [INFO] Downloaded species Lactobacillus casei (300) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/300_lactobacillus_casei.html
+2025-11-20 11:14:18,576 [INFO] [169/423] Fetching species Lactobacillus crispatus (301) after 0.50s delay
+2025-11-20 11:14:19,225 [INFO] Downloaded species Lactobacillus crispatus (301) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/301_lactobacillus_crispatus.html
+2025-11-20 11:14:19,225 [INFO] [170/423] Fetching species Lactobacillus curvatus (302) after 0.50s delay
+2025-11-20 11:14:19,859 [INFO] Downloaded species Lactobacillus curvatus (302) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/302_lactobacillus_curvatus.html
+2025-11-20 11:14:19,861 [INFO] [171/423] Fetching species Lactobacillus delbrueckii (303) after 0.50s delay
+2025-11-20 11:14:20,568 [INFO] Downloaded species Lactobacillus delbrueckii (303) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/303_lactobacillus_delbrueckii.html
+2025-11-20 11:14:20,568 [INFO] [172/423] Fetching species Lactobacillus fermentum (304) after 0.50s delay
+2025-11-20 11:14:21,232 [INFO] Downloaded species Lactobacillus fermentum (304) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/304_lactobacillus_fermentum.html
+2025-11-20 11:14:21,232 [INFO] [173/423] Fetching species Lactobacillus gallinarum (305) after 0.50s delay
+2025-11-20 11:14:21,874 [INFO] Downloaded species Lactobacillus gallinarum (305) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/305_lactobacillus_gallinarum.html
+2025-11-20 11:14:21,875 [INFO] [174/423] Fetching species Lactobacillus gasseri (306) after 0.50s delay
+2025-11-20 11:14:22,579 [INFO] Downloaded species Lactobacillus gasseri (306) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/306_lactobacillus_gasseri.html
+2025-11-20 11:14:22,580 [INFO] [175/423] Fetching species Lactobacillus helveticus (307) after 0.50s delay
+2025-11-20 11:14:23,272 [INFO] Downloaded species Lactobacillus helveticus (307) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/307_lactobacillus_helveticus.html
+2025-11-20 11:14:23,273 [INFO] [176/423] Fetching species Lactobacillus johnsonii (308) after 0.50s delay
+2025-11-20 11:14:23,951 [INFO] Downloaded species Lactobacillus johnsonii (308) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/308_lactobacillus_johnsonii.html
+2025-11-20 11:14:23,952 [INFO] [177/423] Fetching species Lactobacillus lactis (309) after 0.50s delay
+2025-11-20 11:14:24,627 [INFO] Downloaded species Lactobacillus lactis (309) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/309_lactobacillus_lactis.html
+2025-11-20 11:14:24,628 [INFO] [178/423] Fetching species Lactobacillus paracasei (310) after 0.50s delay
+2025-11-20 11:14:25,288 [INFO] Downloaded species Lactobacillus paracasei (310) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/310_lactobacillus_paracasei.html
+2025-11-20 11:14:25,291 [INFO] [179/423] Fetching species Lactobacillus paraplantarum (311) after 0.50s delay
+2025-11-20 11:14:25,926 [INFO] Downloaded species Lactobacillus paraplantarum (311) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/311_lactobacillus_paraplantarum.html
+2025-11-20 11:14:25,926 [INFO] [180/423] Fetching species Lactobacillus pentosus (312) after 0.50s delay
+2025-11-20 11:14:26,591 [INFO] Downloaded species Lactobacillus pentosus (312) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/312_lactobacillus_pentosus.html
+2025-11-20 11:14:26,592 [INFO] [181/423] Fetching species Lactobacillus plantarum (313) after 0.50s delay
+2025-11-20 11:14:27,269 [INFO] Downloaded species Lactobacillus plantarum (313) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/313_lactobacillus_plantarum.html
+2025-11-20 11:14:27,270 [INFO] [182/423] Fetching species Lactobacillus reuteri (314) after 0.50s delay
+2025-11-20 11:14:27,993 [INFO] Downloaded species Lactobacillus reuteri (314) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/314_lactobacillus_reuteri.html
+2025-11-20 11:14:27,993 [INFO] [183/423] Fetching species Lactobacillus rhamnosus (315) after 0.50s delay
+2025-11-20 11:14:28,657 [INFO] Downloaded species Lactobacillus rhamnosus (315) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/315_lactobacillus_rhamnosus.html
+2025-11-20 11:14:28,659 [INFO] [184/423] Fetching species Lactobacillus sakei (316) after 0.50s delay
+2025-11-20 11:14:29,338 [INFO] Downloaded species Lactobacillus sakei (316) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/316_lactobacillus_sakei.html
+2025-11-20 11:14:29,339 [INFO] [185/423] Fetching species Lactobacillus salivarius (317) after 0.50s delay
+2025-11-20 11:14:29,968 [INFO] Downloaded species Lactobacillus salivarius (317) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/317_lactobacillus_salivarius.html
+2025-11-20 11:14:29,969 [INFO] [186/423] Fetching species Lactobacillus spp (318) after 0.50s delay
+2025-11-20 11:14:30,599 [INFO] Downloaded species Lactobacillus spp (318) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/318_lactobacillus_spp.html
+2025-11-20 11:14:30,599 [INFO] [187/423] Fetching species Lactococcus lactis (319) after 0.50s delay
+2025-11-20 11:14:31,285 [INFO] Downloaded species Lactococcus lactis (319) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/319_lactococcus_lactis.html
+2025-11-20 11:14:31,286 [INFO] [188/423] Fetching species Legionella pneumophila (320) after 0.50s delay
+2025-11-20 11:14:31,959 [INFO] Downloaded species Legionella pneumophila (320) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/320_legionella_pneumophila.html
+2025-11-20 11:14:31,959 [INFO] [189/423] Fetching species Listeria monocytogenes (321) after 0.50s delay
+2025-11-20 11:14:32,725 [INFO] Downloaded species Listeria monocytogenes (321) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/321_listeria_monocytogenes.html
+2025-11-20 11:14:32,728 [INFO] [190/423] Fetching species Mannheimia haemolytica (322) after 0.50s delay
+2025-11-20 11:14:33,487 [INFO] Downloaded species Mannheimia haemolytica (322) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/322_mannheimia_haemolytica.html
+2025-11-20 11:14:33,488 [INFO] [191/423] Fetching species Moraxella catarrhalis (323) after 0.50s delay
+2025-11-20 11:14:34,287 [INFO] Downloaded species Moraxella catarrhalis (323) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/323_moraxella_catarrhalis.html
+2025-11-20 11:14:34,289 [INFO] [192/423] Fetching species Morganella morganii (324) after 0.50s delay
+2025-11-20 11:14:35,132 [INFO] Downloaded species Morganella morganii (324) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/324_morganella_morganii.html
+2025-11-20 11:14:35,133 [INFO] [193/423] Fetching species Mycobacterium abscessus (325) after 0.50s delay
+2025-11-20 11:14:35,830 [INFO] Downloaded species Mycobacterium abscessus (325) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/325_mycobacterium_abscessus.html
+2025-11-20 11:14:35,832 [INFO] [194/423] Fetching species Mycobacterium avium (326) after 0.50s delay
+2025-11-20 11:14:36,535 [INFO] Downloaded species Mycobacterium avium (326) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/326_mycobacterium_avium.html
+2025-11-20 11:14:36,536 [INFO] [195/423] Fetching species Mycobacterium avium ATCC 700898 (327) after 0.50s delay
+2025-11-20 11:14:37,229 [INFO] Downloaded species Mycobacterium avium ATCC 700898 (327) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/327_mycobacterium_avium_atcc_700898.html
+2025-11-20 11:14:37,230 [INFO] [196/423] Fetching species Mycobacterium intracellulare (328) after 0.50s delay
+2025-11-20 11:14:37,913 [INFO] Downloaded species Mycobacterium intracellulare (328) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/328_mycobacterium_intracellulare.html
+2025-11-20 11:14:37,914 [INFO] [197/423] Fetching species Mycobacterium marinum (329) after 0.50s delay
+2025-11-20 11:14:38,572 [INFO] Downloaded species Mycobacterium marinum (329) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/329_mycobacterium_marinum.html
+2025-11-20 11:14:38,573 [INFO] [198/423] Fetching species Mycobacterium peregrinum ATCC 700686 (330) after 0.50s delay
+2025-11-20 11:14:39,214 [INFO] Downloaded species Mycobacterium peregrinum ATCC 700686 (330) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/330_mycobacterium_peregrinum_atcc_700686.html
+2025-11-20 11:14:39,217 [INFO] [199/423] Fetching species Mycobacterium tuberculosis (331) after 0.50s delay
+2025-11-20 11:14:39,955 [INFO] Downloaded species Mycobacterium tuberculosis (331) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/331_mycobacterium_tuberculosis.html
+2025-11-20 11:14:39,956 [INFO] [200/423] Fetching species Mycobacterium tuberculosis ATCC 27294 (624) after 0.50s delay
+2025-11-20 11:14:40,666 [INFO] Downloaded species Mycobacterium tuberculosis ATCC 27294 (624) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/624_mycobacterium_tuberculosis_atcc_27294.html
+2025-11-20 11:14:40,666 [INFO] [201/423] Fetching species Mycoplasma bovis (343) after 0.50s delay
+2025-11-20 11:14:41,341 [INFO] Downloaded species Mycoplasma bovis (343) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/343_mycoplasma_bovis.html
+2025-11-20 11:14:41,341 [INFO] [202/423] Fetching species Mycoplasma hyopneumoniae (344) after 0.50s delay
+2025-11-20 11:14:41,991 [INFO] Downloaded species Mycoplasma hyopneumoniae (344) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/344_mycoplasma_hyopneumoniae.html
+2025-11-20 11:14:41,992 [INFO] [203/423] Fetching species Mycoplasma pneumoniae (345) after 0.50s delay
+2025-11-20 11:14:42,722 [INFO] Downloaded species Mycoplasma pneumoniae (345) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/345_mycoplasma_pneumoniae.html
+2025-11-20 11:14:42,723 [INFO] [204/423] Fetching species Neisseria gonorrhoeae (346) after 0.50s delay
+2025-11-20 11:14:43,468 [INFO] Downloaded species Neisseria gonorrhoeae (346) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/346_neisseria_gonorrhoeae.html
+2025-11-20 11:14:43,469 [INFO] [205/423] Fetching species Neisseria meningitidis (347) after 0.50s delay
+2025-11-20 11:14:44,188 [INFO] Downloaded species Neisseria meningitidis (347) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/347_neisseria_meningitidis.html
+2025-11-20 11:14:44,189 [INFO] [206/423] Fetching species Nocardia aboflava (348) after 0.50s delay
+2025-11-20 11:14:44,844 [INFO] Downloaded species Nocardia aboflava (348) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/348_nocardia_aboflava.html
+2025-11-20 11:14:44,845 [INFO] [207/423] Fetching species Nocardia abscessus (349) after 0.50s delay
+2025-11-20 11:14:45,525 [INFO] Downloaded species Nocardia abscessus (349) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/349_nocardia_abscessus.html
+2025-11-20 11:14:45,526 [INFO] [208/423] Fetching species Nocardia aobensis (350) after 0.50s delay
+2025-11-20 11:14:46,161 [INFO] Downloaded species Nocardia aobensis (350) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/350_nocardia_aobensis.html
+2025-11-20 11:14:46,162 [INFO] [209/423] Fetching species Nocardia asiatica (351) after 0.50s delay
+2025-11-20 11:14:46,792 [INFO] Downloaded species Nocardia asiatica (351) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/351_nocardia_asiatica.html
+2025-11-20 11:14:46,793 [INFO] [210/423] Fetching species Nocardia asteroides (352) after 0.50s delay
+2025-11-20 11:14:47,443 [INFO] Downloaded species Nocardia asteroides (352) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/352_nocardia_asteroides.html
+2025-11-20 11:14:47,444 [INFO] [211/423] Fetching species Nocardia brasiliensis (353) after 0.50s delay
+2025-11-20 11:14:48,116 [INFO] Downloaded species Nocardia brasiliensis (353) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/353_nocardia_brasiliensis.html
+2025-11-20 11:14:48,117 [INFO] [212/423] Fetching species Nocardia carnea (354) after 0.50s delay
+2025-11-20 11:14:48,751 [INFO] Downloaded species Nocardia carnea (354) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/354_nocardia_carnea.html
+2025-11-20 11:14:48,753 [INFO] [213/423] Fetching species Nocardia cyriacigeorgica (355) after 0.50s delay
+2025-11-20 11:14:49,418 [INFO] Downloaded species Nocardia cyriacigeorgica (355) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/355_nocardia_cyriacigeorgica.html
+2025-11-20 11:14:49,419 [INFO] [214/423] Fetching species Nocardia farcinica (356) after 0.50s delay
+2025-11-20 11:14:50,073 [INFO] Downloaded species Nocardia farcinica (356) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/356_nocardia_farcinica.html
+2025-11-20 11:14:50,077 [INFO] [215/423] Fetching species Nocardia flavorosea (357) after 0.50s delay
+2025-11-20 11:14:50,733 [INFO] Downloaded species Nocardia flavorosea (357) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/357_nocardia_flavorosea.html
+2025-11-20 11:14:50,733 [INFO] [216/423] Fetching species Nocardia ignorata (358) after 0.50s delay
+2025-11-20 11:14:51,369 [INFO] Downloaded species Nocardia ignorata (358) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/358_nocardia_ignorata.html
+2025-11-20 11:14:51,369 [INFO] [217/423] Fetching species Nocardia niigatensis (359) after 0.50s delay
+2025-11-20 11:14:52,008 [INFO] Downloaded species Nocardia niigatensis (359) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/359_nocardia_niigatensis.html
+2025-11-20 11:14:52,009 [INFO] [218/423] Fetching species Nocardia nova (360) after 0.50s delay
+2025-11-20 11:14:52,664 [INFO] Downloaded species Nocardia nova (360) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/360_nocardia_nova.html
+2025-11-20 11:14:52,665 [INFO] [219/423] Fetching species Nocardia otitidiscaviarum (361) after 0.50s delay
+2025-11-20 11:14:53,324 [INFO] Downloaded species Nocardia otitidiscaviarum (361) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/361_nocardia_otitidiscaviarum.html
+2025-11-20 11:14:53,325 [INFO] [220/423] Fetching species Nocardia pseudobrasiliensis (362) after 0.50s delay
+2025-11-20 11:14:53,960 [INFO] Downloaded species Nocardia pseudobrasiliensis (362) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/362_nocardia_pseudobrasiliensis.html
+2025-11-20 11:14:53,961 [INFO] [221/423] Fetching species Nocardia rhamnosiphila (363) after 0.50s delay
+2025-11-20 11:14:54,597 [INFO] Downloaded species Nocardia rhamnosiphila (363) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/363_nocardia_rhamnosiphila.html
+2025-11-20 11:14:54,597 [INFO] [222/423] Fetching species Nocardia shimofusensis (364) after 0.50s delay
+2025-11-20 11:14:55,231 [INFO] Downloaded species Nocardia shimofusensis (364) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/364_nocardia_shimofusensis.html
+2025-11-20 11:14:55,231 [INFO] [223/423] Fetching species Nocardia sienata (365) after 0.50s delay
+2025-11-20 11:14:55,863 [INFO] Downloaded species Nocardia sienata (365) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/365_nocardia_sienata.html
+2025-11-20 11:14:55,864 [INFO] [224/423] Fetching species Nocardia spp (366) after 0.50s delay
+2025-11-20 11:14:56,513 [INFO] Downloaded species Nocardia spp (366) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/366_nocardia_spp.html
+2025-11-20 11:14:56,514 [INFO] [225/423] Fetching species Nocardia takedensis (367) after 0.50s delay
+2025-11-20 11:14:57,167 [INFO] Downloaded species Nocardia takedensis (367) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/367_nocardia_takedensis.html
+2025-11-20 11:14:57,168 [INFO] [226/423] Fetching species Nocardia transvalensis (368) after 0.50s delay
+2025-11-20 11:14:57,807 [INFO] Downloaded species Nocardia transvalensis (368) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/368_nocardia_transvalensis.html
+2025-11-20 11:14:57,808 [INFO] [227/423] Fetching species Nocardia veterana (369) after 0.50s delay
+2025-11-20 11:14:58,445 [INFO] Downloaded species Nocardia veterana (369) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/369_nocardia_veterana.html
+2025-11-20 11:14:58,445 [INFO] [228/423] Fetching species Nocarida asiatica (370) after 0.50s delay
+2025-11-20 11:14:59,132 [INFO] Downloaded species Nocarida asiatica (370) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/370_nocarida_asiatica.html
+2025-11-20 11:14:59,133 [INFO] [229/423] Fetching species Pantoea agglomerans (371) after 0.50s delay
+2025-11-20 11:14:59,816 [INFO] Downloaded species Pantoea agglomerans (371) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/371_pantoea_agglomerans.html
+2025-11-20 11:14:59,816 [INFO] [230/423] Fetching species Parabacteroides distasonis (60) after 0.50s delay
+2025-11-20 11:15:00,477 [INFO] Downloaded species Parabacteroides distasonis (60) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/60_parabacteroides_distasonis.html
+2025-11-20 11:15:00,477 [INFO] [231/423] Fetching species Parabacteroides goldsteinii (555) after 0.50s delay
+2025-11-20 11:15:01,105 [INFO] Downloaded species Parabacteroides goldsteinii (555) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/555_parabacteroides_goldsteinii.html
+2025-11-20 11:15:01,106 [INFO] [232/423] Fetching species Parabacteroides merdae (559) after 0.50s delay
+2025-11-20 11:15:01,771 [INFO] Downloaded species Parabacteroides merdae (559) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/559_parabacteroides_merdae.html
+2025-11-20 11:15:01,772 [INFO] [233/423] Fetching species Parabacteroides merdae (B. merdae) (68) after 0.50s delay
+2025-11-20 11:15:02,417 [INFO] Downloaded species Parabacteroides merdae (B. merdae) (68) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/68_parabacteroides_merdae_b_merdae.html
+2025-11-20 11:15:02,417 [INFO] [234/423] Fetching species Parvimonas micra (557) after 0.50s delay
+2025-11-20 11:15:03,059 [INFO] Downloaded species Parvimonas micra (557) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/557_parvimonas_micra.html
+2025-11-20 11:15:03,060 [INFO] [235/423] Fetching species Pasteurella aerogenes (52) after 0.50s delay
+2025-11-20 11:15:03,690 [INFO] Downloaded species Pasteurella aerogenes (52) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/52_pasteurella_aerogenes.html
+2025-11-20 11:15:03,690 [INFO] [236/423] Fetching species Pasteurella canis (373) after 0.50s delay
+2025-11-20 11:15:04,324 [INFO] Downloaded species Pasteurella canis (373) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/373_pasteurella_canis.html
+2025-11-20 11:15:04,325 [INFO] [237/423] Fetching species Pasteurella dagmatis (374) after 0.50s delay
+2025-11-20 11:15:04,976 [INFO] Downloaded species Pasteurella dagmatis (374) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/374_pasteurella_dagmatis.html
+2025-11-20 11:15:04,976 [INFO] [238/423] Fetching species Pasteurella multocida (375) after 0.50s delay
+2025-11-20 11:15:05,866 [INFO] Downloaded species Pasteurella multocida (375) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/375_pasteurella_multocida.html
+2025-11-20 11:15:05,866 [INFO] [239/423] Fetching species Pasteurella stomatis (377) after 0.50s delay
+2025-11-20 11:15:06,535 [INFO] Downloaded species Pasteurella stomatis (377) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/377_pasteurella_stomatis.html
+2025-11-20 11:15:06,536 [INFO] [240/423] Fetching species Pediococcus acidilactici (378) after 0.50s delay
+2025-11-20 11:15:07,179 [INFO] Downloaded species Pediococcus acidilactici (378) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/378_pediococcus_acidilactici.html
+2025-11-20 11:15:07,180 [INFO] [241/423] Fetching species Pediococcus pentosaceus (379) after 0.50s delay
+2025-11-20 11:15:07,812 [INFO] Downloaded species Pediococcus pentosaceus (379) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/379_pediococcus_pentosaceus.html
+2025-11-20 11:15:07,813 [INFO] [242/423] Fetching species Peptoniphilus harei (558) after 0.50s delay
+2025-11-20 11:15:08,451 [INFO] Downloaded species Peptoniphilus harei (558) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/558_peptoniphilus_harei.html
+2025-11-20 11:15:08,452 [INFO] [243/423] Fetching species Peptostreptococcus anaerobius (381) after 0.50s delay
+2025-11-20 11:15:09,102 [INFO] Downloaded species Peptostreptococcus anaerobius (381) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/381_peptostreptococcus_anaerobius.html
+2025-11-20 11:15:09,102 [INFO] [244/423] Fetching species Peptostreptococcus asacchoralyticus (382) after 0.50s delay
+2025-11-20 11:15:09,758 [INFO] Downloaded species Peptostreptococcus asacchoralyticus (382) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/382_peptostreptococcus_asacchoralyticus.html
+2025-11-20 11:15:09,759 [INFO] [245/423] Fetching species Pichia anomala EUCAST (387) after 0.50s delay
+2025-11-20 11:15:10,393 [INFO] Downloaded species Pichia anomala EUCAST (387) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/387_pichia_anomala_eucast.html
+2025-11-20 11:15:10,393 [INFO] [246/423] Fetching species Plesiomonas shigelloides (388) after 0.50s delay
+2025-11-20 11:15:11,069 [INFO] Downloaded species Plesiomonas shigelloides (388) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/388_plesiomonas_shigelloides.html
+2025-11-20 11:15:11,069 [INFO] [247/423] Fetching species Porphyromonas asaccharolytica (389) after 0.50s delay
+2025-11-20 11:15:11,734 [INFO] Downloaded species Porphyromonas asaccharolytica (389) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/389_porphyromonas_asaccharolytica.html
+2025-11-20 11:15:11,734 [INFO] [248/423] Fetching species Prevotella bivia (391) after 0.50s delay
+2025-11-20 11:15:12,388 [INFO] Downloaded species Prevotella bivia (391) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/391_prevotella_bivia.html
+2025-11-20 11:15:12,389 [INFO] [249/423] Fetching species Prevotella buccae (392) after 0.50s delay
+2025-11-20 11:15:13,028 [INFO] Downloaded species Prevotella buccae (392) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/392_prevotella_buccae.html
+2025-11-20 11:15:13,028 [INFO] [250/423] Fetching species Prevotella corporis (393) after 0.50s delay
+2025-11-20 11:15:13,658 [INFO] Downloaded species Prevotella corporis (393) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/393_prevotella_corporis.html
+2025-11-20 11:15:13,658 [INFO] [251/423] Fetching species Prevotella denticola (607) after 0.50s delay
+2025-11-20 11:15:14,295 [INFO] Downloaded species Prevotella denticola (607) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/607_prevotella_denticola.html
+2025-11-20 11:15:14,296 [INFO] [252/423] Fetching species Prevotella disiens (394) after 0.50s delay
+2025-11-20 11:15:14,930 [INFO] Downloaded species Prevotella disiens (394) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/394_prevotella_disiens.html
+2025-11-20 11:15:14,930 [INFO] [253/423] Fetching species Prevotella heparinolytica (609) after 0.50s delay
+2025-11-20 11:15:15,558 [INFO] Downloaded species Prevotella heparinolytica (609) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/609_prevotella_heparinolytica.html
+2025-11-20 11:15:15,559 [INFO] [254/423] Fetching species Prevotella intermedia (395) after 0.50s delay
+2025-11-20 11:15:16,203 [INFO] Downloaded species Prevotella intermedia (395) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/395_prevotella_intermedia.html
+2025-11-20 11:15:16,204 [INFO] [255/423] Fetching species Prevotella loeschei (396) after 0.50s delay
+2025-11-20 11:15:16,835 [INFO] Downloaded species Prevotella loeschei (396) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/396_prevotella_loeschei.html
+2025-11-20 11:15:16,837 [INFO] [256/423] Fetching species Prevotella melaninogenica (397) after 0.50s delay
+2025-11-20 11:15:17,501 [INFO] Downloaded species Prevotella melaninogenica (397) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/397_prevotella_melaninogenica.html
+2025-11-20 11:15:17,501 [INFO] [257/423] Fetching species Prevotella nanceiensis (608) after 0.50s delay
+2025-11-20 11:15:18,140 [INFO] Downloaded species Prevotella nanceiensis (608) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/608_prevotella_nanceiensis.html
+2025-11-20 11:15:18,141 [INFO] [258/423] Fetching species Prevotella oralis (398) after 0.50s delay
+2025-11-20 11:15:18,772 [INFO] Downloaded species Prevotella oralis (398) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/398_prevotella_oralis.html
+2025-11-20 11:15:18,772 [INFO] [259/423] Fetching species Prevotella spp beta lactamase neg (400) after 0.50s delay
+2025-11-20 11:15:19,419 [INFO] Downloaded species Prevotella spp beta lactamase neg (400) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/400_prevotella_spp_beta_lactamase_neg.html
+2025-11-20 11:15:19,423 [INFO] [260/423] Fetching species Prevotella spp beta lactamase pos (401) after 0.50s delay
+2025-11-20 11:15:20,059 [INFO] Downloaded species Prevotella spp beta lactamase pos (401) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/401_prevotella_spp_beta_lactamase_pos.html
+2025-11-20 11:15:20,059 [INFO] [261/423] Fetching species Proteus mirabilis (404) after 0.50s delay
+2025-11-20 11:15:20,853 [INFO] Downloaded species Proteus mirabilis (404) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/404_proteus_mirabilis.html
+2025-11-20 11:15:20,854 [INFO] [262/423] Fetching species Proteus penneri (405) after 0.50s delay
+2025-11-20 11:15:21,511 [INFO] Downloaded species Proteus penneri (405) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/405_proteus_penneri.html
+2025-11-20 11:15:21,512 [INFO] [263/423] Fetching species Proteus vulgaris (407) after 0.50s delay
+2025-11-20 11:15:22,355 [INFO] Downloaded species Proteus vulgaris (407) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/407_proteus_vulgaris.html
+2025-11-20 11:15:22,355 [INFO] [264/423] Fetching species Providencia rettgeri (408) after 0.50s delay
+2025-11-20 11:15:23,058 [INFO] Downloaded species Providencia rettgeri (408) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/408_providencia_rettgeri.html
+2025-11-20 11:15:23,061 [INFO] [265/423] Fetching species Providencia stuartii (410) after 0.50s delay
+2025-11-20 11:15:23,806 [INFO] Downloaded species Providencia stuartii (410) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/410_providencia_stuartii.html
+2025-11-20 11:15:23,808 [INFO] [266/423] Fetching species Pseudoglutamicibacter cumminsii (613) after 0.50s delay
+2025-11-20 11:15:24,447 [INFO] Downloaded species Pseudoglutamicibacter cumminsii (613) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/613_pseudoglutamicibacter_cumminsii.html
+2025-11-20 11:15:24,448 [INFO] [267/423] Fetching species Pseudomonas aeruginosa (411) after 0.50s delay
+2025-11-20 11:15:25,408 [INFO] Downloaded species Pseudomonas aeruginosa (411) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/411_pseudomonas_aeruginosa.html
+2025-11-20 11:15:25,408 [INFO] [268/423] Fetching species Pseudomonas aeruginosa ATCC 27853 (412) after 0.50s delay
+2025-11-20 11:15:26,164 [INFO] Downloaded species Pseudomonas aeruginosa ATCC 27853 (412) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/412_pseudomonas_aeruginosa_atcc_27853.html
+2025-11-20 11:15:26,166 [INFO] [269/423] Fetching species Pseudomonas fluorescens group (413) after 0.50s delay
+2025-11-20 11:15:26,900 [INFO] Downloaded species Pseudomonas fluorescens group (413) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/413_pseudomonas_fluorescens_group.html
+2025-11-20 11:15:26,900 [INFO] [270/423] Fetching species Pseudomonas putida group (414) after 0.50s delay
+2025-11-20 11:15:27,570 [INFO] Downloaded species Pseudomonas putida group (414) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/414_pseudomonas_putida_group.html
+2025-11-20 11:15:27,571 [INFO] [271/423] Fetching species Pseudomonas spp (non-aeruginosa) (415) after 0.50s delay
+2025-11-20 11:15:28,207 [INFO] Downloaded species Pseudomonas spp (non-aeruginosa) (415) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/415_pseudomonas_spp_non_aeruginosa.html
+2025-11-20 11:15:28,207 [INFO] [272/423] Fetching species Pseudomonas stutzeri group (416) after 0.50s delay
+2025-11-20 11:15:28,901 [INFO] Downloaded species Pseudomonas stutzeri group (416) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/416_pseudomonas_stutzeri_group.html
+2025-11-20 11:15:28,901 [INFO] [273/423] Fetching species Raoultella ornithinolytica (417) after 0.50s delay
+2025-11-20 11:15:29,548 [INFO] Downloaded species Raoultella ornithinolytica (417) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/417_raoultella_ornithinolytica.html
+2025-11-20 11:15:29,549 [INFO] [274/423] Fetching species Raoultella planticola (418) after 0.50s delay
+2025-11-20 11:15:30,185 [INFO] Downloaded species Raoultella planticola (418) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/418_raoultella_planticola.html
+2025-11-20 11:15:30,185 [INFO] [275/423] Fetching species Rhodotorula mucilaginosa EUCAST (420) after 0.50s delay
+2025-11-20 11:15:30,847 [INFO] Downloaded species Rhodotorula mucilaginosa EUCAST (420) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/420_rhodotorula_mucilaginosa_eucast.html
+2025-11-20 11:15:30,848 [INFO] [276/423] Fetching species Rothia aeria (568) after 0.50s delay
+2025-11-20 11:15:31,540 [INFO] Downloaded species Rothia aeria (568) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/568_rothia_aeria.html
+2025-11-20 11:15:31,553 [INFO] [277/423] Fetching species Rothia amarae (569) after 0.50s delay
+2025-11-20 11:15:32,208 [INFO] Downloaded species Rothia amarae (569) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/569_rothia_amarae.html
+2025-11-20 11:15:32,211 [INFO] [278/423] Fetching species Rothia dentocariosa (570) after 0.50s delay
+2025-11-20 11:15:32,933 [INFO] Downloaded species Rothia dentocariosa (570) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/570_rothia_dentocariosa.html
+2025-11-20 11:15:32,934 [INFO] [279/423] Fetching species Rothia mucilaginosa (571) after 0.50s delay
+2025-11-20 11:15:33,669 [INFO] Downloaded species Rothia mucilaginosa (571) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/571_rothia_mucilaginosa.html
+2025-11-20 11:15:33,670 [INFO] [280/423] Fetching species Rothia nasimurium (572) after 0.50s delay
+2025-11-20 11:15:34,314 [INFO] Downloaded species Rothia nasimurium (572) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/572_rothia_nasimurium.html
+2025-11-20 11:15:34,317 [INFO] [281/423] Fetching species Rothia terrae (574) after 0.50s delay
+2025-11-20 11:15:34,966 [INFO] Downloaded species Rothia terrae (574) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/574_rothia_terrae.html
+2025-11-20 11:15:34,967 [INFO] [282/423] Fetching species Saccharomyces cerevisiae EUCAST (423) after 0.50s delay
+2025-11-20 11:15:35,618 [INFO] Downloaded species Saccharomyces cerevisiae EUCAST (423) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/423_saccharomyces_cerevisiae_eucast.html
+2025-11-20 11:15:35,619 [INFO] [283/423] Fetching species Salmonella agona (525) after 0.50s delay
+2025-11-20 11:15:36,282 [INFO] Downloaded species Salmonella agona (525) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/525_salmonella_agona.html
+2025-11-20 11:15:36,283 [INFO] [284/423] Fetching species Salmonella anatum (526) after 0.50s delay
+2025-11-20 11:15:36,943 [INFO] Downloaded species Salmonella anatum (526) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/526_salmonella_anatum.html
+2025-11-20 11:15:36,944 [INFO] [285/423] Fetching species Salmonella bareilly (527) after 0.50s delay
+2025-11-20 11:15:37,606 [INFO] Downloaded species Salmonella bareilly (527) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/527_salmonella_bareilly.html
+2025-11-20 11:15:37,606 [INFO] [286/423] Fetching species Salmonella berta (528) after 0.50s delay
+2025-11-20 11:15:38,270 [INFO] Downloaded species Salmonella berta (528) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/528_salmonella_berta.html
+2025-11-20 11:15:38,271 [INFO] [287/423] Fetching species Salmonella braenderup (529) after 0.50s delay
+2025-11-20 11:15:38,934 [INFO] Downloaded species Salmonella braenderup (529) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/529_salmonella_braenderup.html
+2025-11-20 11:15:38,935 [INFO] [288/423] Fetching species Salmonella derby (530) after 0.50s delay
+2025-11-20 11:15:39,592 [INFO] Downloaded species Salmonella derby (530) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/530_salmonella_derby.html
+2025-11-20 11:15:39,593 [INFO] [289/423] Fetching species Salmonella Dublin (425) after 0.50s delay
+2025-11-20 11:15:40,225 [INFO] Downloaded species Salmonella Dublin (425) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/425_salmonella_dublin.html
+2025-11-20 11:15:40,225 [INFO] [290/423] Fetching species Salmonella enterica (431) after 0.50s delay
+2025-11-20 11:15:40,971 [INFO] Downloaded species Salmonella enterica (431) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/431_salmonella_enterica.html
+2025-11-20 11:15:40,972 [INFO] [291/423] Fetching species Salmonella Enteritidis (426) after 0.50s delay
+2025-11-20 11:15:41,590 [INFO] Downloaded species Salmonella Enteritidis (426) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/426_salmonella_enteritidis.html
+2025-11-20 11:15:41,591 [INFO] [292/423] Fetching species Salmonella Group B (427) after 0.50s delay
+2025-11-20 11:15:42,215 [INFO] Downloaded species Salmonella Group B (427) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/427_salmonella_group_b.html
+2025-11-20 11:15:42,216 [INFO] [293/423] Fetching species Salmonella Group C (428) after 0.50s delay
+2025-11-20 11:15:42,937 [INFO] Downloaded species Salmonella Group C (428) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/428_salmonella_group_c.html
+2025-11-20 11:15:42,947 [INFO] [294/423] Fetching species Salmonella Group D (429) after 0.50s delay
+2025-11-20 11:15:43,600 [INFO] Downloaded species Salmonella Group D (429) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/429_salmonella_group_d.html
+2025-11-20 11:15:43,603 [INFO] [295/423] Fetching species Salmonella hadar (531) after 0.50s delay
+2025-11-20 11:15:44,205 [INFO] Downloaded species Salmonella hadar (531) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/531_salmonella_hadar.html
+2025-11-20 11:15:44,206 [INFO] [296/423] Fetching species Salmonella hartford (532) after 0.50s delay
+2025-11-20 11:15:44,795 [INFO] Downloaded species Salmonella hartford (532) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/532_salmonella_hartford.html
+2025-11-20 11:15:44,796 [INFO] [297/423] Fetching species Salmonella heidelberg (533) after 0.50s delay
+2025-11-20 11:15:45,442 [INFO] Downloaded species Salmonella heidelberg (533) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/533_salmonella_heidelberg.html
+2025-11-20 11:15:45,443 [INFO] [298/423] Fetching species Salmonella infantis (534) after 0.50s delay
+2025-11-20 11:15:46,108 [INFO] Downloaded species Salmonella infantis (534) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/534_salmonella_infantis.html
+2025-11-20 11:15:46,110 [INFO] [299/423] Fetching species Salmonella javiana (535) after 0.50s delay
+2025-11-20 11:15:46,723 [INFO] Downloaded species Salmonella javiana (535) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/535_salmonella_javiana.html
+2025-11-20 11:15:46,724 [INFO] [300/423] Fetching species Salmonella litchfield (536) after 0.50s delay
+2025-11-20 11:15:47,336 [INFO] Downloaded species Salmonella litchfield (536) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/536_salmonella_litchfield.html
+2025-11-20 11:15:47,337 [INFO] [301/423] Fetching species Salmonella manhattan (537) after 0.50s delay
+2025-11-20 11:15:47,998 [INFO] Downloaded species Salmonella manhattan (537) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/537_salmonella_manhattan.html
+2025-11-20 11:15:47,999 [INFO] [302/423] Fetching species Salmonella mbandaka (538) after 0.50s delay
+2025-11-20 11:15:48,595 [INFO] Downloaded species Salmonella mbandaka (538) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/538_salmonella_mbandaka.html
+2025-11-20 11:15:48,596 [INFO] [303/423] Fetching species Salmonella mississippi (539) after 0.50s delay
+2025-11-20 11:15:49,332 [INFO] Downloaded species Salmonella mississippi (539) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/539_salmonella_mississippi.html
+2025-11-20 11:15:49,336 [INFO] [304/423] Fetching species Salmonella montevideo (540) after 0.50s delay
+2025-11-20 11:15:50,045 [INFO] Downloaded species Salmonella montevideo (540) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/540_salmonella_montevideo.html
+2025-11-20 11:15:50,046 [INFO] [305/423] Fetching species Salmonella muenchen (541) after 0.50s delay
+2025-11-20 11:15:50,736 [INFO] Downloaded species Salmonella muenchen (541) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/541_salmonella_muenchen.html
+2025-11-20 11:15:50,745 [INFO] [306/423] Fetching species Salmonella newport (542) after 0.50s delay
+2025-11-20 11:15:51,401 [INFO] Downloaded species Salmonella newport (542) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/542_salmonella_newport.html
+2025-11-20 11:15:51,401 [INFO] [307/423] Fetching species Salmonella oranienburg (543) after 0.50s delay
+2025-11-20 11:15:51,991 [INFO] Downloaded species Salmonella oranienburg (543) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/543_salmonella_oranienburg.html
+2025-11-20 11:15:51,995 [INFO] [308/423] Fetching species Salmonella panama (544) after 0.50s delay
+2025-11-20 11:15:52,626 [INFO] Downloaded species Salmonella panama (544) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/544_salmonella_panama.html
+2025-11-20 11:15:52,627 [INFO] [309/423] Fetching species Salmonella Paratyphi (430) after 0.50s delay
+2025-11-20 11:15:53,358 [INFO] Downloaded species Salmonella Paratyphi (430) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/430_salmonella_paratyphi.html
+2025-11-20 11:15:53,375 [INFO] [310/423] Fetching species Salmonella poona (545) after 0.50s delay
+2025-11-20 11:15:54,030 [INFO] Downloaded species Salmonella poona (545) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/545_salmonella_poona.html
+2025-11-20 11:15:54,031 [INFO] [311/423] Fetching species Salmonella rubislaw (546) after 0.50s delay
+2025-11-20 11:15:54,640 [INFO] Downloaded species Salmonella rubislaw (546) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/546_salmonella_rubislaw.html
+2025-11-20 11:15:54,641 [INFO] [312/423] Fetching species Salmonella saintpaul (547) after 0.50s delay
+2025-11-20 11:15:55,341 [INFO] Downloaded species Salmonella saintpaul (547) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/547_salmonella_saintpaul.html
+2025-11-20 11:15:55,357 [INFO] [313/423] Fetching species Salmonella sandiego (548) after 0.50s delay
+2025-11-20 11:15:56,020 [INFO] Downloaded species Salmonella sandiego (548) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/548_salmonella_sandiego.html
+2025-11-20 11:15:56,021 [INFO] [314/423] Fetching species Salmonella schwarzengrund (549) after 0.50s delay
+2025-11-20 11:15:56,708 [INFO] Downloaded species Salmonella schwarzengrund (549) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/549_salmonella_schwarzengrund.html
+2025-11-20 11:15:56,709 [INFO] [315/423] Fetching species Salmonella senftenberg (550) after 0.50s delay
+2025-11-20 11:15:57,437 [INFO] Downloaded species Salmonella senftenberg (550) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/550_salmonella_senftenberg.html
+2025-11-20 11:15:57,439 [INFO] [316/423] Fetching species Salmonella spp (522) after 0.50s delay
+2025-11-20 11:15:58,015 [INFO] Downloaded species Salmonella spp (522) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/522_salmonella_spp.html
+2025-11-20 11:15:58,015 [INFO] [317/423] Fetching species Salmonella stanley (551) after 0.50s delay
+2025-11-20 11:15:58,664 [INFO] Downloaded species Salmonella stanley (551) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/551_salmonella_stanley.html
+2025-11-20 11:15:58,697 [INFO] [318/423] Fetching species Salmonella thompson (552) after 0.50s delay
+2025-11-20 11:15:59,337 [INFO] Downloaded species Salmonella thompson (552) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/552_salmonella_thompson.html
+2025-11-20 11:15:59,337 [INFO] [319/423] Fetching species Salmonella Typhi (432) after 0.50s delay
+2025-11-20 11:16:00,050 [INFO] Downloaded species Salmonella Typhi (432) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/432_salmonella_typhi.html
+2025-11-20 11:16:00,051 [INFO] [320/423] Fetching species Salmonella Typhimurium (433) after 0.50s delay
+2025-11-20 11:16:00,726 [INFO] Downloaded species Salmonella Typhimurium (433) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/433_salmonella_typhimurium.html
+2025-11-20 11:16:00,726 [INFO] [321/423] Fetching species Salmonella virchow (553) after 0.50s delay
+2025-11-20 11:16:01,396 [INFO] Downloaded species Salmonella virchow (553) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/553_salmonella_virchow.html
+2025-11-20 11:16:01,414 [INFO] [322/423] Fetching species Serratia ficaria (434) after 0.50s delay
+2025-11-20 11:16:02,082 [INFO] Downloaded species Serratia ficaria (434) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/434_serratia_ficaria.html
+2025-11-20 11:16:02,083 [INFO] [323/423] Fetching species Serratia fonticola (435) after 0.50s delay
+2025-11-20 11:16:02,750 [INFO] Downloaded species Serratia fonticola (435) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/435_serratia_fonticola.html
+2025-11-20 11:16:02,751 [INFO] [324/423] Fetching species Serratia grimesii (436) after 0.50s delay
+2025-11-20 11:16:03,378 [INFO] Downloaded species Serratia grimesii (436) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/436_serratia_grimesii.html
+2025-11-20 11:16:03,378 [INFO] [325/423] Fetching species Serratia liquefaciens (437) after 0.50s delay
+2025-11-20 11:16:04,053 [INFO] Downloaded species Serratia liquefaciens (437) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/437_serratia_liquefaciens.html
+2025-11-20 11:16:04,053 [INFO] [326/423] Fetching species Serratia marcescens (438) after 0.50s delay
+2025-11-20 11:16:04,808 [INFO] Downloaded species Serratia marcescens (438) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/438_serratia_marcescens.html
+2025-11-20 11:16:04,809 [INFO] [327/423] Fetching species Serratia odorifera (439) after 0.50s delay
+2025-11-20 11:16:05,386 [INFO] Downloaded species Serratia odorifera (439) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/439_serratia_odorifera.html
+2025-11-20 11:16:05,386 [INFO] [328/423] Fetching species Serratia plymuthica (440) after 0.50s delay
+2025-11-20 11:16:06,027 [INFO] Downloaded species Serratia plymuthica (440) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/440_serratia_plymuthica.html
+2025-11-20 11:16:06,027 [INFO] [329/423] Fetching species Serratia rubidaea (441) after 0.50s delay
+2025-11-20 11:16:06,692 [INFO] Downloaded species Serratia rubidaea (441) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/441_serratia_rubidaea.html
+2025-11-20 11:16:06,693 [INFO] [330/423] Fetching species Serratia ureilytica (443) after 0.50s delay
+2025-11-20 11:16:07,334 [INFO] Downloaded species Serratia ureilytica (443) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/443_serratia_ureilytica.html
+2025-11-20 11:16:07,335 [INFO] [331/423] Fetching species Shigella boydii (444) after 0.50s delay
+2025-11-20 11:16:07,992 [INFO] Downloaded species Shigella boydii (444) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/444_shigella_boydii.html
+2025-11-20 11:16:07,993 [INFO] [332/423] Fetching species Shigella dysenteriae (445) after 0.50s delay
+2025-11-20 11:16:08,655 [INFO] Downloaded species Shigella dysenteriae (445) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/445_shigella_dysenteriae.html
+2025-11-20 11:16:08,656 [INFO] [333/423] Fetching species Shigella flexneri (446) after 0.50s delay
+2025-11-20 11:16:09,360 [INFO] Downloaded species Shigella flexneri (446) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/446_shigella_flexneri.html
+2025-11-20 11:16:09,364 [INFO] [334/423] Fetching species Shigella sonnei (447) after 0.50s delay
+2025-11-20 11:16:10,061 [INFO] Downloaded species Shigella sonnei (447) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/447_shigella_sonnei.html
+2025-11-20 11:16:10,062 [INFO] [335/423] Fetching species Shigella spp (448) after 0.50s delay
+2025-11-20 11:16:10,887 [INFO] Downloaded species Shigella spp (448) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/448_shigella_spp.html
+2025-11-20 11:16:10,888 [INFO] [336/423] Fetching species Staphylococcus argenteus (622) after 0.50s delay
+2025-11-20 11:16:11,872 [INFO] Downloaded species Staphylococcus argenteus (622) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/622_staphylococcus_argenteus.html
+2025-11-20 11:16:11,874 [INFO] [337/423] Fetching species Staphylococcus aureus (449) after 0.50s delay
+2025-11-20 11:16:14,278 [INFO] Downloaded species Staphylococcus aureus (449) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/449_staphylococcus_aureus.html
+2025-11-20 11:16:14,279 [INFO] [338/423] Fetching species Staphylococcus aureus ATCC 25923 (450) after 0.50s delay
+2025-11-20 11:16:14,919 [INFO] Downloaded species Staphylococcus aureus ATCC 25923 (450) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/450_staphylococcus_aureus_atcc_25923.html
+2025-11-20 11:16:14,920 [INFO] [339/423] Fetching species Staphylococcus aureus ATCC 29213 (451) after 0.50s delay
+2025-11-20 11:16:15,728 [INFO] Downloaded species Staphylococcus aureus ATCC 29213 (451) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/451_staphylococcus_aureus_atcc_29213.html
+2025-11-20 11:16:15,729 [INFO] [340/423] Fetching species Staphylococcus aureus MRSA (452) after 0.50s delay
+2025-11-20 11:16:16,412 [INFO] Downloaded species Staphylococcus aureus MRSA (452) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/452_staphylococcus_aureus_mrsa.html
+2025-11-20 11:16:16,414 [INFO] [341/423] Fetching species Staphylococcus aureus MSSA (453) after 0.50s delay
+2025-11-20 11:16:17,215 [INFO] Downloaded species Staphylococcus aureus MSSA (453) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/453_staphylococcus_aureus_mssa.html
+2025-11-20 11:16:17,217 [INFO] [342/423] Fetching species Staphylococcus aureus NCTC 12493 (454) after 0.50s delay
+2025-11-20 11:16:18,021 [INFO] Downloaded species Staphylococcus aureus NCTC 12493 (454) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/454_staphylococcus_aureus_nctc_12493.html
+2025-11-20 11:16:18,022 [INFO] [343/423] Fetching species Staphylococcus auricularis (455) after 0.50s delay
+2025-11-20 11:16:18,825 [INFO] Downloaded species Staphylococcus auricularis (455) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/455_staphylococcus_auricularis.html
+2025-11-20 11:16:18,826 [INFO] [344/423] Fetching species Staphylococcus capitis (456) after 0.50s delay
+2025-11-20 11:16:19,742 [INFO] Downloaded species Staphylococcus capitis (456) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/456_staphylococcus_capitis.html
+2025-11-20 11:16:19,742 [INFO] [345/423] Fetching species Staphylococcus caprae (457) after 0.50s delay
+2025-11-20 11:16:20,408 [INFO] Downloaded species Staphylococcus caprae (457) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/457_staphylococcus_caprae.html
+2025-11-20 11:16:20,409 [INFO] [346/423] Fetching species Staphylococcus coagulase negative (458) after 0.50s delay
+2025-11-20 11:16:21,103 [INFO] Downloaded species Staphylococcus coagulase negative (458) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/458_staphylococcus_coagulase_negative.html
+2025-11-20 11:16:21,104 [INFO] [347/423] Fetching species Staphylococcus coagulase negative MRSE (459) after 0.50s delay
+2025-11-20 11:16:21,735 [INFO] Downloaded species Staphylococcus coagulase negative MRSE (459) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/459_staphylococcus_coagulase_negative_mrse.html
+2025-11-20 11:16:21,767 [INFO] [348/423] Fetching species Staphylococcus cohnii (460) after 0.50s delay
+2025-11-20 11:16:22,449 [INFO] Downloaded species Staphylococcus cohnii (460) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/460_staphylococcus_cohnii.html
+2025-11-20 11:16:22,450 [INFO] [349/423] Fetching species Staphylococcus epidermidis (461) after 0.50s delay
+2025-11-20 11:16:23,317 [INFO] Downloaded species Staphylococcus epidermidis (461) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/461_staphylococcus_epidermidis.html
+2025-11-20 11:16:23,317 [INFO] [350/423] Fetching species Staphylococcus epidermidis MRSE (462) after 0.50s delay
+2025-11-20 11:16:23,982 [INFO] Downloaded species Staphylococcus epidermidis MRSE (462) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/462_staphylococcus_epidermidis_mrse.html
+2025-11-20 11:16:24,083 [INFO] [351/423] Fetching species Staphylococcus epidermidis MSSE (463) after 0.50s delay
+2025-11-20 11:16:24,861 [INFO] Downloaded species Staphylococcus epidermidis MSSE (463) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/463_staphylococcus_epidermidis_msse.html
+2025-11-20 11:16:24,861 [INFO] [352/423] Fetching species Staphylococcus felis (464) after 0.50s delay
+2025-11-20 11:16:25,504 [INFO] Downloaded species Staphylococcus felis (464) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/464_staphylococcus_felis.html
+2025-11-20 11:16:25,505 [INFO] [353/423] Fetching species Staphylococcus haemolyticus (465) after 0.50s delay
+2025-11-20 11:16:26,344 [INFO] Downloaded species Staphylococcus haemolyticus (465) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/465_staphylococcus_haemolyticus.html
+2025-11-20 11:16:26,361 [INFO] [354/423] Fetching species Staphylococcus hominis (466) after 0.50s delay
+2025-11-20 11:16:27,175 [INFO] Downloaded species Staphylococcus hominis (466) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/466_staphylococcus_hominis.html
+2025-11-20 11:16:27,175 [INFO] [355/423] Fetching species Staphylococcus hyicus (467) after 0.50s delay
+2025-11-20 11:16:28,332 [INFO] Downloaded species Staphylococcus hyicus (467) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/467_staphylococcus_hyicus.html
+2025-11-20 11:16:28,333 [INFO] [356/423] Fetching species Staphylococcus intermedius (468) after 0.50s delay
+2025-11-20 11:16:29,955 [INFO] Downloaded species Staphylococcus intermedius (468) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/468_staphylococcus_intermedius.html
+2025-11-20 11:16:29,971 [INFO] [357/423] Fetching species Staphylococcus kloosii (565) after 0.50s delay
+2025-11-20 11:16:30,649 [INFO] Downloaded species Staphylococcus kloosii (565) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/565_staphylococcus_kloosii.html
+2025-11-20 11:16:30,650 [INFO] [358/423] Fetching species Staphylococcus lugdunensis (469) after 0.50s delay
+2025-11-20 11:16:31,495 [INFO] Downloaded species Staphylococcus lugdunensis (469) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/469_staphylococcus_lugdunensis.html
+2025-11-20 11:16:31,495 [INFO] [359/423] Fetching species Staphylococcus pasteuri (566) after 0.50s delay
+2025-11-20 11:16:32,135 [INFO] Downloaded species Staphylococcus pasteuri (566) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/566_staphylococcus_pasteuri.html
+2025-11-20 11:16:32,135 [INFO] [360/423] Fetching species Staphylococcus pettenkoferi (470) after 0.50s delay
+2025-11-20 11:16:32,790 [INFO] Downloaded species Staphylococcus pettenkoferi (470) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/470_staphylococcus_pettenkoferi.html
+2025-11-20 11:16:32,824 [INFO] [361/423] Fetching species Staphylococcus pseudintermedius (471) after 0.50s delay
+2025-11-20 11:16:33,660 [INFO] Downloaded species Staphylococcus pseudintermedius (471) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/471_staphylococcus_pseudintermedius.html
+2025-11-20 11:16:33,661 [INFO] [362/423] Fetching species Staphylococcus saccharolyticus (472) after 0.50s delay
+2025-11-20 11:16:34,320 [INFO] Downloaded species Staphylococcus saccharolyticus (472) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/472_staphylococcus_saccharolyticus.html
+2025-11-20 11:16:34,321 [INFO] [363/423] Fetching species Staphylococcus saprophyticus (473) after 0.50s delay
+2025-11-20 11:16:35,312 [INFO] Downloaded species Staphylococcus saprophyticus (473) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/473_staphylococcus_saprophyticus.html
+2025-11-20 11:16:35,313 [INFO] [364/423] Fetching species Staphylococcus schleiferi (474) after 0.50s delay
+2025-11-20 11:16:35,951 [INFO] Downloaded species Staphylococcus schleiferi (474) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/474_staphylococcus_schleiferi.html
+2025-11-20 11:16:35,951 [INFO] [365/423] Fetching species Staphylococcus sciuri (475) after 0.50s delay
+2025-11-20 11:16:36,634 [INFO] Downloaded species Staphylococcus sciuri (475) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/475_staphylococcus_sciuri.html
+2025-11-20 11:16:36,636 [INFO] [366/423] Fetching species Staphylococcus simulans (476) after 0.50s delay
+2025-11-20 11:16:37,368 [INFO] Downloaded species Staphylococcus simulans (476) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/476_staphylococcus_simulans.html
+2025-11-20 11:16:37,390 [INFO] [367/423] Fetching species Staphylococcus warneri (477) after 0.50s delay
+2025-11-20 11:16:38,187 [INFO] Downloaded species Staphylococcus warneri (477) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/477_staphylococcus_warneri.html
+2025-11-20 11:16:38,188 [INFO] [368/423] Fetching species Staphylococcus xylosus (478) after 0.50s delay
+2025-11-20 11:16:38,911 [INFO] Downloaded species Staphylococcus xylosus (478) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/478_staphylococcus_xylosus.html
+2025-11-20 11:16:38,912 [INFO] [369/423] Fetching species Stenotrophomonas maltophilia (479) after 0.50s delay
+2025-11-20 11:16:39,777 [INFO] Downloaded species Stenotrophomonas maltophilia (479) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/479_stenotrophomonas_maltophilia.html
+2025-11-20 11:16:39,777 [INFO] [370/423] Fetching species Streptococcus acidominimus (480) after 0.50s delay
+2025-11-20 11:16:40,450 [INFO] Downloaded species Streptococcus acidominimus (480) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/480_streptococcus_acidominimus.html
+2025-11-20 11:16:40,451 [INFO] [371/423] Fetching species Streptococcus agalactiae (481) after 0.50s delay
+2025-11-20 11:16:41,345 [INFO] Downloaded species Streptococcus agalactiae (481) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/481_streptococcus_agalactiae.html
+2025-11-20 11:16:41,345 [INFO] [372/423] Fetching species Streptococcus anginosus (483) after 0.50s delay
+2025-11-20 11:16:42,153 [INFO] Downloaded species Streptococcus anginosus (483) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/483_streptococcus_anginosus.html
+2025-11-20 11:16:42,154 [INFO] [373/423] Fetching species Streptococcus anginosus group (496) after 0.50s delay
+2025-11-20 11:16:42,968 [INFO] Downloaded species Streptococcus anginosus group (496) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/496_streptococcus_anginosus_group.html
+2025-11-20 11:16:42,969 [INFO] [374/423] Fetching species Streptococcus australis (596) after 0.50s delay
+2025-11-20 11:16:43,618 [INFO] Downloaded species Streptococcus australis (596) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/596_streptococcus_australis.html
+2025-11-20 11:16:43,618 [INFO] [375/423] Fetching species Streptococcus bovis (484) after 0.50s delay
+2025-11-20 11:16:44,340 [INFO] Downloaded species Streptococcus bovis (484) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/484_streptococcus_bovis.html
+2025-11-20 11:16:44,341 [INFO] [376/423] Fetching species Streptococcus bovis equinus group (594) after 0.50s delay
+2025-11-20 11:16:45,071 [INFO] Downloaded species Streptococcus bovis equinus group (594) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/594_streptococcus_bovis_equinus_group.html
+2025-11-20 11:16:45,072 [INFO] [377/423] Fetching species Streptococcus canis (485) after 0.50s delay
+2025-11-20 11:16:46,325 [INFO] Downloaded species Streptococcus canis (485) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/485_streptococcus_canis.html
+2025-11-20 11:16:46,326 [INFO] [378/423] Fetching species Streptococcus constellatus (486) after 0.50s delay
+2025-11-20 11:16:47,070 [INFO] Downloaded species Streptococcus constellatus (486) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/486_streptococcus_constellatus.html
+2025-11-20 11:16:47,072 [INFO] [379/423] Fetching species Streptococcus cristatus (597) after 0.50s delay
+2025-11-20 11:16:47,731 [INFO] Downloaded species Streptococcus cristatus (597) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/597_streptococcus_cristatus.html
+2025-11-20 11:16:47,749 [INFO] [380/423] Fetching species Streptococcus dysgalactiae (487) after 0.50s delay
+2025-11-20 11:16:48,523 [INFO] Downloaded species Streptococcus dysgalactiae (487) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/487_streptococcus_dysgalactiae.html
+2025-11-20 11:16:48,523 [INFO] [381/423] Fetching species Streptococcus equi subspecies equi (614) after 0.50s delay
+2025-11-20 11:16:49,269 [INFO] Downloaded species Streptococcus equi subspecies equi (614) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/614_streptococcus_equi_subspecies_equi.html
+2025-11-20 11:16:49,269 [INFO] [382/423] Fetching species Streptococcus equi subspecies zooepidemicus (615) after 0.50s delay
+2025-11-20 11:16:50,063 [INFO] Downloaded species Streptococcus equi subspecies zooepidemicus (615) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/615_streptococcus_equi_subspecies_zooepidemicus.html
+2025-11-20 11:16:50,064 [INFO] [383/423] Fetching species Streptococcus equisimilis (490) after 0.50s delay
+2025-11-20 11:16:50,814 [INFO] Downloaded species Streptococcus equisimilis (490) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/490_streptococcus_equisimilis.html
+2025-11-20 11:16:50,814 [INFO] [384/423] Fetching species Streptococcus gallolyticus (602) after 0.50s delay
+2025-11-20 11:16:51,468 [INFO] Downloaded species Streptococcus gallolyticus (602) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/602_streptococcus_gallolyticus.html
+2025-11-20 11:16:51,469 [INFO] [385/423] Fetching species Streptococcus gordonii (491) after 0.50s delay
+2025-11-20 11:16:52,125 [INFO] Downloaded species Streptococcus gordonii (491) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/491_streptococcus_gordonii.html
+2025-11-20 11:16:52,126 [INFO] [386/423] Fetching species Streptococcus group C (492) after 0.50s delay
+2025-11-20 11:16:52,790 [INFO] Downloaded species Streptococcus group C (492) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/492_streptococcus_group_c.html
+2025-11-20 11:16:52,791 [INFO] [387/423] Fetching species Streptococcus group G (494) after 0.50s delay
+2025-11-20 11:16:53,667 [INFO] Downloaded species Streptococcus group G (494) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/494_streptococcus_group_g.html
+2025-11-20 11:16:53,668 [INFO] [388/423] Fetching species Streptococcus infantarius (603) after 0.50s delay
+2025-11-20 11:16:54,315 [INFO] Downloaded species Streptococcus infantarius (603) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/603_streptococcus_infantarius.html
+2025-11-20 11:16:54,315 [INFO] [389/423] Fetching species Streptococcus infantis (598) after 0.50s delay
+2025-11-20 11:16:54,955 [INFO] Downloaded species Streptococcus infantis (598) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/598_streptococcus_infantis.html
+2025-11-20 11:16:54,956 [INFO] [390/423] Fetching species Streptococcus intermedius (495) after 0.50s delay
+2025-11-20 11:16:55,687 [INFO] Downloaded species Streptococcus intermedius (495) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/495_streptococcus_intermedius.html
+2025-11-20 11:16:55,688 [INFO] [391/423] Fetching species Streptococcus lutetiensis (604) after 0.50s delay
+2025-11-20 11:16:56,347 [INFO] Downloaded species Streptococcus lutetiensis (604) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/604_streptococcus_lutetiensis.html
+2025-11-20 11:16:56,381 [INFO] [392/423] Fetching species Streptococcus massiliensis (599) after 0.50s delay
+2025-11-20 11:16:57,047 [INFO] Downloaded species Streptococcus massiliensis (599) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/599_streptococcus_massiliensis.html
+2025-11-20 11:16:57,048 [INFO] [393/423] Fetching species Streptococcus mitis (497) after 0.50s delay
+2025-11-20 11:16:57,819 [INFO] Downloaded species Streptococcus mitis (497) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/497_streptococcus_mitis.html
+2025-11-20 11:16:57,820 [INFO] [394/423] Fetching species Streptococcus mitis group (591) after 0.50s delay
+2025-11-20 11:16:58,608 [INFO] Downloaded species Streptococcus mitis group (591) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/591_streptococcus_mitis_group.html
+2025-11-20 11:16:58,608 [INFO] [395/423] Fetching species Streptococcus mutans (498) after 0.50s delay
+2025-11-20 11:16:59,344 [INFO] Downloaded species Streptococcus mutans (498) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/498_streptococcus_mutans.html
+2025-11-20 11:16:59,344 [INFO] [396/423] Fetching species Streptococcus mutans group (590) after 0.50s delay
+2025-11-20 11:16:59,949 [INFO] Downloaded species Streptococcus mutans group (590) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/590_streptococcus_mutans_group.html
+2025-11-20 11:16:59,950 [INFO] [397/423] Fetching species Streptococcus oralis (499) after 0.50s delay
+2025-11-20 11:17:00,752 [INFO] Downloaded species Streptococcus oralis (499) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/499_streptococcus_oralis.html
+2025-11-20 11:17:00,753 [INFO] [398/423] Fetching species Streptococcus parasanguinis (500) after 0.50s delay
+2025-11-20 11:17:01,441 [INFO] Downloaded species Streptococcus parasanguinis (500) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/500_streptococcus_parasanguinis.html
+2025-11-20 11:17:01,459 [INFO] [399/423] Fetching species Streptococcus pasteurianus (605) after 0.50s delay
+2025-11-20 11:17:02,812 [INFO] Downloaded species Streptococcus pasteurianus (605) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/605_streptococcus_pasteurianus.html
+2025-11-20 11:17:02,832 [INFO] [400/423] Fetching species Streptococcus peroris (600) after 0.50s delay
+2025-11-20 11:17:03,594 [INFO] Downloaded species Streptococcus peroris (600) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/600_streptococcus_peroris.html
+2025-11-20 11:17:03,595 [INFO] [401/423] Fetching species Streptococcus pneumoniae (501) after 0.50s delay
+2025-11-20 11:17:04,499 [INFO] Downloaded species Streptococcus pneumoniae (501) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/501_streptococcus_pneumoniae.html
+2025-11-20 11:17:04,500 [INFO] [402/423] Fetching species Streptococcus pneumoniae ATCC 49619 (502) after 0.50s delay
+2025-11-20 11:17:05,257 [INFO] Downloaded species Streptococcus pneumoniae ATCC 49619 (502) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/502_streptococcus_pneumoniae_atcc_49619.html
+2025-11-20 11:17:05,257 [INFO] [403/423] Fetching species Streptococcus pseudopneumoniae (601) after 0.50s delay
+2025-11-20 11:17:05,887 [INFO] Downloaded species Streptococcus pseudopneumoniae (601) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/601_streptococcus_pseudopneumoniae.html
+2025-11-20 11:17:05,887 [INFO] [404/423] Fetching species Streptococcus pyogenes (503) after 0.50s delay
+2025-11-20 11:17:06,805 [INFO] Downloaded species Streptococcus pyogenes (503) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/503_streptococcus_pyogenes.html
+2025-11-20 11:17:06,837 [INFO] [405/423] Fetching species Streptococcus pyogenes CCUG 25571 (504) after 0.50s delay
+2025-11-20 11:17:07,623 [INFO] Downloaded species Streptococcus pyogenes CCUG 25571 (504) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/504_streptococcus_pyogenes_ccug_25571.html
+2025-11-20 11:17:07,624 [INFO] [406/423] Fetching species Streptococcus salivarius (505) after 0.50s delay
+2025-11-20 11:17:08,397 [INFO] Downloaded species Streptococcus salivarius (505) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/505_streptococcus_salivarius.html
+2025-11-20 11:17:08,415 [INFO] [407/423] Fetching species Streptococcus salivarius group (592) after 0.50s delay
+2025-11-20 11:17:09,091 [INFO] Downloaded species Streptococcus salivarius group (592) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/592_streptococcus_salivarius_group.html
+2025-11-20 11:17:09,092 [INFO] [408/423] Fetching species Streptococcus sanguinis (506) after 0.50s delay
+2025-11-20 11:17:09,824 [INFO] Downloaded species Streptococcus sanguinis (506) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/506_streptococcus_sanguinis.html
+2025-11-20 11:17:09,824 [INFO] [409/423] Fetching species Streptococcus sanguinis group (593) after 0.50s delay
+2025-11-20 11:17:10,608 [INFO] Downloaded species Streptococcus sanguinis group (593) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/593_streptococcus_sanguinis_group.html
+2025-11-20 11:17:10,608 [INFO] [410/423] Fetching species Streptococcus suis (508) after 0.50s delay
+2025-11-20 11:17:11,333 [INFO] Downloaded species Streptococcus suis (508) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/508_streptococcus_suis.html
+2025-11-20 11:17:11,370 [INFO] [411/423] Fetching species Streptococcus thermophilus (509) after 0.50s delay
+2025-11-20 11:17:12,035 [INFO] Downloaded species Streptococcus thermophilus (509) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/509_streptococcus_thermophilus.html
+2025-11-20 11:17:12,056 [INFO] [412/423] Fetching species Streptococcus uberis (510) after 0.50s delay
+2025-11-20 11:17:12,883 [INFO] Downloaded species Streptococcus uberis (510) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/510_streptococcus_uberis.html
+2025-11-20 11:17:12,884 [INFO] [413/423] Fetching species Streptococcus vestibularis (511) after 0.50s delay
+2025-11-20 11:17:13,560 [INFO] Downloaded species Streptococcus vestibularis (511) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/511_streptococcus_vestibularis.html
+2025-11-20 11:17:13,561 [INFO] [414/423] Fetching species Thomasclavelia ramosa (Cl. ramosa) (207) after 0.50s delay
+2025-11-20 11:17:14,219 [INFO] Downloaded species Thomasclavelia ramosa (Cl. ramosa) (207) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/207_thomasclavelia_ramosa_cl_ramosa.html
+2025-11-20 11:17:14,220 [INFO] [415/423] Fetching species Veillonella parvula (556) after 0.50s delay
+2025-11-20 11:17:14,859 [INFO] Downloaded species Veillonella parvula (556) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/556_veillonella_parvula.html
+2025-11-20 11:17:14,877 [INFO] [416/423] Fetching species Vibrio alginolyticus (578) after 0.50s delay
+2025-11-20 11:17:15,590 [INFO] Downloaded species Vibrio alginolyticus (578) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/578_vibrio_alginolyticus.html
+2025-11-20 11:17:15,605 [INFO] [417/423] Fetching species Vibrio cholerae (575) after 0.50s delay
+2025-11-20 11:17:16,343 [INFO] Downloaded species Vibrio cholerae (575) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/575_vibrio_cholerae.html
+2025-11-20 11:17:16,343 [INFO] [418/423] Fetching species Vibrio fluvialis (577) after 0.50s delay
+2025-11-20 11:17:17,053 [INFO] Downloaded species Vibrio fluvialis (577) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/577_vibrio_fluvialis.html
+2025-11-20 11:17:17,399 [INFO] [419/423] Fetching species Vibrio parahaemolyticus (576) after 0.50s delay
+2025-11-20 11:17:18,126 [INFO] Downloaded species Vibrio parahaemolyticus (576) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/576_vibrio_parahaemolyticus.html
+2025-11-20 11:17:18,127 [INFO] [420/423] Fetching species Vibrio vulnificus (579) after 0.50s delay
+2025-11-20 11:17:18,854 [INFO] Downloaded species Vibrio vulnificus (579) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/579_vibrio_vulnificus.html
+2025-11-20 11:17:18,855 [INFO] [421/423] Fetching species Weissella confusa (515) after 0.50s delay
+2025-11-20 11:17:19,491 [INFO] Downloaded species Weissella confusa (515) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/515_weissella_confusa.html
+2025-11-20 11:17:19,491 [INFO] [422/423] Fetching species Weissella viridescens (516) after 0.50s delay
+2025-11-20 11:17:20,126 [INFO] Downloaded species Weissella viridescens (516) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/516_weissella_viridescens.html
+2025-11-20 11:17:20,127 [INFO] [423/423] Fetching species Yersinia enterocolitica (519) after 0.50s delay
+2025-11-20 11:17:20,979 [INFO] Downloaded species Yersinia enterocolitica (519) to /home/uzorn/Git/dataset-antibiotic-resistance/dataset-eucast-mic/eucast_mic_html/519_yersinia_enterocolitica.html
+2025-11-20 11:17:20,980 [INFO] Download finished: 423 succeeded, 0 failed
