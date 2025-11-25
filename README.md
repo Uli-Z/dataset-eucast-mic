@@ -22,6 +22,7 @@ intermediate artifacts, then simplified the pipeline for ongoing use.
 | `02_download_html.py` | Downloads every MIC page with a fixed 0.5 s throttle and logs progress. |
 | `03_convert_html_to_csv.py` | Parses the HTML tables and emits the normalized CSV outputs. |
 | `04_validate_outputs.py` | Checks structural integrity (all dilutions present, counts sum up, ECOFF annotations match distribution counts). |
+| `visualization/` | Standalone hierarchy filter + ECOFF matrix (see below). |
 
 ## Data Format
 
@@ -42,6 +43,8 @@ One row per species/antibiotic combination.
 | `ecoff_value` | Parsed `(T)ECOFF` value (parentheses removed). |
 | `ecoff_annotation` | Interpretation of the ECOFF marker (`value`, `tentative_ecoff`, `forced_ecoff`, `less_than_three`, `invalid`, `missing`). |
 | `confidence_lower` / `confidence_upper` | Parsed bounds from the “Confidence interval” column. |
+| `ecoff_fraction` | Share of isolates with MIC ≤ ECOFF (computed by `07_compute_ecoff_fractions.py`). |
+| `species_id` | Dataset-specific organism ID (subtype) joined from `species_eucast_with_amr.csv`. |
 
 ### `mic_values.csv`
 
@@ -65,6 +68,28 @@ python3 dataset-eucast-mic/04_validate_outputs.py
 Each script persists its output and can be re-run independently. The validator
 should report no _new_ errors—known upstream discrepancies are listed below
 for awareness.
+
+## Visualization (interactive filter + ECOFF matrix)
+
+We ship a standalone HTML-based explorer under `visualization/`. It builds a single HTML that embeds the microorganism/antibiotic hierarchies and ECOFF fractions so you can filter by organism/antibiotic and inspect an ECOFF matrix (share of isolates with MIC ≤ ECOFF).
+
+Steps:
+1. Generate the hierarchies (`amr_exports/*`) and ECOFF fractions:
+   ```bash
+   python3 06_export_amr_hierarchies.py
+   python3 07_compute_ecoff_fractions.py
+   python3 08_add_species_ids_to_combinations.py
+   ```
+2. Build the HTML:
+   ```bash
+   ./visualization/build_filter_html.py
+   ```
+   This produces `visualization/filter.html` (uses `visualization/demo_filter.html` as template).
+3. Open `visualization/filter.html` in your browser. Use the organism/antibiotic trees to filter; the matrix shows percent ≤ ECOFF (color-coded: red <95%, yellow 95–98%, green ≥99%).
+
+Notes:
+- Organism filtering operates on dataset `species_id` (subtypes). Multiple subtypes with the same AMR code remain distinct; ECOFF fractions come from `mic_combinations.csv` (`ecoff_fraction` column).
+- The default percentiles are 10% (organisms) and 20% (antibiotics); adjust with the sliders as needed.
 
 ## Notes & Disclaimer
 

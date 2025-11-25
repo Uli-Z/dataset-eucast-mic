@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Hierarchie-Filter (Svelte-frei, single HTML)</title>
+  <title>Hierarchy Filter (Standalone HTML)</title>
   <style>
     body { font-family: sans-serif; margin: 1.5rem; color: #222; }
     .filter-bar { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
@@ -49,20 +49,20 @@ window.COMBO_MATRIX = {"4": {"AMK": {"fraction": 0.844973, "observations": 2019.
 </script>
 </head>
 <body>
-  <h1>Hierarchie-Filter (Demo, Single-HTML)</h1>
+  <h1>Hierarchy Filter (Demo, Single-HTML)</h1>
 
   <div class="sections">
     <div class="section">
       <button class="section-toggle" data-section="mo" aria-expanded="false">
         <span class="arrow">▸</span>
-        <span id="moSummary">0 Erreger ausgewählt</span>
+        <span id="moSummary">0 organisms selected</span>
       </button>
       <div class="section-body collapsed" id="moBody">
         <div class="filter-bar">
-          <input id="moFilterInput" placeholder="Erreger filtern (* Wildcard, & = UND)" />
+          <input id="moFilterInput" placeholder="Filter organisms (* wildcard, & = AND)" />
         </div>
         <div class="filter-bar">
-          <label for="moPercentSlider">Top-Perzentil: <span id="moPercentValue">10%</span></label>
+          <label for="moPercentSlider">Top percentile: <span id="moPercentValue">10%</span></label>
           <input id="moPercentSlider" type="range" min="0" max="100" step="1" value="10" />
         </div>
         <div class="tree" id="moTree"></div>
@@ -72,14 +72,14 @@ window.COMBO_MATRIX = {"4": {"AMK": {"fraction": 0.844973, "observations": 2019.
     <div class="section">
       <button class="section-toggle" data-section="ab" aria-expanded="false">
         <span class="arrow">▸</span>
-        <span id="abSummary">0 Antibiotika ausgewählt</span>
+        <span id="abSummary">0 antibiotics selected</span>
       </button>
       <div class="section-body collapsed" id="abBody">
         <div class="filter-bar">
-          <input id="abFilterInput" placeholder="Antibiotika filtern (* Wildcard, & = UND)" />
+          <input id="abFilterInput" placeholder="Filter antibiotics (* wildcard, & = AND)" />
         </div>
         <div class="filter-bar">
-          <label for="abPercentSlider">Top-Perzentil: <span id="abPercentValue">20%</span></label>
+          <label for="abPercentSlider">Top percentile: <span id="abPercentValue">20%</span></label>
           <input id="abPercentSlider" type="range" min="0" max="100" step="1" value="20" />
         </div>
         <div class="tree" id="abTree"></div>
@@ -88,12 +88,12 @@ window.COMBO_MATRIX = {"4": {"AMK": {"fraction": 0.844973, "observations": 2019.
   </div>
 
   <div class="matrix-section">
-    <h2>ECOFF-Verteilung (Anteil ≤ ECOFF)</h2>
-    <div id="matrixContainer" class="matrix-container meta">Bitte mindestens einen Erreger und ein Antibiotikum auswählen.</div>
+    <h2>ECOFF matrix (share ≤ ECOFF)</h2>
+    <div id="matrixContainer" class="matrix-container meta">Select at least one organism and one antibiotic.</div>
     <div class="legend">
-      <span><span class="legend-swatch" style="background:#c62828;"></span>&lt; 90% ≤ ECOFF (rot)</span>
-      <span><span class="legend-swatch" style="background:#ffeb3b;"></span>90–95% ≤ ECOFF (gelb)</span>
-      <span><span class="legend-swatch" style="background:#2e7d32;"></span>&gt; 95% ≤ ECOFF (grün)</span>
+      <span><span class="legend-swatch" style="background:#c62828;"></span>&lt; 95% ≤ ECOFF (red)</span>
+      <span><span class="legend-swatch" style="background:#ffeb3b;"></span>95–98% ≤ ECOFF (yellow)</span>
+      <span><span class="legend-swatch" style="background:#2e7d32;"></span>≥ 99% ≤ ECOFF (green)</span>
     </div>
   </div>
 
@@ -104,9 +104,9 @@ window.COMBO_MATRIX = {"4": {"AMK": {"fraction": 0.844973, "observations": 2019.
       { path: ["Staphylococcaceae", "Staphylococcus"], label: "Staphylococcus aureus", code: "B_SAUR", gram: "Gram-positive", rank_pct: 30, combo_count: 6, observation_count: 60 },
     ];
     const FALLBACK_AB = [
-      { path: ["Beta-Lactame", "Cephalosporine", "3. Generation"], label: "Cefotaxim", code: "CTX", rank_pct: 10, combo_count: 10, observation_count: 100 },
-      { path: ["Beta-Lactame", "Carbapeneme"], label: "Meropenem", code: "MEM", rank_pct: 20, combo_count: 8, observation_count: 80 },
-      { path: ["Aminoglykoside"], label: "Amikacin", code: "AMK", rank_pct: 30, combo_count: 6, observation_count: 60 },
+      { path: ["Beta-Lactams", "Cephalosporins", "3rd generation"], label: "Cefotaxime", code: "CTX", rank_pct: 10, combo_count: 10, observation_count: 100 },
+      { path: ["Beta-Lactams", "Carbapenems"], label: "Meropenem", code: "MEM", rank_pct: 20, combo_count: 8, observation_count: 80 },
+      { path: ["Aminoglycosides"], label: "Amikacin", code: "AMK", rank_pct: 30, combo_count: 6, observation_count: 60 },
     ];
     const DATASETS = {
       mo: (window.MO_ITEMS && window.MO_ITEMS.length) ? window.MO_ITEMS : FALLBACK_MO,
@@ -470,9 +470,9 @@ window.COMBO_MATRIX = {"4": {"AMK": {"fraction": 0.844973, "observations": 2019.
 
     function fractionToColor(fraction) {
       if (fraction === null || fraction === undefined) return "#f5f5f5";
-      if (fraction > 0.95) return "#2e7d32";      // grün
-      if (fraction >= 0.90) return "#ffeb3b";     // gelb
-      return "#c62828";                           // rot
+      if (fraction >= 0.99) return "#2e7d32";     // green
+      if (fraction >= 0.95) return "#ffeb3b";     // yellow
+      return "#c62828";                           // red
     }
 
     function renderMatrix() {
