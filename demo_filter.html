@@ -30,6 +30,17 @@
     .selected-list { margin-top: 1rem; }
     .selected-list code { display: inline-block; margin: 0.15rem 0.4rem 0 0; padding: 0.1rem 0.4rem; background: #eef3ff; border-radius: 4px; }
     .meta { font-size: 0.86rem; color: #666; }
+    .matrix-section { margin-top: 2rem; max-width: 100%; overflow-x: auto; }
+    .matrix-section h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    table.matrix { border-collapse: collapse; font-size: 0.8rem; }
+    table.matrix th, table.matrix td { border: 1px solid #ddd; padding: 4px 6px; text-align: center; }
+    table.matrix th.sticky-col { position: sticky; left: 0; background: #f7f7f9; z-index: 1; text-align: left; }
+    table.matrix th.matrix-organism { writing-mode: vertical-rl; text-orientation: mixed; white-space: nowrap; font-size: 0.75rem; }
+    td.matrix-cell { min-width: 2.5rem; }
+    td.matrix-empty { background: #f5f5f5; color: #aaa; }
+    .legend { margin-top: 0.5rem; font-size: 0.8rem; color: #555; }
+    .legend span { display: inline-block; margin-right: 0.75rem; }
+    .legend-swatch { display: inline-block; width: 16px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
   </style>
 </head>
 <body>
@@ -71,6 +82,16 @@
     </div>
   </div>
 
+  <div class="matrix-section">
+    <h2>ECOFF-Verteilung (Anteil ≤ ECOFF)</h2>
+    <div id="matrixContainer" class="matrix-container meta">Bitte mindestens einen Erreger und ein Antibiotikum auswählen.</div>
+    <div class="legend">
+      <span><span class="legend-swatch" style="background:#c62828;"></span>&lt; 90% ≤ ECOFF (rot)</span>
+      <span><span class="legend-swatch" style="background:#ffeb3b;"></span>90–95% ≤ ECOFF (gelb)</span>
+      <span><span class="legend-swatch" style="background:#2e7d32;"></span>&gt; 95% ≤ ECOFF (grün)</span>
+    </div>
+  </div>
+
   <script>
     const FALLBACK_MO = [
       { path: ["Enterobacteriaceae", "Escherichia"], label: "Escherichia coli", code: "B_ECOLI", gram: "Gram-negative", rank_pct: 10, combo_count: 10, observation_count: 100 },
@@ -86,6 +107,7 @@
       mo: (window.MO_ITEMS && window.MO_ITEMS.length) ? window.MO_ITEMS : FALLBACK_MO,
       ab: (window.AB_ITEMS && window.AB_ITEMS.length) ? window.AB_ITEMS : FALLBACK_AB,
     };
+    const COMBO_MATRIX = window.COMBO_MATRIX || {};
     const BASE_TREES = {
       mo: buildTree(DATASETS.mo, "mo"),
       ab: buildTree(DATASETS.ab, "ab"),
@@ -154,6 +176,7 @@
     }
 
     const selections = { mo: new Map(), ab: new Map() };
+    const visibleSelected = { mo: [], ab: [] };
     const expandedSets = { mo: new Set(), ab: new Set() };
     const collapsedState = { mo: true, ab: true };
     function selectAllLeaves(datasetKey) {
@@ -315,6 +338,7 @@
       treeEl.innerHTML = "";
       const renderableTree = buildRenderableTree(BASE_TREES[datasetKey], datasetKey, filters, percentile);
       const selectedCodes = collectSelected(renderableTree, datasetKey, []);
+      visibleSelected[datasetKey] = selectedCodes;
       cfg.summaryEl.textContent = `${selectedCodes.length} ${cfg.label} ausgewählt`;
 
       if (!renderableTree) {
@@ -401,6 +425,125 @@
       }
     }
 
+    function getLabelMap(datasetKey) {
+      const map = new Map();
+      DATASETS[datasetKey].forEach(item => {
+        if (item.code) map.set(item.code, item.label || item.code);
+      });
+      return map;
+    }
+
+    const LABELS = {
+      mo: getLabelMap("mo"),
+      ab: getLabelMap("ab"),
+    };
+
+    function getOrderKeyMap(datasetKey) {
+      const map = new Map();
+      DATASETS[datasetKey].forEach(item => {
+        const code = item.code;
+        if (!code) return;
+        if (datasetKey === "mo") {
+          const gram = item.gram || "";
+          const path = Array.isArray(item.path) ? item.path.join(" > ") : "";
+          const label = item.label || code;
+          map.set(code, `${gram} | ${path} | ${label}`);
+        } else {
+          const path = Array.isArray(item.path) ? item.path.join(" > ") : "";
+          const label = item.label || code;
+          map.set(code, `${path} | ${label}`);
+        }
+      });
+      return map;
+    }
+
+    const ORDER_KEYS = {
+      mo: getOrderKeyMap("mo"),
+      ab: getOrderKeyMap("ab"),
+    };
+
+    function fractionToColor(fraction) {
+      if (fraction === null || fraction === undefined) return "#f5f5f5";
+      if (fraction > 0.95) return "#2e7d32";      // grün
+      if (fraction >= 0.90) return "#ffeb3b";     // gelb
+      return "#c62828";                           // rot
+    }
+
+    function renderMatrix() {
+      const container = document.getElementById("matrixContainer");
+      let moCodes = visibleSelected.mo || [];
+      let abCodes = visibleSelected.ab || [];
+      if (!moCodes.length || !abCodes.length) {
+        container.innerHTML = "Bitte mindestens einen Erreger und ein Antibiotikum auswählen.";
+        return;
+      }
+
+      moCodes = [...moCodes].sort((a, b) => {
+        const ka = ORDER_KEYS.mo.get(a) || a;
+        const kb = ORDER_KEYS.mo.get(b) || b;
+        return ka.localeCompare(kb, "de");
+      });
+      abCodes = [...abCodes].sort((a, b) => {
+        const ka = ORDER_KEYS.ab.get(a) || a;
+        const kb = ORDER_KEYS.ab.get(b) || b;
+        return ka.localeCompare(kb, "de");
+      });
+
+      const table = document.createElement("table");
+      table.className = "matrix";
+
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+
+      const corner = document.createElement("th");
+      corner.className = "sticky-col";
+      corner.textContent = "Antibiotikum \\ Erreger";
+      headerRow.appendChild(corner);
+
+      moCodes.forEach(code => {
+        const th = document.createElement("th");
+        th.className = "matrix-organism";
+        th.textContent = LABELS.mo.get(code) || code;
+        headerRow.appendChild(th);
+      });
+
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+
+      abCodes.forEach(abCode => {
+        const row = document.createElement("tr");
+        const th = document.createElement("th");
+        th.className = "sticky-col";
+        th.textContent = LABELS.ab.get(abCode) || abCode;
+        row.appendChild(th);
+
+        moCodes.forEach(moCode => {
+          const td = document.createElement("td");
+          td.className = "matrix-cell";
+          const entry = (COMBO_MATRIX[moCode] && COMBO_MATRIX[moCode][abCode]) || null;
+          if (!entry) {
+            td.classList.add("matrix-empty");
+            td.textContent = "";
+          } else {
+            const fraction = entry.fraction;
+            const display = `${Math.round(fraction * 100)}%`;
+            td.style.backgroundColor = fractionToColor(fraction);
+            td.style.color = fraction < 0.90 ? "#ffffff" : "#000000";
+            td.textContent = display;
+          }
+          row.appendChild(td);
+        });
+
+        tbody.appendChild(row);
+      });
+
+      table.appendChild(tbody);
+      container.innerHTML = "";
+      container.appendChild(table);
+    }
+
     function renderAll() {
       const filters = {
         mo: parseFilter(sectionConfig.mo.filterEl.value),
@@ -412,6 +555,7 @@
       };
       renderDataset("mo", filters.mo, percentiles.mo);
       renderDataset("ab", filters.ab, percentiles.ab);
+      renderMatrix();
     }
 
     Object.keys(sectionConfig).forEach(key => {

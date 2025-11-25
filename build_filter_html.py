@@ -85,15 +85,13 @@ def inject_data(
     template: str,
     mo_items: list[dict[str, object]],
     ab_items: list[dict[str, object]],
-    mo_to_ab: dict[str, list[str]],
-    ab_to_mo: dict[str, list[str]],
+    combo_matrix: dict[str, dict[str, dict[str, float]]],
 ) -> str:
     injection = (
         "<script>\n"
         f"window.MO_ITEMS = {json.dumps(mo_items, ensure_ascii=False)};\n"
         f"window.AB_ITEMS = {json.dumps(ab_items, ensure_ascii=False)};\n"
-        f"window.MO_TO_AB = {json.dumps(mo_to_ab, ensure_ascii=False)};\n"
-        f"window.AB_TO_MO = {json.dumps(ab_to_mo, ensure_ascii=False)};\n"
+        f"window.COMBO_MATRIX = {json.dumps(combo_matrix, ensure_ascii=False)};\n"
         "</script>\n"
     )
     # naive inject before closing head
@@ -138,6 +136,55 @@ def sort_items(items: list[dict[str, object]]) -> list[dict[str, object]]:
     )
 
 
+def load_combo_matrix(path: Path) -> dict[str, dict[str, dict[str, float]]]:
+    """Return nested mapping species_code -> antibiotic_code -> metrics.
+
+    Currently exposes:
+      - fraction: ecoff_fraction (0.0–1.0)
+      - observations: observation_count (int)
+      - ecoff: numeric ECOFF value (float)
+    """
+    matrix: dict[str, dict[str, dict[str, float]]] = {}
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        for row in reader:
+            mo = (row.get("species_amr_mo") or "").strip()
+            ab = (row.get("antibiotic_amr_code") or "").strip()
+            if not mo or not ab:
+                continue
+
+            frac_text = (row.get("ecoff_fraction") or "").strip()
+            if not frac_text:
+                continue
+            try:
+                fraction = float(frac_text)
+            except ValueError:
+                continue
+            if not (0.0 <= fraction <= 1.0):
+                continue
+
+            ecoff_val = row.get("ecoff_value") or ""
+            try:
+                ecoff = float(ecoff_val) if ecoff_val else 0.0
+            except ValueError:
+                ecoff = 0.0
+
+            obs_text = row.get("observation_count") or "0"
+            try:
+                observations = int(obs_text)
+            except ValueError:
+                observations = 0
+
+            by_ab = matrix.setdefault(mo, {})
+            by_ab[ab] = {
+                "fraction": fraction,
+                "observations": float(observations),
+                "ecoff": ecoff,
+            }
+
+    return matrix
+
+
 def compute_links(path: Path) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
     mo_to_ab: dict[str, set[str]] = {}
     ab_to_mo: dict[str, set[str]] = {}
@@ -164,12 +211,12 @@ def main() -> None:
 
     ab_stats = compute_stats(COMBOS_CSV, "antibiotic_amr_code")
     mo_stats = compute_stats(COMBOS_CSV, "species_amr_mo")
-    mo_to_ab, ab_to_mo = compute_links(COMBOS_CSV)
+    combo_matrix = load_combo_matrix(COMBOS_CSV)
 
     tpl = TEMPLATE.read_text(encoding="utf-8")
     mo_items = sort_items(build_mo_items(load_csv(MICRO_CSV), mo_stats))
     ab_items = sort_items(build_ab_items(load_csv(AB_CSV), ab_stats))
-    html = inject_data(tpl, mo_items, ab_items, mo_to_ab, ab_to_mo)
+    html = inject_data(tpl, mo_items, ab_items, combo_matrix)
     OUT.write_text(html, encoding="utf-8")
     print(f"Built {OUT} with {len(mo_items)} MO items and {len(ab_items)} AB items.")
 
