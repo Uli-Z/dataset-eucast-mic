@@ -76,29 +76,26 @@ def sum_numeric(values: Iterable[str]) -> float:
 
 
 def export_microorganisms(amr: Any, species_rows: List[dict[str, str]], combo_rows: List[dict[str, str]]) -> None:
-    mo_codes = sorted({row["species_amr_mo"] for row in combo_rows if row.get("species_amr_mo")})
-    if not mo_codes:
+    """Export microorganism hierarchy rows per dataset species (subtype).
+
+    Each row in species_eucast_with_amr.csv becomes one hierarchy entry,
+    even if multiple rows share the same AMR mo code. The AMR taxonomy
+    (kingdom/phylum/...) is looked up per distinct mo code, but the
+    original dataset ID and name are kept for filtering and display.
+    """
+    used_mo_codes = {row["species_amr_mo"] for row in combo_rows if row.get("species_amr_mo")}
+    if not used_mo_codes:
         raise SystemExit("No AMR microorganism codes found in mic_combinations.csv")
 
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = EXPORT_DIR / "microorganisms_hierarchy.csv"
 
-    # Lookups for names/phenotypes
-    combo_lookup = {
-        row["species_amr_mo"]: (row.get("species_name", ""), row.get("phenotype", ""))
-        for row in combo_rows
-        if row.get("species_amr_mo")
-    }
-    species_lookup = {
-        row["amr_mo"]: (row.get("species_name", ""), row.get("phenotype", ""))
-        for row in species_rows
-        if row.get("amr_mo")
-    }
-
-    # Aggregated observation counts
+    # Aggregated observation counts per AMR mo code (for info only)
     obs_counts: defaultdict[str, float] = defaultdict(float)
     for row in combo_rows:
         obs_counts[row.get("species_amr_mo", "")] += float(row.get("observation_count") or 0)
+
+    mo_codes = sorted(used_mo_codes)
 
     log(f"Fetching microorganism hierarchy for {len(mo_codes)} codes (one request per code)...")
     # R helper that always returns a list with the expected fields (empty strings on error)
@@ -130,35 +127,28 @@ def export_microorganisms(amr: Any, species_rows: List[dict[str, str]], combo_ro
         }
         """
     )
-    fieldnames = [
-        "mo",
-        "display_name",
-        "amr_fullname",
-        "eucast_name",
-        "phenotype",
-        "rank",
-        "gramstain",
-        "kingdom",
-        "phylum",
-        "class",
-        "order",
-        "family",
-        "genus",
-        "species",
-        "subspecies",
-        "observation_total",
-    ]
-    with out_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-
-        # stream over all codes
-        for mo in tqdm(mo_codes, desc="Microorganisms", unit="code"):
-            log(f"[Microorganisms] {mo}")
-            entry = safe_mo_info_one(mo)
-            if entry is None:
-                log(f"[WARN] mo_info returned no data for {mo}, skipping.")
-                continue
+    # Fetch taxonomy once per AMR code
+    taxonomy_by_mo: dict[str, dict[str, str]] = {}
+    for mo in tqdm(mo_codes, desc="Microorganisms", unit="code"):
+        log(f"[Microorganisms] {mo}")
+        entry = safe_mo_info_one(mo)
+        if entry is None:
+            log(f"[WARN] mo_info returned no data for {mo}, using bare code.")
+            taxonomy = {
+                "display_name": mo,
+                "amr_fullname": "",
+                "rank": "",
+                "gramstain": "",
+                "kingdom": "",
+                "phylum": "",
+                "class": "",
+                "order": "",
+                "family": "",
+                "genus": "",
+                "species": "",
+                "subspecies": "",
+            }
+        else:
             taxonomy = {
                 "display_name": get_str(entry, "display_name") or mo,
                 "amr_fullname": get_str(entry, "fullname"),
@@ -175,7 +165,12 @@ def export_microorganisms(amr: Any, species_rows: List[dict[str, str]], combo_ro
             }
 
             sci_name = " ".join(
-                part for part in [taxonomy.get("genus", ""), taxonomy.get("species", ""), taxonomy.get("subspecies", "")]
+                part
+                for part in [
+                    taxonomy.get("genus", ""),
+                    taxonomy.get("species", ""),
+                    taxonomy.get("subspecies", ""),
+                ]
                 if part
             ).strip()
             if not taxonomy.get("display_name") or taxonomy["display_name"].startswith("B_") or taxonomy["display_name"] == mo:
@@ -184,35 +179,66 @@ def export_microorganisms(amr: Any, species_rows: List[dict[str, str]], combo_ro
             if not taxonomy.get("amr_fullname") and sci_name:
                 taxonomy["amr_fullname"] = sci_name
 
-            eucast_name, phenotype = combo_lookup.get(mo, ("", ""))
-            if not eucast_name or not phenotype:
-                fallback_name, fallback_pheno = species_lookup.get(mo, ("", ""))
-                if not eucast_name:
-                    eucast_name = fallback_name
-                if not phenotype:
-                    phenotype = fallback_pheno
+        taxonomy_by_mo[mo] = taxonomy
 
-            row = {
-                "mo": mo,
-                "display_name": taxonomy.get("display_name", mo),
-                "amr_fullname": taxonomy.get("amr_fullname", ""),
-                "eucast_name": eucast_name,
-                "phenotype": phenotype,
-                "rank": taxonomy.get("rank", ""),
-                "gramstain": taxonomy.get("gramstain", ""),
-                "kingdom": taxonomy.get("kingdom", ""),
-                "phylum": taxonomy.get("phylum", ""),
-                "class": taxonomy.get("class", ""),
-                "order": taxonomy.get("order", ""),
-                "family": taxonomy.get("family", ""),
-                "genus": taxonomy.get("genus", ""),
-                "species": taxonomy.get("species", ""),
-                "subspecies": taxonomy.get("subspecies", ""),
-                "observation_total": obs_counts.get(mo, 0),
-            }
-            writer.writerow(row)
-            handle.flush()
-    log(f"Wrote {out_path} ({len(mo_codes)} rows)")
+    fieldnames = [
+        "species_id",
+        "species_name",
+        "phenotype",
+        "mo",
+        "display_name",
+        "amr_fullname",
+        "rank",
+        "gramstain",
+        "kingdom",
+        "phylum",
+        "class",
+        "order",
+        "family",
+        "genus",
+        "species",
+        "subspecies",
+        "observation_total",
+    ]
+    with out_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+
+        # One row per species entry (subtype) from the dataset
+        written = 0
+        for row in species_rows:
+            species_id = row.get("species_id", "").strip()
+            mo = row.get("amr_mo", "").strip()
+            if not species_id or not mo or mo not in taxonomy_by_mo:
+                continue
+
+            taxonomy = taxonomy_by_mo.get(mo, {})
+            species_name = row.get("species_name", "").strip()
+            phenotype = row.get("phenotype", "").strip()
+
+            writer.writerow(
+                {
+                    "species_id": species_id,
+                    "species_name": species_name,
+                    "phenotype": phenotype,
+                    "mo": mo,
+                    "display_name": taxonomy.get("display_name", mo),
+                    "amr_fullname": taxonomy.get("amr_fullname", ""),
+                    "rank": taxonomy.get("rank", ""),
+                    "gramstain": taxonomy.get("gramstain", ""),
+                    "kingdom": taxonomy.get("kingdom", ""),
+                    "phylum": taxonomy.get("phylum", ""),
+                    "class": taxonomy.get("class", ""),
+                    "order": taxonomy.get("order", ""),
+                    "family": taxonomy.get("family", ""),
+                    "genus": taxonomy.get("genus", ""),
+                    "species": taxonomy.get("species", ""),
+                    "subspecies": taxonomy.get("subspecies", ""),
+                    "observation_total": obs_counts.get(mo, 0),
+                }
+            )
+            written += 1
+        log(f"Wrote {out_path} ({written} rows)")
 
 
 def export_antibiotics(amr: Any, combo_rows: List[dict[str, str]]) -> None:

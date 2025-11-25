@@ -146,6 +146,7 @@
               isLeaf: isLeaf,
               code: isLeaf ? item.code : undefined,
               gram: isLeaf ? (item.gram || "") : undefined,
+              mo_code: isLeaf ? (item.mo_code || item.code || "") : undefined,
               rank_pct: isLeaf ? item.rank_pct ?? 100 : undefined,
               combo_count: isLeaf ? item.combo_count ?? 0 : undefined,
               observation_count: isLeaf ? item.observation_count ?? 0 : undefined,
@@ -471,14 +472,14 @@
 
     function renderMatrix() {
       const container = document.getElementById("matrixContainer");
-      let moCodes = visibleSelected.mo || [];
+      let moIds = visibleSelected.mo || [];
       let abCodes = visibleSelected.ab || [];
-      if (!moCodes.length || !abCodes.length) {
+      if (!moIds.length || !abCodes.length) {
         container.innerHTML = "Bitte mindestens einen Erreger und ein Antibiotikum auswählen.";
         return;
       }
 
-      moCodes = [...moCodes].sort((a, b) => {
+      moIds = [...moIds].sort((a, b) => {
         const ka = ORDER_KEYS.mo.get(a) || a;
         const kb = ORDER_KEYS.mo.get(b) || b;
         return ka.localeCompare(kb, "de");
@@ -500,7 +501,7 @@
       corner.textContent = "Antibiotikum \\ Erreger";
       headerRow.appendChild(corner);
 
-      moCodes.forEach(code => {
+      moIds.forEach(code => {
         const th = document.createElement("th");
         th.className = "matrix-organism";
         th.textContent = LABELS.mo.get(code) || code;
@@ -519,10 +520,10 @@
         th.textContent = LABELS.ab.get(abCode) || abCode;
         row.appendChild(th);
 
-        moCodes.forEach(moCode => {
+        moIds.forEach(moId => {
           const td = document.createElement("td");
           td.className = "matrix-cell";
-          const entry = (COMBO_MATRIX[moCode] && COMBO_MATRIX[moCode][abCode]) || null;
+          const entry = (COMBO_MATRIX[moId] && COMBO_MATRIX[moId][abCode]) || null;
           if (!entry) {
             td.classList.add("matrix-empty");
             td.textContent = "";

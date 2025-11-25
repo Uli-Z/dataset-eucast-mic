@@ -10,10 +10,11 @@ import pandas as pd
 
 
 ROOT = Path(__file__).parent
-EXPORT_DIR = ROOT / "amr_exports"
+PROJECT_ROOT = ROOT.parent
+EXPORT_DIR = PROJECT_ROOT / "amr_exports"
 MICRO_CSV = EXPORT_DIR / "microorganisms_hierarchy.csv"
 AB_CSV = EXPORT_DIR / "antibiotics_hierarchy.csv"
-COMBOS_CSV = ROOT / "mic_combinations.csv"
+COMBOS_CSV = PROJECT_ROOT / "mic_combinations.csv"
 TEMPLATE = ROOT / "demo_filter.html"
 OUT = ROOT / "filter.html"
 
@@ -26,11 +27,12 @@ def load_csv(path: Path) -> list[dict[str, str]]:
 def build_mo_items(rows: list[dict[str, str]], stats: dict[str, dict[str, float]]) -> list[dict[str, object]]:
     items: list[dict[str, object]] = []
     for row in rows:
-        display_name = row.get("amr_fullname") or row.get("display_name") or row.get("mo") or ""
-        label = display_name or row.get("eucast_name") or row.get("mo") or ""
+        dataset_id = row.get("species_id") or row.get("mo") or ""
+        display_name = row.get("species_name") or row.get("amr_fullname") or row.get("display_name") or row.get("mo") or ""
+        label = display_name or row.get("mo") or ""
         gram = row.get("gramstain") or ""
-        code = row.get("mo", "")
-        stat = stats.get(code, {})
+        mo_code = row.get("mo", "")
+        stat = stats.get(dataset_id, {})
         path: list[str] = []
         # Top-Level: Gram-positive / Gram-negative
         if gram:
@@ -45,9 +47,10 @@ def build_mo_items(rows: list[dict[str, str]], stats: dict[str, dict[str, float]
             {
                 "path": path,
                 "label": label,
-                "code": code,
+                "code": dataset_id,
+                "mo_code": mo_code,
                 "gram": gram,
-                "amr_name": display_name or row.get("mo", ""),
+                "amr_name": display_name or mo_code,
                 "combo_count": int(stat.get("combos", 0)),
                 "observation_count": int(stat.get("observations", 0)),
                 "rank_index": int(stat.get("rank_index", 0)),
@@ -137,7 +140,7 @@ def sort_items(items: list[dict[str, object]]) -> list[dict[str, object]]:
 
 
 def load_combo_matrix(path: Path) -> dict[str, dict[str, dict[str, float]]]:
-    """Return nested mapping species_code -> antibiotic_code -> metrics.
+    """Return nested mapping species_id -> antibiotic_code -> metrics.
 
     Currently exposes:
       - fraction: ecoff_fraction (0.0–1.0)
@@ -148,9 +151,9 @@ def load_combo_matrix(path: Path) -> dict[str, dict[str, dict[str, float]]]:
     with path.open("r", encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
         for row in reader:
-            mo = (row.get("species_amr_mo") or "").strip()
+            species_id = (row.get("species_id") or "").strip()
             ab = (row.get("antibiotic_amr_code") or "").strip()
-            if not mo or not ab:
+            if not species_id or not ab:
                 continue
 
             frac_text = (row.get("ecoff_fraction") or "").strip()
@@ -175,7 +178,7 @@ def load_combo_matrix(path: Path) -> dict[str, dict[str, dict[str, float]]]:
             except ValueError:
                 observations = 0
 
-            by_ab = matrix.setdefault(mo, {})
+            by_ab = matrix.setdefault(species_id, {})
             by_ab[ab] = {
                 "fraction": fraction,
                 "observations": float(observations),
@@ -210,7 +213,10 @@ def main() -> None:
         raise SystemExit("Missing mic_combinations.csv. Run the ETL before building the filter HTML.")
 
     ab_stats = compute_stats(COMBOS_CSV, "antibiotic_amr_code")
-    mo_stats = compute_stats(COMBOS_CSV, "species_amr_mo")
+    # For microorganisms we now rank per dataset species_id (subtype),
+    # not per AMR mo code, so that rare ATCC strains are treated as
+    # infrequent even if they share the same mo code.
+    mo_stats = compute_stats(COMBOS_CSV, "species_id")
     combo_matrix = load_combo_matrix(COMBOS_CSV)
 
     tpl = TEMPLATE.read_text(encoding="utf-8")
