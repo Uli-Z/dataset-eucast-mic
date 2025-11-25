@@ -1,0 +1,138 @@
+ab,name,group,atc_group1,atc_group2,eucast_name,observation_total,distribution_total
+AMC,Amoxicillin/clavulanic acid,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins","Combinations of penicillins, incl. beta-lactamase inhibitors",Amoxicillin-clavulanic acid (fixed),12132.0,53.0
+AMK,Amikacin,Aminoglycosides,Aminoglycoside antibacterials,Other aminoglycosides,Amikacin,109698.0,208.0
+AMP,Ampicillin,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins",Penicillins with extended spectrum,Ampicillin,176205.0,265.0
+AMX,Amoxicillin,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins",Penicillins with extended spectrum,Amoxicillin,58775.0,175.0
+ATM,Aztreonam,Monobactams,Other beta-lactam antibacterials,Monobactams,Aztreonam,17978.0,18.0
+AVI,Avilamycin,Other antibacterials,NA_character_,NA_character_,Avilamycin,5594.0,49.0
+AZA,Aztreonam/avibactam,Monobactams,NA_character_,NA_character_,Aztreonam-avibactam,115805.0,46.0
+AZM,Azithromycin,Macrolides/lincosamides,"Macrolides, lincosamides and streptogramins",Macrolides,Azithromycin,268797.0,164.0
+BAC,Bacitracin,Other antibacterials,NA_character_,NA_character_,Bacitracin,2322.0,13.0
+BDQ,Bedaquiline,Other antibacterials,NA_character_,NA_character_,Bedaquiline,9258.0,14.0
+BPR,Ceftobiprole,Cephalosporins (5th gen.),NA_character_,NA_character_,Ceftobiprole,88203.0,157.0
+CAP,Capreomycin,Antimycobacterials,Drugs for treatment of tuberculosis,Antibiotics,Capreomycin,4748.0,6.0
+CAZ,Ceftazidime,Cephalosporins (3rd gen.),Other beta-lactam antibacterials,Third-generation cephalosporins,Ceftazidime,78702.0,414.0
+CCV,Ceftazidime/clavulanic acid,Cephalosporins (3rd gen.),Other beta-lactam antibacterials,Third-generation cephalosporins,Ceftazidime-clavulanate,5789.0,146.0
+CEC,Cefaclor,Cephalosporins (2nd gen.),Other beta-lactam antibacterials,Second-generation cephalosporins,Cefaclor,38066.0,26.0
+CEP,Cefalotin,Cephalosporins (1st gen.),Other beta-lactam antibacterials,First-generation cephalosporins,Cefalothin,13750.0,32.0
+CEQ,Cefquinome,Cephalosporins (4th gen.),NA_character_,NA_character_,Cefquinome,1001.0,22.0
+CFM,Cefixime,Cephalosporins (3rd gen.),Other beta-lactam antibacterials,Third-generation cephalosporins,Cefixime,14688.0,21.0
+CFP,Cefoperazone,Cephalosporins (3rd gen.),Other beta-lactam antibacterials,Third-generation cephalosporins,Cefoperazone,6959.0,15.0
+CHL,Chloramphenicol,Phenicols,Amphenicols,Amphenicols,Chloramphenicol,215855.0,201.0
+CIP,Ciprofloxacin,Fluoroquinolones,Quinolone antibacterials,Fluoroquinolones,Ciprofloxacin,342142.0,681.0
+CLF,Clofazimine,Antimycobacterials,Drugs for treatment of lepra,Drugs for treatment of lepra,Clofazimine,972.0,16.0
+CLI,Clindamycin,Macrolides/lincosamides,"Macrolides, lincosamides and streptogramins",Lincosamides,Clindamycin,128840.0,239.0
+CLO,Cloxacillin,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins",Beta-lactamase resistant penicillins,Cloxacillin,1043.0,21.0
+CLR,Clarithromycin,Macrolides/lincosamides,"Macrolides, lincosamides and streptogramins",Macrolides,Clarithromycin,69689.0,43.0
+CLX,Clinafloxacin,Fluoroquinolones,NA_character_,NA_character_,Clinafloxacin,1000.0,3.0
+COL,Colistin,Polymyxins,Other antibacterials,Polymyxins,Colistin,34135.0,75.0
+CPD,Cefpodoxime,Cephalosporins (3rd gen.),Other beta-lactam antibacterials,Third-generation cephalosporins,Cefpodoxime,41029.0,25.0
+CPO,Cefpirome,Cephalosporins (4th gen.),Other beta-lactam antibacterials,Fourth-generation cephalosporins,Cefpirome,6854.0,10.0
+CPT,Ceftaroline,Cephalosporins (5th gen.),NA_character_,NA_character_,Ceftaroline,23788.0,11.0
+CRO,Ceftriaxone,Cephalosporins (3rd gen.),Other beta-lactam antibacterials,Third-generation cephalosporins,Ceftriaxone,13755.0,53.0
+CSE,Cefoselis,Cephalosporins (4th gen.),NA_character_,NA_character_,Cefoselis,2288.0,25.0
+CTB,Ceftibuten,Cephalosporins (3rd gen.),Other beta-lactam antibacterials,Third-generation cephalosporins,Ceftibuten,5635.0,9.0
+CTC,Cefotaxime/clavulanic acid,Cephalosporins (3rd gen.),NA_character_,NA_character_,Cefotaxime-clavulanate,902.0,24.0
+CTE,Chlortetracycline,Tetracyclines,Tetracyclines,Tetracyclines,Chlortetracycline,658.0,37.0
+CTT,Cefotetan,Cephalosporins (2nd gen.),Other beta-lactam antibacterials,Second-generation cephalosporins,Cefotetan,30.0,1.0
+CTX,Cefotaxime,Cephalosporins (3rd gen.),Other beta-lactam antibacterials,Third-generation cephalosporins,Cefotaxime,77779.0,317.0
+CXM,Cefuroxime,Cephalosporins (2nd gen.),Other beta-lactam antibacterials,Second-generation cephalosporins,Cefuroxime,325449.0,197.0
+CYC,Cycloserine,Oxazolidinones,Drugs for treatment of tuberculosis,Antibiotics,Cycloserine,10.0,1.0
+CZA,Ceftazidime/avibactam,Cephalosporins (3rd gen.),NA_character_,NA_character_,Ceftazidime-avibactam,589.0,7.0
+CZO,Cefazolin,Cephalosporins (1st gen.),Other beta-lactam antibacterials,First-generation cephalosporins,Cefazolin,20350.0,25.0
+CZT,Ceftolozane/tazobactam,Cephalosporins (5th gen.),Other beta-lactam antibacterials,Other cephalosporins and penems,Ceftolozane-tazobactam,25203.0,88.0
+DAL,Dalbavancin,Glycopeptides,Other antibacterials,Glycopeptide antibacterials,Dalbavancin,91159.0,66.0
+DAP,Daptomycin,Other antibacterials,Other antibacterials,Other antibacterials,Daptomycin,93518.0,149.0
+DFX,Delafloxacin,Fluoroquinolones,NA_character_,NA_character_,Delafloxacin,96276.0,148.0
+DLM,Delamanid,Antimycobacterials,Drugs for treatment of tuberculosis,Other drugs for treatment of tuberculosis,Delamanid,558.0,7.0
+DOR,Doripenem,Carbapenems,Other beta-lactam antibacterials,Carbapenems,Doripenem,54236.0,145.0
+DOX,Doxycycline,Tetracyclines,Tetracyclines,Tetracyclines,Doxycycline,41571.0,212.0
+ENR,Enrofloxacin,Fluoroquinolones,NA_character_,NA_character_,Enrofloxacin,7167.0,96.0
+ERV,Eravacycline,Tetracyclines,Tetracyclines,Tetracyclines,Eravacycline,29645.0,107.0
+ERY,Erythromycin,Macrolides/lincosamides,"Macrolides, lincosamides and streptogramins",Macrolides,Erythromycin,187623.0,387.0
+ETH,Ethambutol,Antimycobacterials,Drugs for treatment of tuberculosis,Other drugs for treatment of tuberculosis,Ethambutol,1729.0,17.0
+ETI1,Ethionamide,Antimycobacterials,Drugs for treatment of tuberculosis,Thiocarbamide derivatives,Ethionamide,10.0,1.0
+ETP,Ertapenem,Carbapenems,Other beta-lactam antibacterials,Carbapenems,Ertapenem,14371.0,70.0
+FDC,Cefiderocol,Cephalosporins (unclassified gen.),NA_character_,NA_character_,Cefiderocol,5743.0,26.0
+FDX,Fidaxomicin,Other antibacterials,NA_character_,NA_character_,Fidaxomicin,3860.0,6.0
+FEP,Cefepime,Cephalosporins (4th gen.),Other beta-lactam antibacterials,Fourth-generation cephalosporins,Cefepime,56542.0,208.0
+FLC,Flucloxacillin,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins",Beta-lactamase resistant penicillins,Flucloxacillin,540.0,4.0
+FLM,Flumequine,Quinolones,Quinolone antibacterials,Other quinolones,Flumequine,11450.0,42.0
+FLR,Florfenicol,Phenicols,NA_character_,NA_character_,Florfenicol,85172.0,367.0
+FOS,Fosfomycin,Phosphonics,Other antibacterials,Other antibacterials,Fosfomycin,8828.0,59.0
+FOX,Cefoxitin,Cephalosporins (2nd gen.),Other beta-lactam antibacterials,Second-generation cephalosporins,Cefoxitin,236684.0,186.0
+FPE,Cefepime/enmetazobactam,Cephalosporins (4th gen.),NA_character_,NA_character_,Cefepime-enmetazobactam-8,15912.0,75.0
+FPT,Cefepime/tazobactam,Cephalosporins (4th gen.),NA_character_,NA_character_,Cefepime-tazobactam,24999.0,26.0
+FPZ,Cefepime/zidebactam,Cephalosporins (4th gen.),NA_character_,NA_character_,Cefepime-zidebactam,20837.0,24.0
+FUS,Fusidic acid,Other antibacterials,Other antibacterials,Steroid antibacterials,Fusidic acid,29342.0,51.0
+GAM,Gamithromycin,Macrolides/lincosamides,NA_character_,NA_character_,Gamithromycin,988.0,24.0
+GAT,Gatifloxacin,Fluoroquinolones,Quinolone antibacterials,Fluoroquinolones,Gatifloxacin,41897.0,78.0
+GEM,Gemifloxacin,Fluoroquinolones,Quinolone antibacterials,Fluoroquinolones,Gemifloxacin,4042.0,16.0
+GEN,Gentamicin,Aminoglycosides,Aminoglycoside antibacterials,Other aminoglycosides,Gentamicin,281333.0,649.0
+IMR,Imipenem/relebactam,Carbapenems,NA_character_,NA_character_,Imipenem-relebactam,1868.0,33.0
+INH,Isoniazid,Antimycobacterials,Drugs for treatment of tuberculosis,Hydrazides,Isoniazid,10.0,1.0
+IPM,Imipenem,Carbapenems,Other beta-lactam antibacterials,Carbapenems,Imipenem,348001.0,467.0
+KAN,Kanamycin,Aminoglycosides,Aminoglycoside antibacterials,Other aminoglycosides,Kanamycin,11133.0,43.0
+LAS,Lasalocid,Other antibacterials,NA_character_,NA_character_,Lasalocid,179.0,5.0
+LEX,Cefalexin,Cephalosporins (1st gen.),Other beta-lactam antibacterials,First-generation cephalosporins,Cefalexin,1740.0,35.0
+LIN,Lincomycin,Macrolides/lincosamides,"Macrolides, lincosamides and streptogramins",Lincosamides,Lincomycin,2928.0,40.0
+LMU,Lefamulin,Other antibacterials,NA_character_,NA_character_,Lefamulin,48794.0,140.0
+LNZ,Linezolid,Oxazolidinones,Other antibacterials,Other antibacterials,Linezolid,227289.0,258.0
+LVX,Levofloxacin,Fluoroquinolones,Quinolone antibacterials,Fluoroquinolones,Levofloxacin,231041.0,236.0
+MEC,Mecillinam,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins",Penicillins with extended spectrum,Mecillinam,1502.0,4.0
+MEM,Meropenem,Carbapenems,Other beta-lactam antibacterials,Carbapenems,Meropenem,139948.0,401.0
+MEV,Meropenem/vaborbactam,Carbapenems,Other beta-lactam antibacterials,Carbapenems,Meropenem-vaborbactam,30.0,2.0
+MFX,Moxifloxacin,Fluoroquinolones,Quinolone antibacterials,Fluoroquinolones,Moxifloxacin,127489.0,248.0
+MNO,Minocycline,Tetracyclines,Tetracyclines,Tetracyclines,Minocycline,18559.0,93.0
+MON,Monensin sodium,Other antibacterials,NA_character_,NA_character_,Monensin,183.0,5.0
+MTR,Metronidazole,Other antibacterials,Other antibacterials,Imidazole derivatives,Metronidazole,26457.0,38.0
+MUP,Mupirocin,Other antibacterials,NA_character_,NA_character_,Mupirocin,19545.0,23.0
+NAL,Nalidixic acid,Quinolones,Quinolone antibacterials,Other quinolones,Nalidixic acid,162166.0,119.0
+NAR,Narasin,Other antibacterials,NA_character_,NA_character_,Narasin,3454.0,42.0
+NEO,Neomycin,Aminoglycosides,Aminoglycoside antibacterials,Other aminoglycosides,Neomycin,8841.0,91.0
+NET,Netilmicin,Aminoglycosides,Aminoglycoside antibacterials,Other aminoglycosides,Netilmicin,7155.0,13.0
+NIT,Nitrofurantoin,Other antibacterials,Other antibacterials,Nitrofuran derivatives,Nitrofurantoin,23671.0,37.0
+NOR,Norfloxacin,Fluoroquinolones,Quinolone antibacterials,Fluoroquinolones,Norfloxacin,676.0,6.0
+NVA,Norvancomycin,Glycopeptides,NA_character_,NA_character_,Norvancomycin,1199.0,20.0
+OFX,Ofloxacin,Fluoroquinolones,Quinolone antibacterials,Fluoroquinolones,Ofloxacin,25732.0,66.0
+OMC,Omadacycline,Tetracyclines,NA_character_,NA_character_,Omadacycline,155974.0,64.0
+ORI,Oritavancin,Glycopeptides,Other antibacterials,Glycopeptide antibacterials,Oritavancin (with P80),81414.0,32.0
+OXA,Oxacillin,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins",Beta-lactamase resistant penicillins,Oxacillin,27229.0,62.0
+OXY,Oxytetracycline,Tetracyclines,Tetracyclines,Tetracyclines,Oxytetracycline,918.0,42.0
+PAS,P-aminosalicylic acid,Antimycobacterials,NA_character_,NA_character_,Paraaminosalicylic acid (PAS),10.0,1.0
+PEN,Benzylpenicillin,Beta-lactams/penicillins,Combinations of antibacterials,Combinations of antibacterials,Benzylpenicillin,89887.0,218.0
+PHN,Phenoxymethylpenicillin,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins",Beta-lactamase sensitive penicillins,Phenoxymethylpenicillin,4721.0,18.0
+PIP,Piperacillin,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins",Penicillins with extended spectrum,Piperacillin,55554.0,84.0
+PRI,Pristinamycin,Macrolides/lincosamides,"Macrolides, lincosamides and streptogramins",Streptogramins,Virginiamycin,2752.0,19.0
+PRL,Pirlimycin,Macrolides/lincosamides,NA_character_,NA_character_,Pirlimycin,1423.0,30.0
+QDA,Quinupristin/dalfopristin,Macrolides/lincosamides,"Macrolides, lincosamides and streptogramins",Streptogramins,Quinupristin-dalfopristin,64045.0,75.0
+RIB,Rifabutin,Antimycobacterials,Drugs for treatment of tuberculosis,Antibiotics,Rifabutin,322.0,8.0
+RIF,Rifampicin,Antimycobacterials,Drugs for treatment of tuberculosis,Antibiotics,Rifampicin,19493.0,99.0
+RTP,Retapamulin,Other antibacterials,Antibiotics for topical use,Other antibiotics for topical use,Retapamulin,10420.0,19.0
+RXT,Roxithromycin,Macrolides/lincosamides,"Macrolides, lincosamides and streptogramins",Macrolides,Roxithromycin,4325.0,7.0
+SAL,Salinomycin,Other antibacterials,NA_character_,NA_character_,Salinomycin,3059.0,18.0
+SAM,Ampicillin/sulbactam,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins","Combinations of penicillins, incl. beta-lactamase inhibitors",Ampicillin-sulbactam (ratio),7862.0,19.0
+SEC,Secnidazole,Other antibacterials,NA_character_,NA_character_,Secnidazole,191.0,2.0
+SIT,Sitafloxacin,Fluoroquinolones,NA_character_,NA_character_,Sitafloxacin,2226.0,44.0
+SMX,Sulfamethoxazole,Trimethoprims,Sulfonamides and trimethoprim,Intermediate-acting sulfonamides,Sulfamethoxazole,2207.0,22.0
+SPT,Spectinomycin,Other antibacterials,Other antibacterials,Other antibacterials,Spectinomycin,55984.0,58.0
+STR1,Streptomycin,Aminoglycosides,Aminoglycoside antibacterials,Streptomycins,Streptomycin,32281.0,146.0
+SUL,Sulbactam,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins",Beta-lactamase inhibitors,Sulbactam,3824.0,15.0
+SXT,Trimethoprim/sulfamethoxazole,Trimethoprims,Sulfonamides and trimethoprim,"Combinations of sulfonamides and trimethoprim, incl. derivatives",Trimethoprim-sulfamethoxazole,98799.0,256.0
+TCC,Ticarcillin/clavulanic acid,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins","Combinations of penicillins, incl. beta-lactamase inhibitors",Ticarcillin-clavulanic acid,627.0,3.0
+TCY,Tetracycline,Tetracyclines,Tetracyclines,Tetracyclines,Tetracycline,161572.0,531.0
+TEC,Teicoplanin,Glycopeptides,Other antibacterials,Glycopeptide antibacterials,Teicoplanin,109165.0,135.0
+TEM,Temocillin,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins",Penicillins with extended spectrum,Temocillin,6245.0,73.0
+TGC,Tigecycline,Tetracyclines,Tetracyclines,Tetracyclines,Tigecycline,365461.0,400.0
+TIA,Tiamulin,Other antibacterials,NA_character_,NA_character_,Tiamulin,1170.0,30.0
+TIL,Tilmicosin,Macrolides/lincosamides,NA_character_,NA_character_,Tilmicosin,1197.0,29.0
+TIO,Ceftiofur,Cephalosporins (3rd gen.),NA_character_,NA_character_,Ceftiofur,143956.0,88.0
+TIP,Tildipirosin,Macrolides/lincosamides,NA_character_,NA_character_,Tildipirosin,925.0,23.0
+TLV,Telavancin,Glycopeptides,Other antibacterials,Glycopeptide antibacterials,Telavancin,36868.0,100.0
+TMP,Trimethoprim,Trimethoprims,Sulfonamides and trimethoprim,Trimethoprim and derivatives,Trimethoprim,33399.0,113.0
+TOB,Tobramycin,Aminoglycosides,Aminoglycoside antibacterials,Other aminoglycosides,Tobramycin,104121.0,219.0
+TUL,Tulathromycin,Macrolides/lincosamides,NA_character_,NA_character_,Tulathromycin,1297.0,32.0
+TYL,Tylosin,Macrolides/lincosamides,NA_character_,NA_character_,Tylosin,1740.0,27.0
+TZD,Tedizolid,Oxazolidinones,Other antibacterials,Other antibacterials,Tedizolid,19495.0,74.0
+TZP,Piperacillin/tazobactam,Beta-lactams/penicillins,"Beta-lactam antibacterials, penicillins","Combinations of penicillins, incl. beta-lactamase inhibitors",Piperacillin-tazobactam,163424.0,414.0
+VAN,Vancomycin,Glycopeptides,Other antibacterials,Glycopeptide antibacterials,Vancomycin,268708.0,242.0
