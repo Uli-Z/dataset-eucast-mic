@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Hierarchy Filter (Standalone HTML)</title>
+  <title>EUCAST ECOFF Coverage Explorer</title>
   <style>
     body { font-family: sans-serif; margin: 1.5rem; color: #222; }
     .filter-bar { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
@@ -44,7 +44,7 @@
   </style>
 </head>
 <body>
-  <h1>Hierarchy Filter (Demo, Single-HTML)</h1>
+  <h1>EUCAST ECOFF Coverage Explorer</h1>
 
   <div class="sections">
     <div class="section">
@@ -129,7 +129,7 @@
       const root = { id: `root-${datasetKey}`, name: "root", children: [], isLeaf: false };
       data.forEach(item => {
         let nodes = root.children;
-        const fullPath = ["Alle", ...item.path, item.label];
+        const fullPath = ["All", ...item.path, item.label];
         const pathParts = [];
         fullPath.forEach((segment, idx) => {
           pathParts.push(segment);
@@ -192,7 +192,7 @@
     selectAllLeaves("ab");
     const sectionConfig = {
       mo: {
-        label: "Erreger",
+        label: "Organisms",
         summaryEl: document.getElementById("moSummary"),
         bodyEl: document.getElementById("moBody"),
         treeEl: document.getElementById("moTree"),
@@ -203,7 +203,7 @@
         arrowEl: document.querySelector('[data-section="mo"] .arrow'),
       },
       ab: {
-        label: "Antibiotika",
+        label: "Antibiotics",
         summaryEl: document.getElementById("abSummary"),
         bodyEl: document.getElementById("abBody"),
         treeEl: document.getElementById("abTree"),
@@ -340,10 +340,10 @@
       const renderableTree = buildRenderableTree(BASE_TREES[datasetKey], datasetKey, filters, percentile);
       const selectedCodes = collectSelected(renderableTree, datasetKey, []);
       visibleSelected[datasetKey] = selectedCodes;
-      cfg.summaryEl.textContent = `${selectedCodes.length} ${cfg.label} ausgewählt`;
+      cfg.summaryEl.textContent = `${selectedCodes.length} ${cfg.label} selected`;
 
       if (!renderableTree) {
-        treeEl.innerHTML = "<div class=\"meta muted\">Keine Treffer</div>";
+        treeEl.innerHTML = "<div class=\"meta muted\">No matches</div>";
         return;
       }
 
@@ -465,9 +465,10 @@
 
     function fractionToColor(fraction) {
       if (fraction === null || fraction === undefined) return "#f5f5f5";
-      if (fraction >= 0.99) return "#2e7d32";     // green
-      if (fraction >= 0.95) return "#ffeb3b";     // yellow
-      return "#c62828";                           // red
+      const pct = Math.round(fraction * 100);
+      if (pct >= 99) return "#2e7d32";     // green
+      if (pct >= 95) return "#ffeb3b";     // yellow
+      return "#c62828";                    // red
     }
 
     function renderMatrix() {
@@ -475,19 +476,19 @@
       let moIds = visibleSelected.mo || [];
       let abCodes = visibleSelected.ab || [];
       if (!moIds.length || !abCodes.length) {
-        container.innerHTML = "Bitte mindestens einen Erreger und ein Antibiotikum auswählen.";
+        container.innerHTML = "Select at least one organism and one antibiotic.";
         return;
       }
 
       moIds = [...moIds].sort((a, b) => {
         const ka = ORDER_KEYS.mo.get(a) || a;
         const kb = ORDER_KEYS.mo.get(b) || b;
-        return ka.localeCompare(kb, "de");
+        return ka.localeCompare(kb, "en");
       });
       abCodes = [...abCodes].sort((a, b) => {
         const ka = ORDER_KEYS.ab.get(a) || a;
         const kb = ORDER_KEYS.ab.get(b) || b;
-        return ka.localeCompare(kb, "de");
+        return ka.localeCompare(kb, "en");
       });
 
       const table = document.createElement("table");
@@ -498,7 +499,7 @@
 
       const corner = document.createElement("th");
       corner.className = "sticky-col";
-      corner.textContent = "Antibiotikum \\ Erreger";
+      corner.textContent = "Antibiotic \\ Organism";
       headerRow.appendChild(corner);
 
       moIds.forEach(code => {
