@@ -6,3 +6,4 @@ eucast_mic_html/
 
 # LibreOffice temp files
 .~lock.*#
+node_modules/
