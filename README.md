@@ -22,6 +22,9 @@ intermediate artifacts, then simplified the pipeline for ongoing use.
 | `02_download_html.py` | Downloads every MIC page with a fixed 0.5 s throttle and logs progress. |
 | `03_convert_html_to_csv.py` | Parses the HTML tables and emits the normalized CSV outputs. |
 | `04_validate_outputs.py` | Checks structural integrity (all dilutions present, counts sum up, ECOFF annotations match distribution counts). |
+| `06_export_amr_hierarchies.py` | Exports microorganism/antibiotic hierarchies (one row per `species_id` subtype for MOs). |
+| `07_compute_ecoff_fractions.py` | Computes `ecoff_fraction` (share ≤ ECOFF) per combination. |
+| `08_add_species_ids_to_combinations.py` | Adds `species_id` to `mic_combinations.csv` (join from `species_eucast_with_amr.csv`). |
 | `visualization/` | Standalone hierarchy filter + ECOFF matrix (see below). |
 
 ## Data Format
@@ -63,6 +66,11 @@ python3 dataset-eucast-mic/01_fetch_species_amr_mapping.py
 python3 dataset-eucast-mic/02_download_html.py
 python3 dataset-eucast-mic/03_convert_html_to_csv.py
 python3 dataset-eucast-mic/04_validate_outputs.py
+# Optional downstream steps for visualization and stats
+python3 dataset-eucast-mic/06_export_amr_hierarchies.py
+python3 dataset-eucast-mic/07_compute_ecoff_fractions.py
+python3 dataset-eucast-mic/08_add_species_ids_to_combinations.py
+./visualization/build_filter_html.py
 ```
 
 Each script persists its output and can be re-run independently. The validator
