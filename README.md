@@ -9,6 +9,8 @@ All scripts were built through agentic coding with GPT‑5.1‑Codex, using a
 multi-stage workflow (scrape → transform → validate) that first captured
 intermediate artifacts, then simplified the pipeline for ongoing use.
 
+<img width="1025" height="914" alt="grafik" src="https://github.com/user-attachments/assets/969318be-6aee-4082-ad80-599f55ce9eb5" />
+
 ## Contents
 
 | Path | Description |
