@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Hierarchie-Filter (Svelte-frei, single HTML)</title>
+  <style>
+    body { font-family: sans-serif; margin: 1.5rem; color: #222; }
+    .filter-bar { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
+    .filter-bar input { flex: 1; padding: 0.5rem 0.75rem; font-size: 1rem; }
+    .sections { display: flex; flex-direction: column; gap: 1rem; max-width: 900px; }
+    .section { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+    .section-toggle { width: 100%; display: flex; align-items: center; gap: 0.5rem; border: none; background: #f7f7f9; font-size: 1rem; padding: 0.6rem 0.9rem; text-align: left; cursor: pointer; }
+    .section-toggle:focus-visible { outline: 2px solid #2684ff; outline-offset: 2px; }
+    .section-toggle .arrow { width: 1rem; color: #555; }
+    .section-body { padding: 0.75rem; border-top: 1px solid #ddd; }
+    .section-body.collapsed { display: none; }
+    .tree { padding: 0.25rem 0; }
+    .tree { position: relative; }
+    .node { position: relative; display: flex; flex-direction: column; gap: 0.15rem; padding: 0.1rem 0; }
+    .node-row { display: flex; align-items: center; gap: 0.35rem; }
+    .children { margin-left: 1.25rem; border-left: 1px solid #e0e0e0; padding-left: 0.9rem; display: flex; flex-direction: column; }
+    .node::before { content: ""; position: absolute; left: -0.9rem; top: 0.8rem; bottom: 0; width: 1px; background: #e0e0e0; display: none; }
+    .children > .node::before { display: block; }
+    .toggle { cursor: pointer; user-select: none; font-size: 0.9rem; width: 1.4rem; text-align: center; color: #555; flex-shrink: 0; }
+    .label { cursor: pointer; }
+    .pill { display: inline-block; padding: 0.15rem 0.4rem; border-radius: 4px; background: #f1f3f5; font-size: 0.82rem; }
+    .indet { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #999; margin-left: 4px; }
+    .leaf { color: #222; }
+    .muted { color: #888; }
+    .selected-list { margin-top: 1rem; }
+    .selected-list code { display: inline-block; margin: 0.15rem 0.4rem 0 0; padding: 0.1rem 0.4rem; background: #eef3ff; border-radius: 4px; }
+    .meta { font-size: 0.86rem; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Hierarchie-Filter (Demo, Single-HTML)</h1>
+  <div class="filter-bar">
+    <input id="filterInput" placeholder="Filter (* Wildcard, & = UND). Beispiel: gram* & coli" />
+  </div>
+
+  <div class="sections">
+    <div class="section">
+      <button class="section-toggle" data-section="mo" aria-expanded="false">
+        <span class="arrow">▸</span>
+        <span id="moSummary">0 Erreger ausgewählt</span>
+      </button>
+      <div class="section-body collapsed" id="moBody">
+        <div class="tree" id="moTree"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <button class="section-toggle" data-section="ab" aria-expanded="false">
+        <span class="arrow">▸</span>
+        <span id="abSummary">0 Antibiotika ausgewählt</span>
+      </button>
+      <div class="section-body collapsed" id="abBody">
+        <div class="tree" id="abTree"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_MO = [
+      { path: ["Enterobacteriaceae", "Escherichia"], label: "Escherichia coli", code: "B_ECOLI", gram: "Gram-negative" },
+      { path: ["Pseudomonadaceae", "Pseudomonas"], label: "Pseudomonas aeruginosa", code: "B_PAEG", gram: "Gram-negative" },
+      { path: ["Staphylococcaceae", "Staphylococcus"], label: "Staphylococcus aureus", code: "B_SAUR", gram: "Gram-positive" },
+    ];
+    const FALLBACK_AB = [
+      { path: ["Beta-Lactame", "Cephalosporine", "3. Generation"], label: "Cefotaxim", code: "CTX" },
+      { path: ["Beta-Lactame", "Carbapeneme"], label: "Meropenem", code: "MEM" },
+      { path: ["Aminoglykoside"], label: "Amikacin", code: "AMK" },
+    ];
+    const DATASETS = {
+      mo: (window.MO_ITEMS && window.MO_ITEMS.length) ? window.MO_ITEMS : FALLBACK_MO,
+      ab: (window.AB_ITEMS && window.AB_ITEMS.length) ? window.AB_ITEMS : FALLBACK_AB,
+    };
+
+    function buildTree(data, datasetKey) {
+      const root = { id: `root-${datasetKey}`, name: "root", children: [], isLeaf: false };
+      data.forEach(item => {
+        let nodes = root.children;
+        const fullPath = [...item.path, item.label];
+        const pathParts = [];
+        fullPath.forEach((segment, idx) => {
+          pathParts.push(segment);
+          const isLeaf = idx === fullPath.length - 1;
+          const nodeId = isLeaf
+            ? `${datasetKey}:leaf:${item.code || pathParts.join(">")}`
+            : `${datasetKey}:path:${pathParts.join(">")}`;
+          let node = nodes.find(n => n.id === nodeId);
+          if (!node) {
+            node = {
+              id: nodeId,
+              name: segment,
+              children: [],
+              isLeaf: isLeaf,
+              code: isLeaf ? item.code : undefined,
+              gram: isLeaf ? (item.gram || "") : undefined,
+            };
+            nodes.push(node);
+          }
+          if (!isLeaf) {
+            nodes = node.children;
+          }
+        });
+      });
+      function collapse(node, isRoot = false) {
+        if (!node.children) return;
+        const newChildren = [];
+        node.children.forEach(child => {
+          collapse(child, false);
+          const len = child.children ? child.children.length : 0;
+          if (!child.isLeaf && len > 0 && (len === 1 || (!isRoot && len <= 3))) {
+            newChildren.push(...child.children);
+          } else {
+            newChildren.push(child);
+          }
+        });
+        node.children = newChildren;
+      }
+      collapse(root, true);
+      return root;
+    }
+
+    const selections = { mo: new Map(), ab: new Map() };
+    const expandedSets = { mo: new Set(), ab: new Set() };
+    const collapsedState = { mo: true, ab: true };
+    const sectionConfig = {
+      mo: {
+        label: "Erreger",
+        summaryEl: document.getElementById("moSummary"),
+        bodyEl: document.getElementById("moBody"),
+        treeEl: document.getElementById("moTree"),
+        toggleEl: document.querySelector('[data-section="mo"]'),
+        arrowEl: document.querySelector('[data-section="mo"] .arrow'),
+      },
+      ab: {
+        label: "Antibiotika",
+        summaryEl: document.getElementById("abSummary"),
+        bodyEl: document.getElementById("abBody"),
+        treeEl: document.getElementById("abTree"),
+        toggleEl: document.querySelector('[data-section="ab"]'),
+        arrowEl: document.querySelector('[data-section="ab"] .arrow'),
+      },
+    };
+
+    function setCollapsed(key, collapsed) {
+      collapsedState[key] = collapsed;
+      const cfg = sectionConfig[key];
+      cfg.bodyEl.classList.toggle("collapsed", collapsed);
+      cfg.toggleEl.setAttribute("aria-expanded", String(!collapsed));
+      cfg.arrowEl.textContent = collapsed ? "▸" : "▾";
+    }
+
+    Object.keys(sectionConfig).forEach(key => {
+      sectionConfig[key].toggleEl.addEventListener("click", () => {
+        setCollapsed(key, !collapsedState[key]);
+      });
+    });
+    setCollapsed("mo", true);
+    setCollapsed("ab", true);
+
+    function parseFilter(input) {
+      if (!input.trim()) return [];
+      return input
+        .split("&")
+        .map(t => t.trim())
+        .filter(Boolean)
+        .map(token => {
+          const escaped = token.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+          return new RegExp(escaped, "i");
+        });
+    }
+
+    function matchesFilter(node, filters, ancestors) {
+      if (!filters.length) return true;
+      const extra = node.gram || "";
+      const haystack = [...ancestors.map(a => a.name), node.name, node.code || "", extra].join(" ");
+      return filters.every(re => re.test(haystack));
+    }
+
+    function computeState(node, filters, datasetKey, ancestors = []) {
+      const visible = matchesFilter(node, filters, ancestors);
+      if (node.isLeaf) {
+        const selection = selections[datasetKey];
+        const selected = selection.get(node.code) || false;
+        return { visible, selected, indet: false, anyVisible: visible };
+      }
+      let anyVisible = false;
+      let selectedCount = 0;
+      let visibleLeafCount = 0;
+      const childStates = node.children.map(child => computeState(child, filters, datasetKey, [...ancestors, node]));
+      childStates.forEach(st => {
+        anyVisible = anyVisible || st.anyVisible;
+        if (st.anyVisible) visibleLeafCount += 1;
+        if (st.selected || st.indet) selectedCount += 1;
+      });
+      const selected = visibleLeafCount > 0 && selectedCount === visibleLeafCount;
+      const indet = selectedCount > 0 && selectedCount < visibleLeafCount;
+      return { visible: visible || anyVisible, selected, indet, anyVisible };
+    }
+
+    function toggleNode(datasetKey, node, checked) {
+      const selection = selections[datasetKey];
+      if (node.isLeaf) {
+        selection.set(node.code, checked);
+      } else {
+        const walk = n => {
+          if (n.isLeaf) selection.set(n.code, checked);
+          else n.children.forEach(walk);
+        };
+        walk(node);
+      }
+      renderAll();
+    }
+
+    function buildRenderableTree(treeData, datasetKey, filters) {
+      function helper(node, ancestors = [], isRoot = false) {
+        const state = computeState(node, filters, datasetKey, ancestors);
+        if (!state.visible) return null;
+        const copy = { ...node, children: [], _state: state };
+        if (!node.isLeaf && node.children) {
+          node.children.forEach(child => {
+            const childRenderable = helper(child, [...ancestors, node]);
+            if (childRenderable) copy.children.push(childRenderable);
+          });
+        }
+        const directMatch = matchesFilter(node, filters, ancestors);
+        if (!node.isLeaf && filters.length && !directMatch && copy.children.length === 1 && !isRoot) {
+          return copy.children[0];
+        }
+        return copy;
+      }
+      return helper(treeData, [], true);
+    }
+
+    function collectSelected(node, datasetKey, out = []) {
+      if (!node) return out;
+      if (node.isLeaf) {
+        const selection = selections[datasetKey];
+        if (selection.get(node.code) || false) out.push(node.code);
+        return out;
+      }
+      node.children.forEach(child => collectSelected(child, datasetKey, out));
+      return out;
+    }
+
+    function renderDataset(datasetKey, filters) {
+      const cfg = sectionConfig[datasetKey];
+      const treeEl = cfg.treeEl;
+      treeEl.innerHTML = "";
+      const items = DATASETS[datasetKey];
+      const treeData = buildTree(items, datasetKey);
+      const renderableTree = buildRenderableTree(treeData, datasetKey, filters);
+      const selectedCodes = collectSelected(renderableTree, datasetKey, []);
+      cfg.summaryEl.textContent = `${selectedCodes.length} ${cfg.label} ausgewählt`;
+
+      if (!renderableTree) {
+        treeEl.innerHTML = "<div class=\"meta muted\">Keine Treffer</div>";
+        return;
+      }
+
+      const expanded = expandedSets[datasetKey];
+      if (!expanded.has(renderableTree.id)) expanded.add(renderableTree.id);
+
+      function renderNode(node) {
+        const state = node._state;
+        const container = document.createElement("div");
+        container.className = "node";
+
+        const row = document.createElement("div");
+        row.className = "node-row";
+
+        if (!node.isLeaf) {
+          const toggle = document.createElement("span");
+          toggle.className = "toggle";
+          toggle.textContent = expanded.has(node.id) ? "▾" : "▸";
+          toggle.onclick = () => {
+            expanded.has(node.id) ? expanded.delete(node.id) : expanded.add(node.id);
+            renderAll();
+          };
+          row.appendChild(toggle);
+        } else {
+          const spacer = document.createElement("span");
+          spacer.className = "toggle";
+          spacer.textContent = "•";
+          spacer.style.opacity = 0.2;
+          row.appendChild(spacer);
+        }
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = state.selected;
+        checkbox.indeterminate = state.indet;
+        checkbox.onchange = (e) => toggleNode(datasetKey, node, e.target.checked);
+        row.appendChild(checkbox);
+
+        const label = document.createElement("span");
+        label.className = node.isLeaf ? "leaf label" : "label";
+        label.textContent = node.name;
+        label.onclick = () => toggleNode(datasetKey, node, !(state.selected || state.indet));
+        row.appendChild(label);
+
+        if (node.isLeaf && node.code) {
+          const codePill = document.createElement("span");
+          codePill.className = "pill";
+          codePill.textContent = node.code;
+          row.appendChild(codePill);
+        } else if (state.indet) {
+          const dot = document.createElement("span");
+          dot.className = "indet";
+          row.appendChild(dot);
+        }
+
+        container.appendChild(row);
+
+        if (!node.isLeaf && expanded.has(node.id)) {
+          const childrenWrap = document.createElement("div");
+          childrenWrap.className = "children";
+          node.children
+            .map(child => renderNode(child))
+            .filter(Boolean)
+            .forEach(childEl => childrenWrap.appendChild(childEl));
+          container.appendChild(childrenWrap);
+        }
+        return container;
+      }
+
+      const rendered = renderNode(renderableTree);
+      if (rendered) {
+        const children = rendered.querySelector(".children");
+        if (children) treeEl.appendChild(children);
+      }
+    }
+
+    function renderAll() {
+      const filters = parseFilter(document.getElementById("filterInput").value);
+      renderDataset("mo", filters);
+      renderDataset("ab", filters);
+    }
+
+    document.getElementById("filterInput").addEventListener("input", () => renderAll());
+    renderAll();
+  </script>
+</body>
+</html>

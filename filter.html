@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Hierarchie-Filter (Svelte-frei, single HTML)</title>
+  <style>
+    body { font-family: sans-serif; margin: 1.5rem; color: #222; }
+    .filter-bar { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
+    .filter-bar input { flex: 1; padding: 0.5rem 0.75rem; font-size: 1rem; }
+    .sections { display: flex; flex-direction: column; gap: 1rem; max-width: 900px; }
+    .section { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+    .section-toggle { width: 100%; display: flex; align-items: center; gap: 0.5rem; border: none; background: #f7f7f9; font-size: 1rem; padding: 0.6rem 0.9rem; text-align: left; cursor: pointer; }
+    .section-toggle:focus-visible { outline: 2px solid #2684ff; outline-offset: 2px; }
+    .section-toggle .arrow { width: 1rem; color: #555; }
+    .section-body { padding: 0.75rem; border-top: 1px solid #ddd; }
+    .section-body.collapsed { display: none; }
+    .tree { padding: 0.25rem 0; }
+    .tree { position: relative; }
+    .node { position: relative; display: flex; flex-direction: column; gap: 0.15rem; padding: 0.1rem 0; }
+    .node-row { display: flex; align-items: center; gap: 0.35rem; }
+    .children { margin-left: 1.25rem; border-left: 1px solid #e0e0e0; padding-left: 0.9rem; display: flex; flex-direction: column; }
+    .node::before { content: ""; position: absolute; left: -0.9rem; top: 0.8rem; bottom: 0; width: 1px; background: #e0e0e0; display: none; }
+    .children > .node::before { display: block; }
+    .toggle { cursor: pointer; user-select: none; font-size: 0.9rem; width: 1.4rem; text-align: center; color: #555; flex-shrink: 0; }
+    .label { cursor: pointer; }
+    .pill { display: inline-block; padding: 0.15rem 0.4rem; border-radius: 4px; background: #f1f3f5; font-size: 0.82rem; }
+    .indet { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #999; margin-left: 4px; }
+    .leaf { color: #222; }
+    .muted { color: #888; }
+    .selected-list { margin-top: 1rem; }
+    .selected-list code { display: inline-block; margin: 0.15rem 0.4rem 0 0; padding: 0.1rem 0.4rem; background: #eef3ff; border-radius: 4px; }
+    .meta { font-size: 0.86rem; color: #666; }
+  </style>
+<script>
+window.MO_ITEMS = [{"path": ["Gram-negative", "Alcaligenaceae", "Achromobacter"], "label": "Achromobacter xylosoxidans", "code": "B_ACHRMB_XYLS", "gram": "Gram-negative", "amr_name": "B_ACHRMB_XYLS"}, {"path": ["Gram-negative", "Moraxellaceae", "Acinetobacter"], "label": "Acinetobacter baumannii", "code": "B_ACNTB_BMNN", "gram": "Gram-negative", "amr_name": "B_ACNTB_BMNN"}, {"path": ["Gram-negative", "Moraxellaceae", "Acinetobacter"], "label": "Acinetobacter pittii", "code": "B_ACNTB_PITT", "gram": "Gram-negative", "amr_name": "B_ACNTB_PITT"}, {"path": ["Gram-negative", "Pasteurellaceae", "Actinobacillus"], "label": "Actinobacillus pleuropneumoniae", "code": "B_ACTNB_PLRP", "gram": "Gram-negative", "amr_name": "B_ACTNB_PLRP"}, {"path": ["Gram-negative", "Aeromonadaceae", "Aeromonas"], "label": "Aeromonas caviae", "code": "B_AERMN_CAVI", "gram": "Gram-negative", "amr_name": "B_AERMN_CAVI"}, {"path": ["Gram-negative", "Aeromonadaceae", "Aeromonas"], "label": "Aeromonas hydrophila", "code": "B_AERMN_HYDR", "gram": "Gram-negative", "amr_name": "B_AERMN_HYDR"}, {"path": ["Gram-negative", "Aeromonadaceae", "Aeromonas"], "label": "Aeromonas salmonicida subspecies salmonicida", "code": "B_AERMN_SLMN_SLMN", "gram": "Gram-negative", "amr_name": "B_AERMN_SLMN_SLMN"}, {"path": ["Gram-negative", "Aeromonadaceae", "Aeromonas"], "label": "Aeromonas veronii", "code": "B_AERMN_VERN", "gram": "Gram-negative", "amr_name": "B_AERMN_VERN"}, {"path": ["Gram-positive", "Bacillaceae", "Bacillus"], "label": "Bacillus anthracis", "code": "B_BCLLS_ANTH", "gram": "Gram-positive", "amr_name": "B_BCLLS_ANTH"}, {"path": ["Gram-negative", "Bacteroidaceae", "Bacteroides"], "label": "Bacteroides fragilis group", "code": "B_BCTRD_FRGL", "gram": "Gram-negative", "amr_name": "B_BCTRD_FRGL"}, {"path": ["Gram-negative", "Bacteroidaceae", "Bacteroides"], "label": "Bacteroides ovatus", "code": "B_BCTRD_OVTS", "gram": "Gram-negative", "amr_name": "B_BCTRD_OVTS"}, {"path": ["Gram-negative", "Bacteroidaceae", "Bacteroides"], "label": "Bacteroides thetaiotaomicron", "code": "B_BCTRD_THTT", "gram": "Gram-negative", "amr_name": "B_BCTRD_THTT"}, {"path": ["Gram-negative", "Bacteroidaceae", "Bacteroides"], "label": "Bacteroides uniformis", "code": "B_BCTRD_UNFR", "gram": "Gram-negative", "amr_name": "B_BCTRD_UNFR"}, {"path": ["Gram-positive", "Bifidobacteriaceae", "Bifidobacterium"], "label": "Bifidobacterium longum", "code": "B_BFDBC_LNGM", "gram": "Gram-positive", "amr_name": "B_BFDBC_LNGM"}, {"path": ["Gram-positive", "Bifidobacteriaceae", "Bifidobacterium"], "label": "Bifidobacterium thermophilum", "code": "B_BFDBC_PHLM", "gram": "Gram-positive", "amr_name": "B_BFDBC_PHLM"}, {"path": ["Gram-positive", "Bifidobacteriaceae", "Bifidobacterium"], "label": "Bifidobacterium pseudolongum", "code": "B_BFDBC_PSDL", "gram": "Gram-positive", "amr_name": "B_BFDBC_PSDL"}, {"path": ["Gram-negative", "Brucellaceae", "Brucella"], "label": "Brucella melitensis", "code": "B_BRCLL_MLTN", "gram": "Gram-negative", "amr_name": "B_BRCLL_MLTN"}, {"path": ["Gram-negative", "Alcaligenaceae", "Bordetella"], "label": "Bordetella bronchiseptica", "code": "B_BRDTL_PTCA", "gram": "Gram-negative", "amr_name": "B_BRDTL_PTCA"}, {"path": ["Gram-negative", "Burkholderiaceae", "Burkholderia"], "label": "Burkholderia cepacia complex", "code": "B_BRKHL_CEPC-C", "gram": "Gram-negative", "amr_name": "B_BRKHL_CEPC-C"}, {"path": ["Gram-negative", "Burkholderiaceae", "Burkholderia"], "label": "Burkholderia pseudomallei", "code": "B_BRKHL_PSDM", "gram": "Gram-negative", "amr_name": "B_BRKHL_PSDM"}, {"path": ["Gram-negative", "Campylobacteraceae", "Campylobacter"], "label": "Campylobacter coli", "code": "B_CMPYL_COLI", "gram": "Gram-negative", "amr_name": "B_CMPYL_COLI"}, {"path": ["Gram-negative", "Campylobacteraceae", "Campylobacter"], "label": "Campylobacter jejuni", "code": "B_CMPYL_JEJN", "gram": "Gram-negative", "amr_name": "B_CMPYL_JEJN"}, {"path": ["Gram-positive", "Peptostreptococcaceae", "Clostridioides"], "label": "Clostridioides difficile", "code": "B_CRDDS_DFFC", "gram": "Gram-positive", "amr_name": "B_CRDDS_DFFC"}, {"path": ["Gram-positive", "Corynebacteriaceae", "Corynebacterium"], "label": "Corynebacterium diphtheriae", "code": "B_CRYNB_DPHT", "gram": "Gram-positive", "amr_name": "B_CRYNB_DPHT"}, {"path": ["Gram-positive", "Corynebacteriaceae", "Corynebacterium"], "label": "Corynebacterium striatum", "code": "B_CRYNB_STRT", "gram": "Gram-positive", "amr_name": "B_CRYNB_STRT"}, {"path": ["Gram-positive", "Corynebacteriaceae", "Corynebacterium"], "label": "Corynebacterium ulcerans", "code": "B_CRYNB_ULCR", "gram": "Gram-positive", "amr_name": "B_CRYNB_ULCR"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Citrobacter"], "label": "Citrobacter freundii", "code": "B_CTRBC_FRND", "gram": "Gram-negative", "amr_name": "B_CTRBC_FRND"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Citrobacter"], "label": "Citrobacter koseri", "code": "B_CTRBC_KOSR", "gram": "Gram-negative", "amr_name": "B_CTRBC_KOSR"}, {"path": ["Gram-positive", "Clostridiaceae", "Clostridium"], "label": "Clostridium perfringens", "code": "B_CTRDM_PRFR", "gram": "Gram-positive", "amr_name": "B_CTRDM_PRFR"}, {"path": ["Gram-positive", "Eggerthellaceae", "Eggerthella"], "label": "Eggerthella lenta", "code": "B_EGGRT_LENT", "gram": "Gram-positive", "amr_name": "B_EGGRT_LENT"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Enterobacter"], "label": "Enterobacter asburiae", "code": "B_ENTRBC_ASBR", "gram": "Gram-negative", "amr_name": "B_ENTRBC_ASBR"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Enterobacter"], "label": "Enterobacter cloacae", "code": "B_ENTRBC_CLOC", "gram": "Gram-negative", "amr_name": "B_ENTRBC_CLOC"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Enterobacter"], "label": "Enterobacter dissolvens", "code": "B_ENTRBC_CLOC_DSSL", "gram": "Gram-negative", "amr_name": "B_ENTRBC_CLOC_DSSL"}, {"path": ["Gram-positive", "Enterococcaceae", "Enterococcus"], "label": "Enterococcus avium", "code": "B_ENTRC_AVIM", "gram": "Gram-positive", "amr_name": "B_ENTRC_AVIM"}, {"path": ["Gram-positive", "Enterococcaceae", "Enterococcus"], "label": "Enterococcus casseliflavus", "code": "B_ENTRC_CSSL", "gram": "Gram-positive", "amr_name": "B_ENTRC_CSSL"}, {"path": ["Gram-positive", "Enterococcaceae", "Enterococcus"], "label": "Enterococcus durans", "code": "B_ENTRC_DRNS", "gram": "Gram-positive", "amr_name": "B_ENTRC_DRNS"}, {"path": ["Gram-positive", "Enterococcaceae", "Enterococcus"], "label": "Enterococcus faecium", "code": "B_ENTRC_FACM", "gram": "Gram-positive", "amr_name": "B_ENTRC_FACM"}, {"path": ["Gram-positive", "Enterococcaceae", "Enterococcus"], "label": "Enterococcus faecalis ATCC 29212", "code": "B_ENTRC_FCLS", "gram": "Gram-positive", "amr_name": "B_ENTRC_FCLS"}, {"path": ["Gram-positive", "Enterococcaceae", "Enterococcus"], "label": "Enterococcus gallinarum", "code": "B_ENTRC_GLLN", "gram": "Gram-positive", "amr_name": "B_ENTRC_GLLN"}, {"path": ["Gram-positive", "Enterococcaceae", "Enterococcus"], "label": "Enterococcus hirae", "code": "B_ENTRC_HIRA", "gram": "Gram-positive", "amr_name": "B_ENTRC_HIRA"}, {"path": ["Gram-positive", "Enterococcaceae", "Enterococcus"], "label": "Enterococcus lactis", "code": "B_ENTRC_LCTS", "gram": "Gram-positive", "amr_name": "B_ENTRC_LCTS"}, {"path": ["Gram-positive", "Enterococcaceae", "Enterococcus"], "label": "Enterococcus mundtii", "code": "B_ENTRC_MNDT", "gram": "Gram-positive", "amr_name": "B_ENTRC_MNDT"}, {"path": ["Gram-positive", "Enterococcaceae", "Enterococcus"], "label": "Enterococcus raffinosus", "code": "B_ENTRC_RFFN", "gram": "Gram-positive", "amr_name": "B_ENTRC_RFFN"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Escherichia"], "label": "Escherichia coli NCTC 13846", "code": "B_ESCHR_COLI", "gram": "Gram-negative", "amr_name": "B_ESCHR_COLI"}, {"path": ["Gram-negative", "Francisellaceae", "Francisella"], "label": "Francisella tularensis", "code": "B_FRNCS_TLRN", "gram": "Gram-negative", "amr_name": "B_FRNCS_TLRN"}, {"path": ["Gram-negative", "Hafniaceae", "Hafnia"], "label": "Hafnia alvei", "code": "B_HAFNI_ALVE", "gram": "Gram-negative", "amr_name": "B_HAFNI_ALVE"}, {"path": ["Gram-negative", "Helicobacteraceae", "Helicobacter"], "label": "Helicobacter pylori", "code": "B_HLCBCT_PYLR", "gram": "Gram-negative", "amr_name": "B_HLCBCT_PYLR"}, {"path": ["Gram-negative", "Pasteurellaceae", "Haemophilus"], "label": "Haemophilus influenzae ATCC 49247", "code": "B_HMPHL_INFL", "gram": "Gram-negative", "amr_name": "B_HMPHL_INFL"}, {"path": ["Gram-negative", "Pasteurellaceae", "Haemophilus"], "label": "Haemophilus parainfluenzae", "code": "B_HMPHL_PRNF", "gram": "Gram-negative", "amr_name": "B_HMPHL_PRNF"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Klebsiella"], "label": "Klebsiella aerogenes", "code": "B_KLBSL_AERG", "gram": "Gram-negative", "amr_name": "B_KLBSL_AERG"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Klebsiella"], "label": "Klebsiella oxytoca", "code": "B_KLBSL_OXYT", "gram": "Gram-negative", "amr_name": "B_KLBSL_OXYT"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Klebsiella"], "label": "Klebsiella pneumoniae", "code": "B_KLBSL_PNMN", "gram": "Gram-negative", "amr_name": "B_KLBSL_PNMN"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Klebsiella"], "label": "Klebsiella pneumoniae ATCC 700603", "code": "B_KLBSL_PNMN-C", "gram": "Gram-negative", "amr_name": "B_KLBSL_PNMN-C"}, {"path": ["Gram-positive", "Lactobacillaceae", "Lactobacillus"], "label": "Lactobacillus delbrueckii", "code": "B_LCTBC_DLBR", "gram": "Gram-positive", "amr_name": "B_LCTBC_DLBR"}, {"path": ["Gram-positive", "Lactobacillaceae", "Lactobacillus"], "label": "Lactobacillus lactis", "code": "B_LCTBC_DLBR_LCTS", "gram": "Gram-positive", "amr_name": "B_LCTBC_DLBR_LCTS"}, {"path": ["Gram-positive", "Lactobacillaceae", "Lactobacillus"], "label": "Lactobacillus gasseri", "code": "B_LCTBC_GSSR", "gram": "Gram-positive", "amr_name": "B_LCTBC_GSSR"}, {"path": ["Gram-positive", "Lactobacillaceae", "Lactobacillus"], "label": "Lactobacillus helveticus", "code": "B_LCTBC_HLVT", "gram": "Gram-positive", "amr_name": "B_LCTBC_HLVT"}, {"path": ["Gram-positive", "Lactobacillaceae", "Lactobacillus"], "label": "Lactobacillus johnsonii", "code": "B_LCTBC_JHNS", "gram": "Gram-positive", "amr_name": "B_LCTBC_JHNS"}, {"path": ["Gram-positive", "Lactobacillaceae", "Lactobacillus"], "label": "Lactobacillus amylovorus", "code": "B_LCTBC_LVRS", "gram": "Gram-positive", "amr_name": "B_LCTBC_LVRS"}, {"path": ["Gram-positive", "Streptococcaceae", "Lactococcus"], "label": "Lactococcus lactis", "code": "B_LCTCC_LCTS", "gram": "Gram-positive", "amr_name": "B_LCTCC_LCTS"}, {"path": ["Gram-positive", "Lactobacillaceae", "Lacticaseibacillus"], "label": "Lactobacillus rhamnosus", "code": "B_LCTCS_RHMN", "gram": "Gram-positive", "amr_name": "B_LCTCS_RHMN"}, {"path": ["Gram-positive", "Lactobacillaceae", "Lactiplantibacillus"], "label": "Lactobacillus plantarum", "code": "B_LCTPL_PLNT", "gram": "Gram-positive", "amr_name": "B_LCTPL_PLNT"}, {"path": ["Gram-positive", "Listeriaceae", "Listeria"], "label": "Listeria monocytogenes", "code": "B_LISTR_MNCY", "gram": "Gram-positive", "amr_name": "B_LISTR_MNCY"}, {"path": ["Gram-positive", "Lactobacillaceae", "Limosilactobacillus"], "label": "Lactobacillus fermentum", "code": "B_LMSLC_FRMN", "gram": "Gram-positive", "amr_name": "B_LMSLC_FRMN"}, {"path": ["Gram-positive", "Lactobacillaceae", "Limosilactobacillus"], "label": "Lactobacillus reuteri", "code": "B_LMSLC_RETR", "gram": "Gram-positive", "amr_name": "B_LMSLC_RETR"}, {"path": ["Gram-positive", "Metamycoplasmataceae", "Mycoplasmopsis"], "label": "Mycoplasma bovis", "code": "B_MMPSS_BOVS", "gram": "Gram-positive", "amr_name": "B_MMPSS_BOVS"}, {"path": ["Gram-negative", "Pasteurellaceae", "Mannheimia"], "label": "Mannheimia haemolytica", "code": "B_MNNHM_HMLY", "gram": "Gram-negative", "amr_name": "B_MNNHM_HMLY"}, {"path": ["Gram-negative", "Morganellaceae", "Morganella"], "label": "Morganella morganii", "code": "B_MRGNL_MRGN", "gram": "Gram-negative", "amr_name": "B_MRGNL_MRGN"}, {"path": ["Gram-negative", "Moraxellaceae", "Moraxella"], "label": "Moraxella catarrhalis", "code": "B_MRXLL_CTRR", "gram": "Gram-negative", "amr_name": "B_MRXLL_CTRR"}, {"path": ["Gram-positive", "Mycobacteriaceae", "Mycobacterium"], "label": "Mycobacterium abscessus", "code": "B_MYCBC_ABSC", "gram": "Gram-positive", "amr_name": "B_MYCBC_ABSC"}, {"path": ["Gram-positive", "Mycobacteriaceae", "Mycobacterium"], "label": "Mycobacterium avium", "code": "B_MYCBC_AVIM", "gram": "Gram-positive", "amr_name": "B_MYCBC_AVIM"}, {"path": ["Gram-positive", "Mycobacteriaceae", "Mycobacterium"], "label": "Mycobacterium avium ATCC 700898", "code": "B_MYCBC_AVIM_AVIM", "gram": "Gram-positive", "amr_name": "B_MYCBC_AVIM_AVIM"}, {"path": ["Gram-positive", "Mycobacteriaceae", "Mycobacterium"], "label": "Mycobacterium intracellulare", "code": "B_MYCBC_LLRE", "gram": "Gram-positive", "amr_name": "B_MYCBC_LLRE"}, {"path": ["Gram-positive", "Mycobacteriaceae", "Mycobacterium"], "label": "Mycobacterium tuberculosis ATCC 27294", "code": "B_MYCBC_TBRC", "gram": "Gram-positive", "amr_name": "B_MYCBC_TBRC"}, {"path": ["Gram-negative", "Neisseriaceae", "Neisseria"], "label": "Neisseria gonorrhoeae", "code": "B_NESSR_GNRR", "gram": "Gram-negative", "amr_name": "B_NESSR_GNRR"}, {"path": ["Gram-negative", "Neisseriaceae", "Neisseria"], "label": "Neisseria meningitidis", "code": "B_NESSR_MNNG", "gram": "Gram-negative", "amr_name": "B_NESSR_MNNG"}, {"path": ["Gram-positive", "Nocardiaceae", "Nocardia"], "label": "Nocardia cyriacigeorgica", "code": "B_NOCRD_CYRC", "gram": "Gram-positive", "amr_name": "B_NOCRD_CYRC"}, {"path": ["Gram-positive", "Nocardiaceae", "Nocardia"], "label": "Nocardia takedensis", "code": "B_NOCRD_TKDN", "gram": "Gram-positive", "amr_name": "B_NOCRD_TKDN"}, {"path": ["Gram-negative", "Erwiniaceae", "Pantoea"], "label": "Enterobacter agglomerans", "code": "B_PANTO_AGGL", "gram": "Gram-negative", "amr_name": "B_PANTO_AGGL"}, {"path": ["Gram-negative", "Bacteroidaceae", "Phocaeicola"], "label": "Bacteroides (Phocaeicola) vulgatus", "code": "B_PHCCL_VLGT", "gram": "Gram-negative", "amr_name": "B_PHCCL_VLGT"}, {"path": ["Gram-negative", "Morganellaceae", "Proteus"], "label": "Proteus mirabilis", "code": "B_PROTS_MRBL", "gram": "Gram-negative", "amr_name": "B_PROTS_MRBL"}, {"path": ["Gram-negative", "Morganellaceae", "Proteus"], "label": "Proteus vulgaris", "code": "B_PROTS_VLGR", "gram": "Gram-negative", "amr_name": "B_PROTS_VLGR"}, {"path": ["Gram-negative", "Morganellaceae", "Providencia"], "label": "Providencia rettgeri", "code": "B_PRVDN_RTTG", "gram": "Gram-negative", "amr_name": "B_PRVDN_RTTG"}, {"path": ["Gram-negative", "Morganellaceae", "Providencia"], "label": "Providencia stuartii", "code": "B_PRVDN_STRT", "gram": "Gram-negative", "amr_name": "B_PRVDN_STRT"}, {"path": ["Gram-positive", "Peptoniphilaceae", "Parvimonas"], "label": "Parvimonas micra", "code": "B_PRVMN_MICR", "gram": "Gram-positive", "amr_name": "B_PRVMN_MICR"}, {"path": ["Gram-negative", "Pseudomonadaceae", "Pseudomonas"], "label": "Pseudomonas aeruginosa ATCC 27853", "code": "B_PSDMN_AERG", "gram": "Gram-negative", "amr_name": "B_PSDMN_AERG"}, {"path": ["Gram-negative", "Pseudomonadaceae", "Pseudomonas"], "label": "Pseudomonas fluorescens group", "code": "B_PSDMN_FLRS-C", "gram": "Gram-negative", "amr_name": "B_PSDMN_FLRS-C"}, {"path": ["Gram-negative", "Pseudomonadaceae", "Pseudomonas"], "label": "Pseudomonas stutzeri group", "code": "B_PSDMN_STTZ", "gram": "Gram-negative", "amr_name": "B_PSDMN_STTZ"}, {"path": ["Gram-negative", "Pasteurellaceae", "Pasteurella"], "label": "Pasteurella multocida", "code": "B_PSTRL_MLTC", "gram": "Gram-negative", "amr_name": "B_PSTRL_MLTC"}, {"path": ["Gram-positive", "Micrococcaceae", "Rothia"], "label": "Rothia aeria", "code": "B_ROTHI_AERI", "gram": "Gram-positive", "amr_name": "B_ROTHI_AERI"}, {"path": ["Gram-positive", "Micrococcaceae", "Rothia"], "label": "Rothia dentocariosa", "code": "B_ROTHI_DNTC", "gram": "Gram-positive", "amr_name": "B_ROTHI_DNTC"}, {"path": ["Gram-positive", "Micrococcaceae", "Rothia"], "label": "Kocuria kristinae", "code": "B_ROTHI_KRST", "gram": "Gram-positive", "amr_name": "B_ROTHI_KRST"}, {"path": ["Gram-positive", "Micrococcaceae", "Rothia"], "label": "Rothia mucilaginosa", "code": "B_ROTHI_MCLG", "gram": "Gram-positive", "amr_name": "B_ROTHI_MCLG"}, {"path": ["Gram-negative", "Yersiniaceae", "Serratia"], "label": "Serratia liquefaciens", "code": "B_SERRT_LQFC", "gram": "Gram-negative", "amr_name": "B_SERRT_LQFC"}, {"path": ["Gram-negative", "Yersiniaceae", "Serratia"], "label": "Serratia marcescens", "code": "B_SERRT_MRCS", "gram": "Gram-negative", "amr_name": "B_SERRT_MRCS"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Shigella"], "label": "Shigella spp", "code": "B_SHGLL", "gram": "Gram-negative", "amr_name": "B_SHGLL"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Shigella"], "label": "Shigella flexneri", "code": "B_SHGLL_FLXN", "gram": "Gram-negative", "amr_name": "B_SHGLL_FLXN"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella agona", "code": "B_SLMNL_AGON", "gram": "Gram-negative", "amr_name": "B_SLMNL_AGON"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella berta", "code": "B_SLMNL_BERT", "gram": "Gram-negative", "amr_name": "B_SLMNL_BERT"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella bareilly", "code": "B_SLMNL_BRLL", "gram": "Gram-negative", "amr_name": "B_SLMNL_BRLL"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella braenderup", "code": "B_SLMNL_BRND", "gram": "Gram-negative", "amr_name": "B_SLMNL_BRND"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella Dublin", "code": "B_SLMNL_DBLN", "gram": "Gram-negative", "amr_name": "B_SLMNL_DBLN"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella derby", "code": "B_SLMNL_DRBY", "gram": "Gram-negative", "amr_name": "B_SLMNL_DRBY"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella enterica", "code": "B_SLMNL_ENTR", "gram": "Gram-negative", "amr_name": "B_SLMNL_ENTR"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella Group B", "code": "B_SLMNL_GRPB", "gram": "Gram-negative", "amr_name": "B_SLMNL_GRPB"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella Group C", "code": "B_SLMNL_GRPC", "gram": "Gram-negative", "amr_name": "B_SLMNL_GRPC"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella Group D", "code": "B_SLMNL_GRPD", "gram": "Gram-negative", "amr_name": "B_SLMNL_GRPD"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella hadar", "code": "B_SLMNL_HADR", "gram": "Gram-negative", "amr_name": "B_SLMNL_HADR"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella heidelberg", "code": "B_SLMNL_HDLB", "gram": "Gram-negative", "amr_name": "B_SLMNL_HDLB"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella Typhimurium", "code": "B_SLMNL_HMRM", "gram": "Gram-negative", "amr_name": "B_SLMNL_HMRM"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella hartford", "code": "B_SLMNL_HRTF", "gram": "Gram-negative", "amr_name": "B_SLMNL_HRTF"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella infantis", "code": "B_SLMNL_INFN", "gram": "Gram-negative", "amr_name": "B_SLMNL_INFN"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella javiana", "code": "B_SLMNL_JAVN", "gram": "Gram-negative", "amr_name": "B_SLMNL_JAVN"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella litchfield", "code": "B_SLMNL_LTCH", "gram": "Gram-negative", "amr_name": "B_SLMNL_LTCH"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella mbandaka", "code": "B_SLMNL_MBND", "gram": "Gram-negative", "amr_name": "B_SLMNL_MBND"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella muenchen", "code": "B_SLMNL_MCHN", "gram": "Gram-negative", "amr_name": "B_SLMNL_MCHN"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella manhattan", "code": "B_SLMNL_MNHT", "gram": "Gram-negative", "amr_name": "B_SLMNL_MNHT"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella montevideo", "code": "B_SLMNL_MNTV", "gram": "Gram-negative", "amr_name": "B_SLMNL_MNTV"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella mississippi", "code": "B_SLMNL_MSSS", "gram": "Gram-negative", "amr_name": "B_SLMNL_MSSS"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella newport", "code": "B_SLMNL_NWPR", "gram": "Gram-negative", "amr_name": "B_SLMNL_NWPR"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella oranienburg", "code": "B_SLMNL_ORNN", "gram": "Gram-negative", "amr_name": "B_SLMNL_ORNN"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella panama", "code": "B_SLMNL_PANM", "gram": "Gram-negative", "amr_name": "B_SLMNL_PANM"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella poona", "code": "B_SLMNL_POON", "gram": "Gram-negative", "amr_name": "B_SLMNL_POON"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella Paratyphi", "code": "B_SLMNL_PRTY", "gram": "Gram-negative", "amr_name": "B_SLMNL_PRTY"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella rubislaw", "code": "B_SLMNL_RBSL", "gram": "Gram-negative", "amr_name": "B_SLMNL_RBSL"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella sandiego", "code": "B_SLMNL_SDGO", "gram": "Gram-negative", "amr_name": "B_SLMNL_SDGO"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella senftenberg", "code": "B_SLMNL_SNFT", "gram": "Gram-negative", "amr_name": "B_SLMNL_SNFT"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella saintpaul", "code": "B_SLMNL_SNTP", "gram": "Gram-negative", "amr_name": "B_SLMNL_SNTP"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella schwarzengrund", "code": "B_SLMNL_SRND", "gram": "Gram-negative", "amr_name": "B_SLMNL_SRND"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella stanley", "code": "B_SLMNL_STNL", "gram": "Gram-negative", "amr_name": "B_SLMNL_STNL"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella thompson", "code": "B_SLMNL_THMP", "gram": "Gram-negative", "amr_name": "B_SLMNL_THMP"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella Typhi", "code": "B_SLMNL_TYPH", "gram": "Gram-negative", "amr_name": "B_SLMNL_TYPH"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella virchow", "code": "B_SLMNL_VRCH", "gram": "Gram-negative", "amr_name": "B_SLMNL_VRCH"}, {"path": ["Gram-negative", "Enterobacteriaceae", "Salmonella"], "label": "Salmonella anatum", "code": "B_SLMNL_WNTH", "gram": "Gram-negative", "amr_name": "B_SLMNL_WNTH"}, {"path": ["Gram-negative", "Lysobacteraceae", "Stenotrophomonas"], "label": "Stenotrophomonas maltophilia", "code": "B_STNTR_MLTP", "gram": "Gram-negative", "amr_name": "B_STNTR_MLTP"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus aureus MSSA", "code": "B_STPHY_AURS", "gram": "Gram-positive", "amr_name": "B_STPHY_AURS"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus caprae", "code": "B_STPHY_CAPR", "gram": "Gram-positive", "amr_name": "B_STPHY_CAPR"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus coagulase negative", "code": "B_STPHY_CONS", "gram": "Gram-positive", "amr_name": "B_STPHY_CONS"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus capitis", "code": "B_STPHY_CPTS", "gram": "Gram-positive", "amr_name": "B_STPHY_CPTS"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus epidermidis MSSE", "code": "B_STPHY_EPDR", "gram": "Gram-positive", "amr_name": "B_STPHY_EPDR"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus haemolyticus", "code": "B_STPHY_HMLY", "gram": "Gram-positive", "amr_name": "B_STPHY_HMLY"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus hominis", "code": "B_STPHY_HMNS", "gram": "Gram-positive", "amr_name": "B_STPHY_HMNS"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus hyicus", "code": "B_STPHY_HYCS", "gram": "Gram-positive", "amr_name": "B_STPHY_HYCS"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus intermedius", "code": "B_STPHY_INTR", "gram": "Gram-positive", "amr_name": "B_STPHY_INTR"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus lugdunensis", "code": "B_STPHY_LGDN", "gram": "Gram-positive", "amr_name": "B_STPHY_LGDN"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus pseudintermedius", "code": "B_STPHY_PSDN", "gram": "Gram-positive", "amr_name": "B_STPHY_PSDN"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus pettenkoferi", "code": "B_STPHY_PTTN", "gram": "Gram-positive", "amr_name": "B_STPHY_PTTN"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus saprophyticus", "code": "B_STPHY_SPRP", "gram": "Gram-positive", "amr_name": "B_STPHY_SPRP"}, {"path": ["Gram-positive", "Staphylococcaceae", "Staphylococcus"], "label": "Staphylococcus warneri", "code": "B_STPHY_WRNR", "gram": "Gram-positive", "amr_name": "B_STPHY_WRNR"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus agalactiae", "code": "B_STRPT_AGLC", "gram": "Gram-positive", "amr_name": "B_STRPT_AGLC"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus anginosus", "code": "B_STRPT_ANGN", "gram": "Gram-positive", "amr_name": "B_STRPT_ANGN"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus anginosus group", "code": "B_STRPT_ANGN_ANGN", "gram": "Gram-positive", "amr_name": "B_STRPT_ANGN_ANGN"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus canis", "code": "B_STRPT_CANS", "gram": "Gram-positive", "amr_name": "B_STRPT_CANS"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus constellatus", "code": "B_STRPT_CNST", "gram": "Gram-positive", "amr_name": "B_STRPT_CNST"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus bovis equinus group", "code": "B_STRPT_CNST_CNST", "gram": "Gram-positive", "amr_name": "B_STRPT_CNST_CNST"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus dysgalactiae", "code": "B_STRPT_DYSG", "gram": "Gram-positive", "amr_name": "B_STRPT_DYSG"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus equisimilis", "code": "B_STRPT_DYSG_EQSM", "gram": "Gram-positive", "amr_name": "B_STRPT_DYSG_EQSM"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus bovis", "code": "B_STRPT_EQNS", "gram": "Gram-positive", "amr_name": "B_STRPT_EQNS"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus equi subspecies equi", "code": "B_STRPT_EQUI_EQUI", "gram": "Gram-positive", "amr_name": "B_STRPT_EQUI_EQUI"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus equi subspecies zooepidemicus", "code": "B_STRPT_EQUI_ZPDM", "gram": "Gram-positive", "amr_name": "B_STRPT_EQUI_ZPDM"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus gallolyticus", "code": "B_STRPT_GLLL", "gram": "Gram-positive", "amr_name": "B_STRPT_GLLL"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus pasteurianus", "code": "B_STRPT_GLLL_PSTR", "gram": "Gram-positive", "amr_name": "B_STRPT_GLLL_PSTR"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus gordonii", "code": "B_STRPT_GRDN", "gram": "Gram-positive", "amr_name": "B_STRPT_GRDN"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus group C", "code": "B_STRPT_GRPC", "gram": "Gram-positive", "amr_name": "B_STRPT_GRPC"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus group G", "code": "B_STRPT_GRPG", "gram": "Gram-positive", "amr_name": "B_STRPT_GRPG"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus intermedius", "code": "B_STRPT_INTR", "gram": "Gram-positive", "amr_name": "B_STRPT_INTR"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus mitis group", "code": "B_STRPT_MITS", "gram": "Gram-positive", "amr_name": "B_STRPT_MITS"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus oralis", "code": "B_STRPT_ORLS", "gram": "Gram-positive", "amr_name": "B_STRPT_ORLS"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus pneumoniae ATCC 49619", "code": "B_STRPT_PNMN", "gram": "Gram-positive", "amr_name": "B_STRPT_PNMN"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus parasanguinis", "code": "B_STRPT_PRSN", "gram": "Gram-positive", "amr_name": "B_STRPT_PRSN"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus pyogenes", "code": "B_STRPT_PYGN", "gram": "Gram-positive", "amr_name": "B_STRPT_PYGN"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus salivarius", "code": "B_STRPT_SLVR", "gram": "Gram-positive", "amr_name": "B_STRPT_SLVR"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus sanguinis group", "code": "B_STRPT_SNGN", "gram": "Gram-positive", "amr_name": "B_STRPT_SNGN"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus suis", "code": "B_STRPT_SUIS", "gram": "Gram-positive", "amr_name": "B_STRPT_SUIS"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus salivarius group", "code": "B_STRPT_THRM", "gram": "Gram-positive", "amr_name": "B_STRPT_THRM"}, {"path": ["Gram-positive", "Streptococcaceae", "Streptococcus"], "label": "Streptococcus uberis", "code": "B_STRPT_UBRS", "gram": "Gram-positive", "amr_name": "B_STRPT_UBRS"}, {"path": ["Gram-negative", "Vibrionaceae", "Vibrio"], "label": "Vibrio alginolyticus", "code": "B_VIBRI_ALGN", "gram": "Gram-negative", "amr_name": "B_VIBRI_ALGN"}, {"path": ["Gram-negative", "Vibrionaceae", "Vibrio"], "label": "Vibrio cholerae", "code": "B_VIBRI_CHLR", "gram": "Gram-negative", "amr_name": "B_VIBRI_CHLR"}, {"path": ["Gram-negative", "Vibrionaceae", "Vibrio"], "label": "Vibrio fluvialis", "code": "B_VIBRI_FLVL", "gram": "Gram-negative", "amr_name": "B_VIBRI_FLVL"}, {"path": ["Gram-negative", "Vibrionaceae", "Vibrio"], "label": "Vibrio parahaemolyticus", "code": "B_VIBRI_PRHM", "gram": "Gram-negative", "amr_name": "B_VIBRI_PRHM"}, {"path": ["Gram-negative", "Vibrionaceae", "Vibrio"], "label": "Vibrio vulnificus", "code": "B_VIBRI_VLNF", "gram": "Gram-negative", "amr_name": "B_VIBRI_VLNF"}, {"path": ["Gram-negative", "Yersiniaceae", "Yersinia"], "label": "Yersinia enterocolitica", "code": "B_YERSN_ENTR", "gram": "Gram-negative", "amr_name": "B_YERSN_ENTR"}];
+window.AB_ITEMS = [{"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Combinations of penicillins, incl. beta-lactamase inhibitors"], "label": "Amoxicillin/clavulanic acid", "code": "AMC"}, {"path": ["Aminoglycosides", "Aminoglycoside antibacterials", "Other aminoglycosides"], "label": "Amikacin", "code": "AMK"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Penicillins with extended spectrum"], "label": "Ampicillin", "code": "AMP"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Penicillins with extended spectrum"], "label": "Amoxicillin", "code": "AMX"}, {"path": ["Monobactams", "Other beta-lactam antibacterials", "Monobactams"], "label": "Aztreonam", "code": "ATM"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Avilamycin", "code": "AVI"}, {"path": ["Monobactams", "NA_character_", "NA_character_"], "label": "Aztreonam/avibactam", "code": "AZA"}, {"path": ["Macrolides/lincosamides", "Macrolides, lincosamides and streptogramins", "Macrolides"], "label": "Azithromycin", "code": "AZM"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Bacitracin", "code": "BAC"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Bedaquiline", "code": "BDQ"}, {"path": ["Cephalosporins (5th gen.)", "NA_character_", "NA_character_"], "label": "Ceftobiprole", "code": "BPR"}, {"path": ["Antimycobacterials", "Drugs for treatment of tuberculosis", "Antibiotics"], "label": "Capreomycin", "code": "CAP"}, {"path": ["Cephalosporins (3rd gen.)", "Other beta-lactam antibacterials", "Third-generation cephalosporins"], "label": "Ceftazidime", "code": "CAZ"}, {"path": ["Cephalosporins (3rd gen.)", "Other beta-lactam antibacterials", "Third-generation cephalosporins"], "label": "Ceftazidime/clavulanic acid", "code": "CCV"}, {"path": ["Cephalosporins (2nd gen.)", "Other beta-lactam antibacterials", "Second-generation cephalosporins"], "label": "Cefaclor", "code": "CEC"}, {"path": ["Cephalosporins (1st gen.)", "Other beta-lactam antibacterials", "First-generation cephalosporins"], "label": "Cefalotin", "code": "CEP"}, {"path": ["Cephalosporins (4th gen.)", "NA_character_", "NA_character_"], "label": "Cefquinome", "code": "CEQ"}, {"path": ["Cephalosporins (3rd gen.)", "Other beta-lactam antibacterials", "Third-generation cephalosporins"], "label": "Cefixime", "code": "CFM"}, {"path": ["Cephalosporins (3rd gen.)", "Other beta-lactam antibacterials", "Third-generation cephalosporins"], "label": "Cefoperazone", "code": "CFP"}, {"path": ["Phenicols", "Amphenicols", "Amphenicols"], "label": "Chloramphenicol", "code": "CHL"}, {"path": ["Fluoroquinolones", "Quinolone antibacterials", "Fluoroquinolones"], "label": "Ciprofloxacin", "code": "CIP"}, {"path": ["Antimycobacterials", "Drugs for treatment of lepra", "Drugs for treatment of lepra"], "label": "Clofazimine", "code": "CLF"}, {"path": ["Macrolides/lincosamides", "Macrolides, lincosamides and streptogramins", "Lincosamides"], "label": "Clindamycin", "code": "CLI"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Beta-lactamase resistant penicillins"], "label": "Cloxacillin", "code": "CLO"}, {"path": ["Macrolides/lincosamides", "Macrolides, lincosamides and streptogramins", "Macrolides"], "label": "Clarithromycin", "code": "CLR"}, {"path": ["Fluoroquinolones", "NA_character_", "NA_character_"], "label": "Clinafloxacin", "code": "CLX"}, {"path": ["Polymyxins", "Other antibacterials", "Polymyxins"], "label": "Colistin", "code": "COL"}, {"path": ["Cephalosporins (3rd gen.)", "Other beta-lactam antibacterials", "Third-generation cephalosporins"], "label": "Cefpodoxime", "code": "CPD"}, {"path": ["Cephalosporins (4th gen.)", "Other beta-lactam antibacterials", "Fourth-generation cephalosporins"], "label": "Cefpirome", "code": "CPO"}, {"path": ["Cephalosporins (5th gen.)", "NA_character_", "NA_character_"], "label": "Ceftaroline", "code": "CPT"}, {"path": ["Cephalosporins (3rd gen.)", "Other beta-lactam antibacterials", "Third-generation cephalosporins"], "label": "Ceftriaxone", "code": "CRO"}, {"path": ["Cephalosporins (4th gen.)", "NA_character_", "NA_character_"], "label": "Cefoselis", "code": "CSE"}, {"path": ["Cephalosporins (3rd gen.)", "Other beta-lactam antibacterials", "Third-generation cephalosporins"], "label": "Ceftibuten", "code": "CTB"}, {"path": ["Cephalosporins (3rd gen.)", "NA_character_", "NA_character_"], "label": "Cefotaxime/clavulanic acid", "code": "CTC"}, {"path": ["Tetracyclines", "Tetracyclines", "Tetracyclines"], "label": "Chlortetracycline", "code": "CTE"}, {"path": ["Cephalosporins (2nd gen.)", "Other beta-lactam antibacterials", "Second-generation cephalosporins"], "label": "Cefotetan", "code": "CTT"}, {"path": ["Cephalosporins (3rd gen.)", "Other beta-lactam antibacterials", "Third-generation cephalosporins"], "label": "Cefotaxime", "code": "CTX"}, {"path": ["Cephalosporins (2nd gen.)", "Other beta-lactam antibacterials", "Second-generation cephalosporins"], "label": "Cefuroxime", "code": "CXM"}, {"path": ["Oxazolidinones", "Drugs for treatment of tuberculosis", "Antibiotics"], "label": "Cycloserine", "code": "CYC"}, {"path": ["Cephalosporins (3rd gen.)", "NA_character_", "NA_character_"], "label": "Ceftazidime/avibactam", "code": "CZA"}, {"path": ["Cephalosporins (1st gen.)", "Other beta-lactam antibacterials", "First-generation cephalosporins"], "label": "Cefazolin", "code": "CZO"}, {"path": ["Cephalosporins (5th gen.)", "Other beta-lactam antibacterials", "Other cephalosporins and penems"], "label": "Ceftolozane/tazobactam", "code": "CZT"}, {"path": ["Glycopeptides", "Other antibacterials", "Glycopeptide antibacterials"], "label": "Dalbavancin", "code": "DAL"}, {"path": ["Other antibacterials", "Other antibacterials", "Other antibacterials"], "label": "Daptomycin", "code": "DAP"}, {"path": ["Fluoroquinolones", "NA_character_", "NA_character_"], "label": "Delafloxacin", "code": "DFX"}, {"path": ["Antimycobacterials", "Drugs for treatment of tuberculosis", "Other drugs for treatment of tuberculosis"], "label": "Delamanid", "code": "DLM"}, {"path": ["Carbapenems", "Other beta-lactam antibacterials", "Carbapenems"], "label": "Doripenem", "code": "DOR"}, {"path": ["Tetracyclines", "Tetracyclines", "Tetracyclines"], "label": "Doxycycline", "code": "DOX"}, {"path": ["Fluoroquinolones", "NA_character_", "NA_character_"], "label": "Enrofloxacin", "code": "ENR"}, {"path": ["Tetracyclines", "Tetracyclines", "Tetracyclines"], "label": "Eravacycline", "code": "ERV"}, {"path": ["Macrolides/lincosamides", "Macrolides, lincosamides and streptogramins", "Macrolides"], "label": "Erythromycin", "code": "ERY"}, {"path": ["Antimycobacterials", "Drugs for treatment of tuberculosis", "Other drugs for treatment of tuberculosis"], "label": "Ethambutol", "code": "ETH"}, {"path": ["Antimycobacterials", "Drugs for treatment of tuberculosis", "Thiocarbamide derivatives"], "label": "Ethionamide", "code": "ETI1"}, {"path": ["Carbapenems", "Other beta-lactam antibacterials", "Carbapenems"], "label": "Ertapenem", "code": "ETP"}, {"path": ["Cephalosporins (unclassified gen.)", "NA_character_", "NA_character_"], "label": "Cefiderocol", "code": "FDC"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Fidaxomicin", "code": "FDX"}, {"path": ["Cephalosporins (4th gen.)", "Other beta-lactam antibacterials", "Fourth-generation cephalosporins"], "label": "Cefepime", "code": "FEP"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Beta-lactamase resistant penicillins"], "label": "Flucloxacillin", "code": "FLC"}, {"path": ["Quinolones", "Quinolone antibacterials", "Other quinolones"], "label": "Flumequine", "code": "FLM"}, {"path": ["Phenicols", "NA_character_", "NA_character_"], "label": "Florfenicol", "code": "FLR"}, {"path": ["Phosphonics", "Other antibacterials", "Other antibacterials"], "label": "Fosfomycin", "code": "FOS"}, {"path": ["Cephalosporins (2nd gen.)", "Other beta-lactam antibacterials", "Second-generation cephalosporins"], "label": "Cefoxitin", "code": "FOX"}, {"path": ["Cephalosporins (4th gen.)", "NA_character_", "NA_character_"], "label": "Cefepime/enmetazobactam", "code": "FPE"}, {"path": ["Cephalosporins (4th gen.)", "NA_character_", "NA_character_"], "label": "Cefepime/tazobactam", "code": "FPT"}, {"path": ["Cephalosporins (4th gen.)", "NA_character_", "NA_character_"], "label": "Cefepime/zidebactam", "code": "FPZ"}, {"path": ["Other antibacterials", "Other antibacterials", "Steroid antibacterials"], "label": "Fusidic acid", "code": "FUS"}, {"path": ["Macrolides/lincosamides", "NA_character_", "NA_character_"], "label": "Gamithromycin", "code": "GAM"}, {"path": ["Fluoroquinolones", "Quinolone antibacterials", "Fluoroquinolones"], "label": "Gatifloxacin", "code": "GAT"}, {"path": ["Fluoroquinolones", "Quinolone antibacterials", "Fluoroquinolones"], "label": "Gemifloxacin", "code": "GEM"}, {"path": ["Aminoglycosides", "Aminoglycoside antibacterials", "Other aminoglycosides"], "label": "Gentamicin", "code": "GEN"}, {"path": ["Carbapenems", "NA_character_", "NA_character_"], "label": "Imipenem/relebactam", "code": "IMR"}, {"path": ["Antimycobacterials", "Drugs for treatment of tuberculosis", "Hydrazides"], "label": "Isoniazid", "code": "INH"}, {"path": ["Carbapenems", "Other beta-lactam antibacterials", "Carbapenems"], "label": "Imipenem", "code": "IPM"}, {"path": ["Aminoglycosides", "Aminoglycoside antibacterials", "Other aminoglycosides"], "label": "Kanamycin", "code": "KAN"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Lasalocid", "code": "LAS"}, {"path": ["Cephalosporins (1st gen.)", "Other beta-lactam antibacterials", "First-generation cephalosporins"], "label": "Cefalexin", "code": "LEX"}, {"path": ["Macrolides/lincosamides", "Macrolides, lincosamides and streptogramins", "Lincosamides"], "label": "Lincomycin", "code": "LIN"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Lefamulin", "code": "LMU"}, {"path": ["Oxazolidinones", "Other antibacterials", "Other antibacterials"], "label": "Linezolid", "code": "LNZ"}, {"path": ["Fluoroquinolones", "Quinolone antibacterials", "Fluoroquinolones"], "label": "Levofloxacin", "code": "LVX"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Penicillins with extended spectrum"], "label": "Mecillinam", "code": "MEC"}, {"path": ["Carbapenems", "Other beta-lactam antibacterials", "Carbapenems"], "label": "Meropenem", "code": "MEM"}, {"path": ["Carbapenems", "Other beta-lactam antibacterials", "Carbapenems"], "label": "Meropenem/vaborbactam", "code": "MEV"}, {"path": ["Fluoroquinolones", "Quinolone antibacterials", "Fluoroquinolones"], "label": "Moxifloxacin", "code": "MFX"}, {"path": ["Tetracyclines", "Tetracyclines", "Tetracyclines"], "label": "Minocycline", "code": "MNO"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Monensin sodium", "code": "MON"}, {"path": ["Other antibacterials", "Other antibacterials", "Imidazole derivatives"], "label": "Metronidazole", "code": "MTR"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Mupirocin", "code": "MUP"}, {"path": ["Quinolones", "Quinolone antibacterials", "Other quinolones"], "label": "Nalidixic acid", "code": "NAL"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Narasin", "code": "NAR"}, {"path": ["Aminoglycosides", "Aminoglycoside antibacterials", "Other aminoglycosides"], "label": "Neomycin", "code": "NEO"}, {"path": ["Aminoglycosides", "Aminoglycoside antibacterials", "Other aminoglycosides"], "label": "Netilmicin", "code": "NET"}, {"path": ["Other antibacterials", "Other antibacterials", "Nitrofuran derivatives"], "label": "Nitrofurantoin", "code": "NIT"}, {"path": ["Fluoroquinolones", "Quinolone antibacterials", "Fluoroquinolones"], "label": "Norfloxacin", "code": "NOR"}, {"path": ["Glycopeptides", "NA_character_", "NA_character_"], "label": "Norvancomycin", "code": "NVA"}, {"path": ["Fluoroquinolones", "Quinolone antibacterials", "Fluoroquinolones"], "label": "Ofloxacin", "code": "OFX"}, {"path": ["Tetracyclines", "NA_character_", "NA_character_"], "label": "Omadacycline", "code": "OMC"}, {"path": ["Glycopeptides", "Other antibacterials", "Glycopeptide antibacterials"], "label": "Oritavancin", "code": "ORI"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Beta-lactamase resistant penicillins"], "label": "Oxacillin", "code": "OXA"}, {"path": ["Tetracyclines", "Tetracyclines", "Tetracyclines"], "label": "Oxytetracycline", "code": "OXY"}, {"path": ["Antimycobacterials", "NA_character_", "NA_character_"], "label": "P-aminosalicylic acid", "code": "PAS"}, {"path": ["Beta-lactams/penicillins", "Combinations of antibacterials", "Combinations of antibacterials"], "label": "Benzylpenicillin", "code": "PEN"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Beta-lactamase sensitive penicillins"], "label": "Phenoxymethylpenicillin", "code": "PHN"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Penicillins with extended spectrum"], "label": "Piperacillin", "code": "PIP"}, {"path": ["Macrolides/lincosamides", "Macrolides, lincosamides and streptogramins", "Streptogramins"], "label": "Pristinamycin", "code": "PRI"}, {"path": ["Macrolides/lincosamides", "NA_character_", "NA_character_"], "label": "Pirlimycin", "code": "PRL"}, {"path": ["Macrolides/lincosamides", "Macrolides, lincosamides and streptogramins", "Streptogramins"], "label": "Quinupristin/dalfopristin", "code": "QDA"}, {"path": ["Antimycobacterials", "Drugs for treatment of tuberculosis", "Antibiotics"], "label": "Rifabutin", "code": "RIB"}, {"path": ["Antimycobacterials", "Drugs for treatment of tuberculosis", "Antibiotics"], "label": "Rifampicin", "code": "RIF"}, {"path": ["Other antibacterials", "Antibiotics for topical use", "Other antibiotics for topical use"], "label": "Retapamulin", "code": "RTP"}, {"path": ["Macrolides/lincosamides", "Macrolides, lincosamides and streptogramins", "Macrolides"], "label": "Roxithromycin", "code": "RXT"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Salinomycin", "code": "SAL"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Combinations of penicillins, incl. beta-lactamase inhibitors"], "label": "Ampicillin/sulbactam", "code": "SAM"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Secnidazole", "code": "SEC"}, {"path": ["Fluoroquinolones", "NA_character_", "NA_character_"], "label": "Sitafloxacin", "code": "SIT"}, {"path": ["Trimethoprims", "Sulfonamides and trimethoprim", "Intermediate-acting sulfonamides"], "label": "Sulfamethoxazole", "code": "SMX"}, {"path": ["Other antibacterials", "Other antibacterials", "Other antibacterials"], "label": "Spectinomycin", "code": "SPT"}, {"path": ["Aminoglycosides", "Aminoglycoside antibacterials", "Streptomycins"], "label": "Streptomycin", "code": "STR1"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Beta-lactamase inhibitors"], "label": "Sulbactam", "code": "SUL"}, {"path": ["Trimethoprims", "Sulfonamides and trimethoprim", "Combinations of sulfonamides and trimethoprim, incl. derivatives"], "label": "Trimethoprim/sulfamethoxazole", "code": "SXT"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Combinations of penicillins, incl. beta-lactamase inhibitors"], "label": "Ticarcillin/clavulanic acid", "code": "TCC"}, {"path": ["Tetracyclines", "Tetracyclines", "Tetracyclines"], "label": "Tetracycline", "code": "TCY"}, {"path": ["Glycopeptides", "Other antibacterials", "Glycopeptide antibacterials"], "label": "Teicoplanin", "code": "TEC"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Penicillins with extended spectrum"], "label": "Temocillin", "code": "TEM"}, {"path": ["Tetracyclines", "Tetracyclines", "Tetracyclines"], "label": "Tigecycline", "code": "TGC"}, {"path": ["Other antibacterials", "NA_character_", "NA_character_"], "label": "Tiamulin", "code": "TIA"}, {"path": ["Macrolides/lincosamides", "NA_character_", "NA_character_"], "label": "Tilmicosin", "code": "TIL"}, {"path": ["Cephalosporins (3rd gen.)", "NA_character_", "NA_character_"], "label": "Ceftiofur", "code": "TIO"}, {"path": ["Macrolides/lincosamides", "NA_character_", "NA_character_"], "label": "Tildipirosin", "code": "TIP"}, {"path": ["Glycopeptides", "Other antibacterials", "Glycopeptide antibacterials"], "label": "Telavancin", "code": "TLV"}, {"path": ["Trimethoprims", "Sulfonamides and trimethoprim", "Trimethoprim and derivatives"], "label": "Trimethoprim", "code": "TMP"}, {"path": ["Aminoglycosides", "Aminoglycoside antibacterials", "Other aminoglycosides"], "label": "Tobramycin", "code": "TOB"}, {"path": ["Macrolides/lincosamides", "NA_character_", "NA_character_"], "label": "Tulathromycin", "code": "TUL"}, {"path": ["Macrolides/lincosamides", "NA_character_", "NA_character_"], "label": "Tylosin", "code": "TYL"}, {"path": ["Oxazolidinones", "Other antibacterials", "Other antibacterials"], "label": "Tedizolid", "code": "TZD"}, {"path": ["Beta-lactams/penicillins", "Beta-lactam antibacterials, penicillins", "Combinations of penicillins, incl. beta-lactamase inhibitors"], "label": "Piperacillin/tazobactam", "code": "TZP"}, {"path": ["Glycopeptides", "Other antibacterials", "Glycopeptide antibacterials"], "label": "Vancomycin", "code": "VAN"}];
+</script>
+</head>
+<body>
+  <h1>Hierarchie-Filter (Demo, Single-HTML)</h1>
+  <div class="filter-bar">
+    <input id="filterInput" placeholder="Filter (* Wildcard, & = UND). Beispiel: gram* & coli" />
+  </div>
+
+  <div class="sections">
+    <div class="section">
+      <button class="section-toggle" data-section="mo" aria-expanded="false">
+        <span class="arrow">▸</span>
+        <span id="moSummary">0 Erreger ausgewählt</span>
+      </button>
+      <div class="section-body collapsed" id="moBody">
+        <div class="tree" id="moTree"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <button class="section-toggle" data-section="ab" aria-expanded="false">
+        <span class="arrow">▸</span>
+        <span id="abSummary">0 Antibiotika ausgewählt</span>
+      </button>
+      <div class="section-body collapsed" id="abBody">
+        <div class="tree" id="abTree"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_MO = [
+      { path: ["Enterobacteriaceae", "Escherichia"], label: "Escherichia coli", code: "B_ECOLI", gram: "Gram-negative" },
+      { path: ["Pseudomonadaceae", "Pseudomonas"], label: "Pseudomonas aeruginosa", code: "B_PAEG", gram: "Gram-negative" },
+      { path: ["Staphylococcaceae", "Staphylococcus"], label: "Staphylococcus aureus", code: "B_SAUR", gram: "Gram-positive" },
+    ];
+    const FALLBACK_AB = [
+      { path: ["Beta-Lactame", "Cephalosporine", "3. Generation"], label: "Cefotaxim", code: "CTX" },
+      { path: ["Beta-Lactame", "Carbapeneme"], label: "Meropenem", code: "MEM" },
+      { path: ["Aminoglykoside"], label: "Amikacin", code: "AMK" },
+    ];
+    const DATASETS = {
+      mo: (window.MO_ITEMS && window.MO_ITEMS.length) ? window.MO_ITEMS : FALLBACK_MO,
+      ab: (window.AB_ITEMS && window.AB_ITEMS.length) ? window.AB_ITEMS : FALLBACK_AB,
+    };
+
+    function buildTree(data, datasetKey) {
+      const root = { id: `root-${datasetKey}`, name: "root", children: [], isLeaf: false };
+      data.forEach(item => {
+        let nodes = root.children;
+        const fullPath = [...item.path, item.label];
+        const pathParts = [];
+        fullPath.forEach((segment, idx) => {
+          pathParts.push(segment);
+          const isLeaf = idx === fullPath.length - 1;
+          const nodeId = isLeaf
+            ? `${datasetKey}:leaf:${item.code || pathParts.join(">")}`
+            : `${datasetKey}:path:${pathParts.join(">")}`;
+          let node = nodes.find(n => n.id === nodeId);
+          if (!node) {
+            node = {
+              id: nodeId,
+              name: segment,
+              children: [],
+              isLeaf: isLeaf,
+              code: isLeaf ? item.code : undefined,
+              gram: isLeaf ? (item.gram || "") : undefined,
+            };
+            nodes.push(node);
+          }
+          if (!isLeaf) {
+            nodes = node.children;
+          }
+        });
+      });
+      function collapse(node, isRoot = false) {
+        if (!node.children) return;
+        const newChildren = [];
+        node.children.forEach(child => {
+          collapse(child, false);
+          const len = child.children ? child.children.length : 0;
+          if (!child.isLeaf && len > 0 && (len === 1 || (!isRoot && len <= 3))) {
+            newChildren.push(...child.children);
+          } else {
+            newChildren.push(child);
+          }
+        });
+        node.children = newChildren;
+      }
+      collapse(root, true);
+      return root;
+    }
+
+    const selections = { mo: new Map(), ab: new Map() };
+    const expandedSets = { mo: new Set(), ab: new Set() };
+    const collapsedState = { mo: true, ab: true };
+    const sectionConfig = {
+      mo: {
+        label: "Erreger",
+        summaryEl: document.getElementById("moSummary"),
+        bodyEl: document.getElementById("moBody"),
+        treeEl: document.getElementById("moTree"),
+        toggleEl: document.querySelector('[data-section="mo"]'),
+        arrowEl: document.querySelector('[data-section="mo"] .arrow'),
+      },
+      ab: {
+        label: "Antibiotika",
+        summaryEl: document.getElementById("abSummary"),
+        bodyEl: document.getElementById("abBody"),
+        treeEl: document.getElementById("abTree"),
+        toggleEl: document.querySelector('[data-section="ab"]'),
+        arrowEl: document.querySelector('[data-section="ab"] .arrow'),
+      },
+    };
+
+    function setCollapsed(key, collapsed) {
+      collapsedState[key] = collapsed;
+      const cfg = sectionConfig[key];
+      cfg.bodyEl.classList.toggle("collapsed", collapsed);
+      cfg.toggleEl.setAttribute("aria-expanded", String(!collapsed));
+      cfg.arrowEl.textContent = collapsed ? "▸" : "▾";
+    }
+
+    Object.keys(sectionConfig).forEach(key => {
+      sectionConfig[key].toggleEl.addEventListener("click", () => {
+        setCollapsed(key, !collapsedState[key]);
+      });
+    });
+    setCollapsed("mo", true);
+    setCollapsed("ab", true);
+
+    function parseFilter(input) {
+      if (!input.trim()) return [];
+      return input
+        .split("&")
+        .map(t => t.trim())
+        .filter(Boolean)
+        .map(token => {
+          const escaped = token.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+          return new RegExp(escaped, "i");
+        });
+    }
+
+    function matchesFilter(node, filters, ancestors) {
+      if (!filters.length) return true;
+      const extra = node.gram || "";
+      const haystack = [...ancestors.map(a => a.name), node.name, node.code || "", extra].join(" ");
+      return filters.every(re => re.test(haystack));
+    }
+
+    function computeState(node, filters, datasetKey, ancestors = []) {
+      const visible = matchesFilter(node, filters, ancestors);
+      if (node.isLeaf) {
+        const selection = selections[datasetKey];
+        const selected = selection.get(node.code) || false;
+        return { visible, selected, indet: false, anyVisible: visible };
+      }
+      let anyVisible = false;
+      let selectedCount = 0;
+      let visibleLeafCount = 0;
+      const childStates = node.children.map(child => computeState(child, filters, datasetKey, [...ancestors, node]));
+      childStates.forEach(st => {
+        anyVisible = anyVisible || st.anyVisible;
+        if (st.anyVisible) visibleLeafCount += 1;
+        if (st.selected || st.indet) selectedCount += 1;
+      });
+      const selected = visibleLeafCount > 0 && selectedCount === visibleLeafCount;
+      const indet = selectedCount > 0 && selectedCount < visibleLeafCount;
+      return { visible: visible || anyVisible, selected, indet, anyVisible };
+    }
+
+    function toggleNode(datasetKey, node, checked) {
+      const selection = selections[datasetKey];
+      if (node.isLeaf) {
+        selection.set(node.code, checked);
+      } else {
+        const walk = n => {
+          if (n.isLeaf) selection.set(n.code, checked);
+          else n.children.forEach(walk);
+        };
+        walk(node);
+      }
+      renderAll();
+    }
+
+    function buildRenderableTree(treeData, datasetKey, filters) {
+      function helper(node, ancestors = [], isRoot = false) {
+        const state = computeState(node, filters, datasetKey, ancestors);
+        if (!state.visible) return null;
+        const copy = { ...node, children: [], _state: state };
+        if (!node.isLeaf && node.children) {
+          node.children.forEach(child => {
+            const childRenderable = helper(child, [...ancestors, node]);
+            if (childRenderable) copy.children.push(childRenderable);
+          });
+        }
+        const directMatch = matchesFilter(node, filters, ancestors);
+        if (!node.isLeaf && filters.length && !directMatch && copy.children.length === 1 && !isRoot) {
+          return copy.children[0];
+        }
+        return copy;
+      }
+      return helper(treeData, [], true);
+    }
+
+    function collectSelected(node, datasetKey, out = []) {
+      if (!node) return out;
+      if (node.isLeaf) {
+        const selection = selections[datasetKey];
+        if (selection.get(node.code) || false) out.push(node.code);
+        return out;
+      }
+      node.children.forEach(child => collectSelected(child, datasetKey, out));
+      return out;
+    }
+
+    function renderDataset(datasetKey, filters) {
+      const cfg = sectionConfig[datasetKey];
+      const treeEl = cfg.treeEl;
+      treeEl.innerHTML = "";
+      const items = DATASETS[datasetKey];
+      const treeData = buildTree(items, datasetKey);
+      const renderableTree = buildRenderableTree(treeData, datasetKey, filters);
+      const selectedCodes = collectSelected(renderableTree, datasetKey, []);
+      cfg.summaryEl.textContent = `${selectedCodes.length} ${cfg.label} ausgewählt`;
+
+      if (!renderableTree) {
+        treeEl.innerHTML = "<div class=\"meta muted\">Keine Treffer</div>";
+        return;
+      }
+
+      const expanded = expandedSets[datasetKey];
+      if (!expanded.has(renderableTree.id)) expanded.add(renderableTree.id);
+
+      function renderNode(node) {
+        const state = node._state;
+        const container = document.createElement("div");
+        container.className = "node";
+
+        const row = document.createElement("div");
+        row.className = "node-row";
+
+        if (!node.isLeaf) {
+          const toggle = document.createElement("span");
+          toggle.className = "toggle";
+          toggle.textContent = expanded.has(node.id) ? "▾" : "▸";
+          toggle.onclick = () => {
+            expanded.has(node.id) ? expanded.delete(node.id) : expanded.add(node.id);
+            renderAll();
+          };
+          row.appendChild(toggle);
+        } else {
+          const spacer = document.createElement("span");
+          spacer.className = "toggle";
+          spacer.textContent = "•";
+          spacer.style.opacity = 0.2;
+          row.appendChild(spacer);
+        }
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = state.selected;
+        checkbox.indeterminate = state.indet;
+        checkbox.onchange = (e) => toggleNode(datasetKey, node, e.target.checked);
+        row.appendChild(checkbox);
+
+        const label = document.createElement("span");
+        label.className = node.isLeaf ? "leaf label" : "label";
+        label.textContent = node.name;
+        label.onclick = () => toggleNode(datasetKey, node, !(state.selected || state.indet));
+        row.appendChild(label);
+
+        if (node.isLeaf && node.code) {
+          const codePill = document.createElement("span");
+          codePill.className = "pill";
+          codePill.textContent = node.code;
+          row.appendChild(codePill);
+        } else if (state.indet) {
+          const dot = document.createElement("span");
+          dot.className = "indet";
+          row.appendChild(dot);
+        }
+
+        container.appendChild(row);
+
+        if (!node.isLeaf && expanded.has(node.id)) {
+          const childrenWrap = document.createElement("div");
+          childrenWrap.className = "children";
+          node.children
+            .map(child => renderNode(child))
+            .filter(Boolean)
+            .forEach(childEl => childrenWrap.appendChild(childEl));
+          container.appendChild(childrenWrap);
+        }
+        return container;
+      }
+
+      const rendered = renderNode(renderableTree);
+      if (rendered) {
+        const children = rendered.querySelector(".children");
+        if (children) treeEl.appendChild(children);
+      }
+    }
+
+    function renderAll() {
+      const filters = parseFilter(document.getElementById("filterInput").value);
+      renderDataset("mo", filters);
+      renderDataset("ab", filters);
+    }
+
+    document.getElementById("filterInput").addEventListener("input", () => renderAll());
+    renderAll();
+  </script>
+</body>
+</html>
