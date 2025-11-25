@@ -6,11 +6,14 @@ import csv
 import json
 from pathlib import Path
 
+import pandas as pd
+
 
 ROOT = Path(__file__).parent
 EXPORT_DIR = ROOT / "amr_exports"
 MICRO_CSV = EXPORT_DIR / "microorganisms_hierarchy.csv"
 AB_CSV = EXPORT_DIR / "antibiotics_hierarchy.csv"
+COMBOS_CSV = ROOT / "mic_combinations.csv"
 TEMPLATE = ROOT / "demo_filter.html"
 OUT = ROOT / "filter.html"
 
@@ -20,12 +23,14 @@ def load_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def build_mo_items(rows: list[dict[str, str]]) -> list[dict[str, object]]:
+def build_mo_items(rows: list[dict[str, str]], stats: dict[str, dict[str, float]]) -> list[dict[str, object]]:
     items: list[dict[str, object]] = []
     for row in rows:
         display_name = row.get("amr_fullname") or row.get("display_name") or row.get("mo") or ""
         label = display_name or row.get("eucast_name") or row.get("mo") or ""
         gram = row.get("gramstain") or ""
+        code = row.get("mo", "")
+        stat = stats.get(code, {})
         path: list[str] = []
         # Top-Level: Gram-positive / Gram-negative
         if gram:
@@ -40,51 +45,131 @@ def build_mo_items(rows: list[dict[str, str]]) -> list[dict[str, object]]:
             {
                 "path": path,
                 "label": label,
-                "code": row.get("mo", ""),
+                "code": code,
                 "gram": gram,
                 "amr_name": display_name or row.get("mo", ""),
+                "combo_count": int(stat.get("combos", 0)),
+                "observation_count": int(stat.get("observations", 0)),
+                "rank_index": int(stat.get("rank_index", 0)),
+                "rank_pct": float(stat.get("rank_pct", 100.0)),
             }
         )
     return items
 
 
-def build_ab_items(rows: list[dict[str, str]]) -> list[dict[str, object]]:
+def build_ab_items(rows: list[dict[str, str]], stats: dict[str, dict[str, float]]) -> list[dict[str, object]]:
     items: list[dict[str, object]] = []
     for row in rows:
         label = row.get("name") or row.get("eucast_name") or row.get("ab")
         path = []
-        for key in ["group", "atc_group1", "atc_group2"]:
-            val = row.get(key)
-            if val:
-                path.append(val)
+        group = row.get("group")
+        if group:
+            path.append(group)
+        code = row.get("ab", "")
+        stat = stats.get(code, {})
         items.append(
             {
                 "path": path,
                 "label": label,
-                "code": row.get("ab", ""),
+                "code": code,
+                "combo_count": int(stat.get("combos", 0)),
+                "observation_count": int(stat.get("observations", 0)),
+                "rank_index": int(stat.get("rank_index", 0)),
+                "rank_pct": float(stat.get("rank_pct", 100.0)),
             }
         )
     return items
 
 
-def inject_data(template: str, mo_items: list[dict[str, object]], ab_items: list[dict[str, object]]) -> str:
+def inject_data(
+    template: str,
+    mo_items: list[dict[str, object]],
+    ab_items: list[dict[str, object]],
+    mo_to_ab: dict[str, list[str]],
+    ab_to_mo: dict[str, list[str]],
+) -> str:
     injection = (
         "<script>\n"
         f"window.MO_ITEMS = {json.dumps(mo_items, ensure_ascii=False)};\n"
         f"window.AB_ITEMS = {json.dumps(ab_items, ensure_ascii=False)};\n"
+        f"window.MO_TO_AB = {json.dumps(mo_to_ab, ensure_ascii=False)};\n"
+        f"window.AB_TO_MO = {json.dumps(ab_to_mo, ensure_ascii=False)};\n"
         "</script>\n"
     )
     # naive inject before closing head
     return template.replace("</head>", injection + "</head>")
 
 
+def compute_stats(path: Path, code_col: str) -> dict[str, dict[str, float]]:
+    df = pd.read_csv(path)
+    if code_col not in df.columns:
+        return {}
+    df["observation_count"] = pd.to_numeric(df.get("observation_count"), errors="coerce").fillna(0).astype(int)
+    grouped = (
+        df[df[code_col].notna()]
+        .groupby(code_col)
+        .agg(combos=("combo_id", "count"), observations=("observation_count", "sum"))
+        .reset_index()
+    )
+    grouped = grouped.sort_values(["combos", "observations"], ascending=[False, False], kind="mergesort")
+    stats: dict[str, dict[str, float]] = {}
+    total = len(grouped)
+    for idx, row in grouped.reset_index(drop=True).iterrows():
+        rank_index = idx + 1
+        rank_pct = (rank_index / total) * 100 if total else 100.0
+        code = str(row[code_col])
+        stats[code] = {
+            "combos": int(row["combos"]),
+            "observations": int(row["observations"]),
+            "rank_index": rank_index,
+            "rank_pct": rank_pct,
+        }
+    return stats
+
+
+def sort_items(items: list[dict[str, object]]) -> list[dict[str, object]]:
+    return sorted(
+        items,
+        key=lambda it: (
+            -1 * it.get("combo_count", 0),
+            -1 * it.get("observation_count", 0),
+            it.get("label", ""),
+        ),
+    )
+
+
+def compute_links(path: Path) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    mo_to_ab: dict[str, set[str]] = {}
+    ab_to_mo: dict[str, set[str]] = {}
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            mo = row.get("species_amr_mo") or ""
+            ab = row.get("antibiotic_amr_code") or ""
+            if not mo or not ab:
+                continue
+            mo_to_ab.setdefault(mo, set()).add(ab)
+            ab_to_mo.setdefault(ab, set()).add(mo)
+    # convert sets to sorted lists for JSON
+    return (
+        {k: sorted(v) for k, v in mo_to_ab.items()},
+        {k: sorted(v) for k, v in ab_to_mo.items()},
+    )
+
+
 def main() -> None:
     if not MICRO_CSV.exists() or not AB_CSV.exists():
         raise SystemExit("Missing hierarchy CSVs in amr_exports/. Run 06_export_amr_hierarchies.py first.")
+    if not COMBOS_CSV.exists():
+        raise SystemExit("Missing mic_combinations.csv. Run the ETL before building the filter HTML.")
+
+    ab_stats = compute_stats(COMBOS_CSV, "antibiotic_amr_code")
+    mo_stats = compute_stats(COMBOS_CSV, "species_amr_mo")
+    mo_to_ab, ab_to_mo = compute_links(COMBOS_CSV)
+
     tpl = TEMPLATE.read_text(encoding="utf-8")
-    mo_items = build_mo_items(load_csv(MICRO_CSV))
-    ab_items = build_ab_items(load_csv(AB_CSV))
-    html = inject_data(tpl, mo_items, ab_items)
+    mo_items = sort_items(build_mo_items(load_csv(MICRO_CSV), mo_stats))
+    ab_items = sort_items(build_ab_items(load_csv(AB_CSV), ab_stats))
+    html = inject_data(tpl, mo_items, ab_items, mo_to_ab, ab_to_mo)
     OUT.write_text(html, encoding="utf-8")
     print(f"Built {OUT} with {len(mo_items)} MO items and {len(ab_items)} AB items.")
 

@@ -21,7 +21,7 @@
     .children { margin-left: 1.25rem; border-left: 1px solid #e0e0e0; padding-left: 0.9rem; display: flex; flex-direction: column; }
     .node::before { content: ""; position: absolute; left: -0.9rem; top: 0.8rem; bottom: 0; width: 1px; background: #e0e0e0; display: none; }
     .children > .node::before { display: block; }
-    .toggle { cursor: pointer; user-select: none; font-size: 0.9rem; width: 1.4rem; text-align: center; color: #555; flex-shrink: 0; }
+    .toggle { cursor: pointer; user-select: none; font-size: 1.1rem; width: 1.6rem; text-align: center; color: #555; flex-shrink: 0; }
     .label { cursor: pointer; }
     .pill { display: inline-block; padding: 0.15rem 0.4rem; border-radius: 4px; background: #f1f3f5; font-size: 0.82rem; }
     .indet { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #999; margin-left: 4px; }
@@ -34,9 +34,6 @@
 </head>
 <body>
   <h1>Hierarchie-Filter (Demo, Single-HTML)</h1>
-  <div class="filter-bar">
-    <input id="filterInput" placeholder="Filter (* Wildcard, & = UND). Beispiel: gram* & coli" />
-  </div>
 
   <div class="sections">
     <div class="section">
@@ -45,6 +42,13 @@
         <span id="moSummary">0 Erreger ausgewählt</span>
       </button>
       <div class="section-body collapsed" id="moBody">
+        <div class="filter-bar">
+          <input id="moFilterInput" placeholder="Erreger filtern (* Wildcard, & = UND)" />
+        </div>
+        <div class="filter-bar">
+          <label for="moPercentSlider">Top-Perzentil: <span id="moPercentValue">10%</span></label>
+          <input id="moPercentSlider" type="range" min="0" max="100" step="1" value="10" />
+        </div>
         <div class="tree" id="moTree"></div>
       </div>
     </div>
@@ -55,6 +59,13 @@
         <span id="abSummary">0 Antibiotika ausgewählt</span>
       </button>
       <div class="section-body collapsed" id="abBody">
+        <div class="filter-bar">
+          <input id="abFilterInput" placeholder="Antibiotika filtern (* Wildcard, & = UND)" />
+        </div>
+        <div class="filter-bar">
+          <label for="abPercentSlider">Top-Perzentil: <span id="abPercentValue">20%</span></label>
+          <input id="abPercentSlider" type="range" min="0" max="100" step="1" value="20" />
+        </div>
         <div class="tree" id="abTree"></div>
       </div>
     </div>
@@ -62,25 +73,41 @@
 
   <script>
     const FALLBACK_MO = [
-      { path: ["Enterobacteriaceae", "Escherichia"], label: "Escherichia coli", code: "B_ECOLI", gram: "Gram-negative" },
-      { path: ["Pseudomonadaceae", "Pseudomonas"], label: "Pseudomonas aeruginosa", code: "B_PAEG", gram: "Gram-negative" },
-      { path: ["Staphylococcaceae", "Staphylococcus"], label: "Staphylococcus aureus", code: "B_SAUR", gram: "Gram-positive" },
+      { path: ["Enterobacteriaceae", "Escherichia"], label: "Escherichia coli", code: "B_ECOLI", gram: "Gram-negative", rank_pct: 10, combo_count: 10, observation_count: 100 },
+      { path: ["Pseudomonadaceae", "Pseudomonas"], label: "Pseudomonas aeruginosa", code: "B_PAEG", gram: "Gram-negative", rank_pct: 20, combo_count: 8, observation_count: 80 },
+      { path: ["Staphylococcaceae", "Staphylococcus"], label: "Staphylococcus aureus", code: "B_SAUR", gram: "Gram-positive", rank_pct: 30, combo_count: 6, observation_count: 60 },
     ];
     const FALLBACK_AB = [
-      { path: ["Beta-Lactame", "Cephalosporine", "3. Generation"], label: "Cefotaxim", code: "CTX" },
-      { path: ["Beta-Lactame", "Carbapeneme"], label: "Meropenem", code: "MEM" },
-      { path: ["Aminoglykoside"], label: "Amikacin", code: "AMK" },
+      { path: ["Beta-Lactame", "Cephalosporine", "3. Generation"], label: "Cefotaxim", code: "CTX", rank_pct: 10, combo_count: 10, observation_count: 100 },
+      { path: ["Beta-Lactame", "Carbapeneme"], label: "Meropenem", code: "MEM", rank_pct: 20, combo_count: 8, observation_count: 80 },
+      { path: ["Aminoglykoside"], label: "Amikacin", code: "AMK", rank_pct: 30, combo_count: 6, observation_count: 60 },
     ];
     const DATASETS = {
       mo: (window.MO_ITEMS && window.MO_ITEMS.length) ? window.MO_ITEMS : FALLBACK_MO,
       ab: (window.AB_ITEMS && window.AB_ITEMS.length) ? window.AB_ITEMS : FALLBACK_AB,
     };
+    const BASE_TREES = {
+      mo: buildTree(DATASETS.mo, "mo"),
+      ab: buildTree(DATASETS.ab, "ab"),
+    };
+    const NODE_INDEX = {
+      mo: new Map(),
+      ab: new Map(),
+    };
+    function indexTree(node, map) {
+      map.set(node.id, node);
+      if (node.children) {
+        node.children.forEach(child => indexTree(child, map));
+      }
+    }
+    indexTree(BASE_TREES.mo, NODE_INDEX.mo);
+    indexTree(BASE_TREES.ab, NODE_INDEX.ab);
 
     function buildTree(data, datasetKey) {
       const root = { id: `root-${datasetKey}`, name: "root", children: [], isLeaf: false };
       data.forEach(item => {
         let nodes = root.children;
-        const fullPath = [...item.path, item.label];
+        const fullPath = ["Alle", ...item.path, item.label];
         const pathParts = [];
         fullPath.forEach((segment, idx) => {
           pathParts.push(segment);
@@ -97,6 +124,9 @@
               isLeaf: isLeaf,
               code: isLeaf ? item.code : undefined,
               gram: isLeaf ? (item.gram || "") : undefined,
+              rank_pct: isLeaf ? item.rank_pct ?? 100 : undefined,
+              combo_count: isLeaf ? item.combo_count ?? 0 : undefined,
+              observation_count: isLeaf ? item.observation_count ?? 0 : undefined,
             };
             nodes.push(node);
           }
@@ -111,7 +141,7 @@
         node.children.forEach(child => {
           collapse(child, false);
           const len = child.children ? child.children.length : 0;
-          if (!child.isLeaf && len > 0 && (len === 1 || (!isRoot && len <= 3))) {
+          if (!child.isLeaf && !isRoot && len > 0 && (len === 1 || len <= 3)) {
             newChildren.push(...child.children);
           } else {
             newChildren.push(child);
@@ -126,12 +156,25 @@
     const selections = { mo: new Map(), ab: new Map() };
     const expandedSets = { mo: new Set(), ab: new Set() };
     const collapsedState = { mo: true, ab: true };
+    function selectAllLeaves(datasetKey) {
+      const selection = selections[datasetKey];
+      const walk = n => {
+        if (n.isLeaf) selection.set(n.code, true);
+        else n.children.forEach(walk);
+      };
+      walk(BASE_TREES[datasetKey]);
+    }
+    selectAllLeaves("mo");
+    selectAllLeaves("ab");
     const sectionConfig = {
       mo: {
         label: "Erreger",
         summaryEl: document.getElementById("moSummary"),
         bodyEl: document.getElementById("moBody"),
         treeEl: document.getElementById("moTree"),
+        filterEl: document.getElementById("moFilterInput"),
+        sliderEl: document.getElementById("moPercentSlider"),
+        sliderValueEl: document.getElementById("moPercentValue"),
         toggleEl: document.querySelector('[data-section="mo"]'),
         arrowEl: document.querySelector('[data-section="mo"] .arrow'),
       },
@@ -140,6 +183,9 @@
         summaryEl: document.getElementById("abSummary"),
         bodyEl: document.getElementById("abBody"),
         treeEl: document.getElementById("abTree"),
+        filterEl: document.getElementById("abFilterInput"),
+        sliderEl: document.getElementById("abPercentSlider"),
+        sliderValueEl: document.getElementById("abPercentValue"),
         toggleEl: document.querySelector('[data-section="ab"]'),
         arrowEl: document.querySelector('[data-section="ab"] .arrow'),
       },
@@ -180,44 +226,61 @@
       return filters.every(re => re.test(haystack));
     }
 
-    function computeState(node, filters, datasetKey, ancestors = []) {
-      const visible = matchesFilter(node, filters, ancestors);
+    function computeState(node, filters, datasetKey, percentile, ancestors = []) {
+      const selection = selections[datasetKey];
+
+      const summarizeSelection = n => {
+        if (n.isLeaf) {
+          const sel = selection.get(n.code) || false;
+          return { selectedLeaves: sel ? 1 : 0, totalLeaves: 1 };
+        }
+        let selectedLeaves = 0;
+        let totalLeaves = 0;
+        n.children.forEach(child => {
+          const res = summarizeSelection(child);
+          selectedLeaves += res.selectedLeaves;
+          totalLeaves += res.totalLeaves;
+        });
+        return { selectedLeaves, totalLeaves };
+      };
+
       if (node.isLeaf) {
-        const selection = selections[datasetKey];
+        const passesPercentile = (node.rank_pct ?? 100) <= percentile;
+        const visible = passesPercentile && matchesFilter(node, filters, ancestors);
         const selected = selection.get(node.code) || false;
         return { visible, selected, indet: false, anyVisible: visible };
       }
+
       let anyVisible = false;
-      let selectedCount = 0;
-      let visibleLeafCount = 0;
-      const childStates = node.children.map(child => computeState(child, filters, datasetKey, [...ancestors, node]));
+      const childStates = node.children.map(child => computeState(child, filters, datasetKey, percentile, [...ancestors, node]));
       childStates.forEach(st => {
         anyVisible = anyVisible || st.anyVisible;
-        if (st.anyVisible) visibleLeafCount += 1;
-        if (st.selected || st.indet) selectedCount += 1;
       });
-      const selected = visibleLeafCount > 0 && selectedCount === visibleLeafCount;
-      const indet = selectedCount > 0 && selectedCount < visibleLeafCount;
-      return { visible: visible || anyVisible, selected, indet, anyVisible };
+
+      const visibleHere = matchesFilter(node, filters, ancestors);
+      const selInfo = summarizeSelection(node);
+      const selected = selInfo.totalLeaves > 0 && selInfo.selectedLeaves === selInfo.totalLeaves;
+      const indet = selInfo.selectedLeaves > 0 && selInfo.selectedLeaves < selInfo.totalLeaves;
+
+      const visible = node.isLeaf ? visibleHere : anyVisible;
+      return { visible, selected, indet, anyVisible };
     }
 
     function toggleNode(datasetKey, node, checked) {
       const selection = selections[datasetKey];
-      if (node.isLeaf) {
-        selection.set(node.code, checked);
-      } else {
-        const walk = n => {
-          if (n.isLeaf) selection.set(n.code, checked);
-          else n.children.forEach(walk);
-        };
-        walk(node);
-      }
+      const baseNode = NODE_INDEX[datasetKey].get(node.id);
+      if (!baseNode) return;
+      const walk = n => {
+        if (n.isLeaf) selection.set(n.code, checked);
+        else n.children.forEach(walk);
+      };
+      walk(baseNode);
       renderAll();
     }
 
-    function buildRenderableTree(treeData, datasetKey, filters) {
+    function buildRenderableTree(treeData, datasetKey, filters, percentile) {
       function helper(node, ancestors = [], isRoot = false) {
-        const state = computeState(node, filters, datasetKey, ancestors);
+        const state = computeState(node, filters, datasetKey, percentile, ancestors);
         if (!state.visible) return null;
         const copy = { ...node, children: [], _state: state };
         if (!node.isLeaf && node.children) {
@@ -246,13 +309,11 @@
       return out;
     }
 
-    function renderDataset(datasetKey, filters) {
+    function renderDataset(datasetKey, filters, percentile) {
       const cfg = sectionConfig[datasetKey];
       const treeEl = cfg.treeEl;
       treeEl.innerHTML = "";
-      const items = DATASETS[datasetKey];
-      const treeData = buildTree(items, datasetKey);
-      const renderableTree = buildRenderableTree(treeData, datasetKey, filters);
+      const renderableTree = buildRenderableTree(BASE_TREES[datasetKey], datasetKey, filters, percentile);
       const selectedCodes = collectSelected(renderableTree, datasetKey, []);
       cfg.summaryEl.textContent = `${selectedCodes.length} ${cfg.label} ausgewählt`;
 
@@ -264,7 +325,7 @@
       const expanded = expandedSets[datasetKey];
       if (!expanded.has(renderableTree.id)) expanded.add(renderableTree.id);
 
-      function renderNode(node) {
+      function renderNode(node, depth = 0) {
         const state = node._state;
         const container = document.createElement("div");
         container.className = "node";
@@ -275,6 +336,12 @@
         if (!node.isLeaf) {
           const toggle = document.createElement("span");
           toggle.className = "toggle";
+          if (!expanded.has(node.id)) {
+            const shouldExpand =
+              (datasetKey === "mo" && depth <= 2) ||
+              (datasetKey === "ab" && depth <= 1);
+            if (shouldExpand) expanded.add(node.id);
+          }
           toggle.textContent = expanded.has(node.id) ? "▾" : "▸";
           toggle.onclick = () => {
             expanded.has(node.id) ? expanded.delete(node.id) : expanded.add(node.id);
@@ -319,7 +386,7 @@
           const childrenWrap = document.createElement("div");
           childrenWrap.className = "children";
           node.children
-            .map(child => renderNode(child))
+            .map((child, idx) => renderNode(child, depth + 1))
             .filter(Boolean)
             .forEach(childEl => childrenWrap.appendChild(childEl));
           container.appendChild(childrenWrap);
@@ -335,12 +402,29 @@
     }
 
     function renderAll() {
-      const filters = parseFilter(document.getElementById("filterInput").value);
-      renderDataset("mo", filters);
-      renderDataset("ab", filters);
+      const filters = {
+        mo: parseFilter(sectionConfig.mo.filterEl.value),
+        ab: parseFilter(sectionConfig.ab.filterEl.value),
+      };
+      const percentiles = {
+        mo: Number(sectionConfig.mo.sliderEl.value),
+        ab: Number(sectionConfig.ab.sliderEl.value),
+      };
+      renderDataset("mo", filters.mo, percentiles.mo);
+      renderDataset("ab", filters.ab, percentiles.ab);
     }
 
-    document.getElementById("filterInput").addEventListener("input", () => renderAll());
+    Object.keys(sectionConfig).forEach(key => {
+      sectionConfig[key].filterEl.addEventListener("input", renderAll);
+      sectionConfig[key].sliderEl.addEventListener("input", () => {
+        sectionConfig[key].sliderValueEl.textContent = `${sectionConfig[key].sliderEl.value}%`;
+        renderAll();
+      });
+    });
+    // Init slider labels to current values and render once
+    Object.keys(sectionConfig).forEach(key => {
+      sectionConfig[key].sliderValueEl.textContent = `${sectionConfig[key].sliderEl.value}%`;
+    });
     renderAll();
   </script>
 </body>
